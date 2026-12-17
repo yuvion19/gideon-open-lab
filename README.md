@@ -2,13 +2,13 @@
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.6.2.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Release candidate 0.7.0-rc.1; see CI before treating it as stable.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-[GitHub repository](https://github.com/yuvion19/gideon-open-lab) · [CI results](https://github.com/yuvion19/gideon-open-lab/actions) · [Live library (0.6.2)](https://drevniy-rusalka-qy3.pusk.io/) · [Verified site archive (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/download.html)
+[GitHub repository](https://github.com/yuvion19/gideon-open-lab) · [CI results](https://github.com/yuvion19/gideon-open-lab/actions) · [Live library](https://drevniy-rusalka-qy3.pusk.io/) · [Verified site archive](https://drevniy-rusalka-qy3.pusk.io/download.html)
 
-**New to AI skills?** [Start without installing anything](docs/quickstart.md). Download the current repository snapshot from GitHub using Code → Download ZIP; that snapshot is not the separately manifest-verified site archive.
+**New to AI skills?** [Open the online chat exporter](https://drevniy-rusalka-qy3.pusk.io/#chat-export) or [start without installing anything](docs/quickstart.md). Download the current repository snapshot from GitHub using Code → Download ZIP; that snapshot is not the separately manifest-verified site archive.
 
 ## Start here
 
@@ -26,7 +26,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 ## What's included
 
 - 34 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 10 standard-library Python tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit and skill-pack installer.
+- 11 standard-library Python tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer and chat-prompt exporter.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -57,7 +57,7 @@ See [client installation](docs/clients.md) and [worked examples](examples/worked
 
 ## Practical offline tools
 
-Development preview: [export selected skills as one chat prompt](docs/chat-export.md), without installing an agent or contacting an AI service.
+[Export selected skills as one chat prompt](docs/chat-export.md), without installing an agent or contacting an AI service.
 
 See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link checks and the bilingual task brief builder. See [routing guide](docs/router.md) for controlled prefix matching, evidence, uncertainty and reproducible comparisons. On the new 36-case synthetic exercise set authored after rule freeze, top-1 improved from 16 to 22; the older 32-case set improved from 16 to 32 after tuning on its known results. Neither is an independently collected real-user benchmark. See [verification](docs/verification.md).
 
@@ -65,4 +65,4 @@ See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link c
 
 [Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Five skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
 
-Browser chat exporter preview / Браузерный экспорт навыков: [guide / инструкция](docs/chat-export.md).
+Browser exporter: search by bilingual name or keyword, select skills or one pack, then copy or save the generated text. Filtering never removes your selections. See [the guide](docs/chat-export.md).

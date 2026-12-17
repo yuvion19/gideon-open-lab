@@ -1,6 +1,12 @@
 # Changelog
 
-### Unreleased browser preview
+## 0.7.0-rc.1 — chat workflows release candidate
+
+- Add bilingual search inside the chat exporter, a visible selection counter and filter reset that preserves chosen skills.
+- Clarify onboarding and distinguish the candidate from the last verified website archive.
+- Keep the 0.6.x skills, packs, routing rules and catalog intact; add two structural tests and browser search regressions.
+
+### Browser export
 
 - Add local bilingual chat prompt exporter UI, explicit skill/pack selection, strict Unicode character limit, copy and TXT download.
 - Add 3 structural unit tests and optional 78-case Chromium/Python parity test.

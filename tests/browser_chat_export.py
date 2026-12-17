@@ -26,7 +26,20 @@ with sync_playwright() as p:
     page.locator('#chat-copy').click();assert page.locator('#chat-status').inner_text() in ['Скопировано.','Скопируйте выделенный текст вручную.']
     page.locator('#chat-reset').click();assert page.locator('#chat-output').input_value()=='' and page.locator('#chat-copy').is_disabled()
     page.locator('#chat-generate').click();assert 'Выберите' in page.locator('#chat-status').inner_text()
+    # Search is a view filter only, and must never silently remove chosen skills.
+    page.locator('#chat-search').fill('hyperflow');assert page.locator('[data-chat-search]:visible').count()>=1
+    page.locator('[data-chat-skill][value="hyperflow"]').check()
+    assert 'выбрано 1' in page.locator('#chat-selection-count').inner_text()
+    page.locator('#chat-search').fill('not-a-real-skill-1234567')
+    assert page.locator('#chat-no-results').is_visible();assert page.locator('[data-chat-search]:visible').count()==0
+    assert page.locator('[data-chat-skill][value="hyperflow"]').is_checked()
+    page.locator('#chat-generate').click();assert page.locator('#chat-output').input_value()==export_prompt(['hyperflow'],lang='ru')
+    page.locator('#chat-search-clear').click();assert page.locator('[data-chat-search]:visible').count()==len(skills)
+    page.locator('#chat-search').fill('клавиатура');assert page.locator('[data-chat-skill][value="accessibility-audit"]').is_visible()
+    page.locator('[data-language="en"]').click();assert '1 selected' in page.locator('#chat-selection-count').inner_text()
+    page.locator('#chat-reset').click();assert page.locator('#chat-search').input_value()=='' and '0 selected' in page.locator('#chat-selection-count').inner_text()
+    assert page.locator('[data-chat-search]:visible').count()==len(skills)
     page.set_viewport_size({'width':1440,'height':900});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors,errors;assert not requests,requests
     browser.close()
-print(f'PASS: {count} exact browser/Python comparisons; budget, clear, download, clipboard, RU/EN, mobile/desktop layout, no network requests or JS errors.')
+print(f'PASS: {count} exact browser/Python comparisons; budget, clear, download, clipboard, RU/EN, selection-preserving bilingual search, mobile/desktop layout, no network requests or JS errors.')

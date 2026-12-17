@@ -1,6 +1,6 @@
 # Publishing checklist / Публикация
 
-The public repository is [yuvion19/gideon-open-lab](https://github.com/yuvion19/gideon-open-lab). See [actual CI runs](https://github.com/yuvion19/gideon-open-lab/actions) for the current commit. The website and its verified source archive are separate releases at [the public library](https://drevniy-rusalka-qy3.pusk.io/) and [download page](https://drevniy-rusalka-qy3.pusk.io/download.html), both still at 0.6.0 when the 0.6.2 patch was prepared.
+The public repository is [yuvion19/gideon-open-lab](https://github.com/yuvion19/gideon-open-lab). See [actual CI runs](https://github.com/yuvion19/gideon-open-lab/actions) for the current commit. The website and its verified source archive are separate releases at [the public library](https://drevniy-rusalka-qy3.pusk.io/) and [download page](https://drevniy-rusalka-qy3.pusk.io/download.html), Check the version and checksum shown on the download page; it can intentionally lag a development branch. The 0.6.2 archive was verified against its exact source snapshot.
 
 1. Review content and licensing; run `python tools/check.py`, `python tools/build_site.py --check`, `python tools/link_audit.py docs` and `python -m unittest discover -s tests -v`. Review the ZIP manifest and use a dedicated secret scanner. The built-in checker is only a basic filter.
 2. Submit focused changes through an authorized Git workflow. Do not import private histories or real fixtures. Never paste credentials into chat or commit them. Do not force-push to the public branch.
