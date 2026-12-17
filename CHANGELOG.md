@@ -1,5 +1,10 @@
 # Changelog
 
+### Unreleased browser preview
+
+- Add local bilingual chat prompt exporter UI, explicit skill/pack selection, strict Unicode character limit, copy and TXT download.
+- Add 3 structural unit tests and optional 78-case Chromium/Python parity test.
+
 ## Unreleased
 
 - Add an offline, bilingual chat-prompt exporter for explicitly selected skills or a single pack, with a strict character budget and UTF-8 output.
