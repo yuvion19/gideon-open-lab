@@ -1,5 +1,10 @@
 # Changelog
 
+## Next — verified download-page generator
+
+- Generate a deterministic bilingual download page from one manifest-verified ZIP snapshot; refuse overwrites and invalid versions.
+- Browser verifies exact length and SHA-256 before enabling download. No automatic publication or external dependency.
+
 ## 0.7.0-rc.1 — chat workflows release candidate
 
 - Add bilingual search inside the chat exporter, a visible selection counter and filter reset that preserves chosen skills.

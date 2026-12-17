@@ -8,6 +8,8 @@ The public repository is [yuvion19/gideon-open-lab](https://github.com/yuvion19/
 4. If updating the website, keep the index, archive version and checksum in sync; test the public URL anonymously. Do not label an older download as the current repository version.
 5. GitHub Pages from `main` and `/docs` is an optional additional deployment; do not claim it is enabled until verified. See [GitHub's Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
+Generate a standalone integrity-checking download page with [release_page.py](release-page.md) from the reviewed archive.
+
 For maintainers: edit `skills/*/SKILL.md`, `skills/*/SKILL.ru.md` and `catalog/skills.json`, regenerate the site (`python tools/build_site.py`) and run the checks again. Never include private data in skill examples.
 
 ## Source history
