@@ -57,6 +57,8 @@ See [client installation](docs/clients.md) and [worked examples](examples/worked
 
 ## Practical offline tools
 
+Development preview: [export selected skills as one chat prompt](docs/chat-export.md), without installing an agent or contacting an AI service.
+
 See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link checks and the bilingual task brief builder. See [routing guide](docs/router.md) for controlled prefix matching, evidence, uncertainty and reproducible comparisons. On the new 36-case synthetic exercise set authored after rule freeze, top-1 improved from 16 to 22; the older 32-case set improved from 16 to 32 after tuning on its known results. Neither is an independently collected real-user benchmark. See [verification](docs/verification.md).
 
 ## Community
