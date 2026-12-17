@@ -34,3 +34,12 @@ The patch shares a narrowly scoped path check between both installers and the cl
 
 
 The [first 0.6.2 candidate CI run](https://github.com/yuvion19/gideon-open-lab/actions/runs/50162864614) passed both macOS jobs and both Linux jobs. Its Windows/Python 3.13 job found two test-only assertion failures: a Windows short (8.3) path and the expanded long path identify the same directory but are different strings. The follow-up changes the two profile tests to check the existing project directory identity with `samefile` and the exact expected client suffix. Installer behavior and symlink checks are unchanged. The final candidate requires another remote matrix run.
+
+
+## 0.6.2 verified remote baseline and chat export
+
+The [final 0.6.2 CI matrix](https://github.com/yuvion19/gideon-open-lab/actions/run/50163272427) completed with six successful Windows/Linux/macOS and Python 3.10/3.13 jobs. The [CLI chat export PR](https://github.com/yuvion19/gideon-open-lab/pull/1) passed its six-job matrix and was merged. The browser exporter is developed in [PR 2](https://github.com/yuvion19/gideon-open-lab/pull/2).
+
+The 0.7.0-rc.1 candidate adds a search-only filter and selection counter to the browser exporter without changing skill content or the Python export algorithm. Local results are recorded below after the checks; the candidate is not a claim of full remote CI or Safari support.
+
+Candidate local checks: 125 unit tests passed (123 retained, 2 new); 78 exact Chromium/Python chat export comparisons, bilingual filtering with retained selections, budget boundaries, copy fallback, TXT download and reset; 168 router parity cases at each of 1440×900 and 390×844; no JavaScript errors or HTTP requests in those offline browser checks; no-JavaScript skill reading; repository validation and 7 local HTML anchors with zero issues. The browser test loaded generated content with Playwright, not Safari or a physical phone. The 62 external links were not fetched by the local link auditor.

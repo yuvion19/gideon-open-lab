@@ -21,6 +21,21 @@ class WidgetTests(unittest.TestCase):
         self.assertEqual(p.names,sorted(row['name'] for row in entries))
         self.assertEqual(len(p.ids),len(set(p.ids)))
 
+    def test_search_metadata_and_controls(self):
+        entries=json.loads((ROOT/'catalog/skills.json').read_text(encoding='utf-8'))
+        s=render_widget(entries,load_packs())
+        self.assertEqual(s.count('data-chat-search='),len(entries))
+        self.assertIn('id="chat-search"',s)
+        self.assertIn('id="chat-selection-count"',s)
+        self.assertIn('id="chat-no-results" hidden',s)
+
+    def test_search_metadata_escapes_quotes_and_markup(self):
+        row={'name':'demo','title':'"<tag>"','title_ru':'Тест','summary_ru':'&', 'keywords':['<x>']}
+        s=render_widget([row],[])
+        self.assertIn('&quot;&lt;tag&gt;&quot;',s)
+        self.assertIn('&lt;x&gt;',s)
+        self.assertNotIn('<tag>',s)
+
     def test_data_script_escapes_html(self):
         s=script([{'name':'</script><script>','skills':['x&y']}])
         self.assertNotIn('</script>',s);self.assertIn('\\u003c/script\\u003e',s)

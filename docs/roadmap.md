@@ -24,4 +24,8 @@ Git distribution candidate with recovered snapshot history, portable line ending
 
 ## 0.6.2
 
-The public repository is live. Address the first macOS CI failures and verify the full matrix before a stable release. Improve beginner onboarding and public contribution links. Next: independently collected task evaluations, actual agent-client trials and evidence-backed catalog/runtime reviews.
+The public repository is live. Address the first macOS CI failures and verify the full matrix before a stable release. Improve beginner onboarding and public contribution links. The 0.6.2 CI matrix subsequently passed all six configurations. Next: independently collected task evaluations, actual agent-client trials and evidence-backed catalog/runtime reviews.
+
+## 0.7.0-rc.1
+
+The release candidate combines CLI and browser chat export, bilingual skill filtering and a consolidated beginner guide. Stable publication remains conditional on the remote CI for the exact candidate. Keep the 0.6.2 downloadable archive available until the candidate is verified.

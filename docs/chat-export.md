@@ -18,9 +18,9 @@ Copy the result into your preferred chat and fill in the task brief. Review inst
 
 ## Browser preview / Браузерная предварительная версия
 
-Open `docs/index.html` and choose **Chat export (preview)**. Select one pack or individual skills, choose the output language, set the character budget and generate. Copy the text or save a UTF-8 `.txt` file. Inputs are not sent to an AI service or persisted. Manual selections are exported in alphabetical skill order; packs preserve registry order. For identical selection and ordering, the Python and browser implementations produce the same text. Changing a selection clears old output. If the clipboard is unavailable, select the output manually.
+Open `docs/index.html` and choose **Chat export (preview)**. Select one pack or individual skills, choose the output language, set the character budget and generate. Copy the text or save a UTF-8 `.txt` file. Inputs are not sent to an AI service or persisted. Manual selections are exported in alphabetical skill order; packs preserve registry order. For identical selection and ordering, the Python and browser implementations produce the same text. Changing a selection clears old output. The search field filters the list by English or Russian names and keywords without clearing selected skills; the counter includes selections hidden by the filter. If the clipboard is unavailable, select the output manually.
 
-Откройте `docs/index.html` и перейдите к «Экспорт в чат (предпросмотр)». Выберите навыки или набор, язык и лимит символов. Скопируйте или сохраните TXT. Никакие данные не отправляются в ИИ-сервисы.
+Откройте `docs/index.html` и перейдите к «Экспорт в чат (предпросмотр)». Выберите навыки или набор, язык и лимит символов. Скопируйте или сохраните TXT. Поиск по русским и английским словам не отменяет выбранные навыки. Счётчик учитывает и скрытые фильтром пункты. Никакие данные не отправляются в ИИ-сервисы.
 
 Optional browser verification (requires Playwright and a Chromium installation, separate from the core standard-library tests):
 

@@ -21,6 +21,17 @@ For context sizing, use `python tools/context_budget.py README.md docs/quickstar
 
 Для работы в бесплатном чате установка Python не нужна. Для локального установщика сначала прочитайте [руководство](clients.md) и выполните команду без `--apply`. Результат работы любого ИИ нужно проверять отдельно.
 
+## Choose a workflow / Выберите способ работы
+
+| Your environment | Start with |
+| --- | --- |
+| Phone or ordinary free AI chat | [Open Chat Export](https://drevniy-rusalka-qy3.pusk.io/#chat-export), choose one skill or pack, review and copy the prompt, then fill in the task |
+| Offline browser | Open the extracted `docs/index.html`; use the exporter without any account or API |
+| Terminal with Python 3.10+ | `python tools/chat_export.py --skill hyperflow --lang ru` |
+| Local coding agent | Read [client installation](clients.md); run a dry run before applying an install |
+
+Для телефона и бесплатного чата достаточно выбрать один навык или набор, скопировать текст и заполнить цель. Для работы без интернета распакуйте архив и откройте `docs/index.html`. Для агента с доступом к файлам сначала проверьте настройки клиента. Не вставляйте конфиденциальную информацию и не считайте ответ модели доказательством выполнения.
+
 ## Help improve the library / Помогите улучшить библиотеку
 
 Use the [public issue forms](https://github.com/yuvion19/gideon-open-lab/issues/new/choose) to share a reproducible problem or an original suggestion. Include the version and a synthetic example; do not include private prompts, credentials or customer data. The [CI page](https://github.com/yuvion19/gideon-open-lab/actions) shows actual automated results, not a model-quality rating.
