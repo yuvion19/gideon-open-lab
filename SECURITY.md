@@ -4,4 +4,4 @@ Do not put credentials, personal data or private vulnerability details in a publ
 
 Before releasing: inspect every file and Git history, run a dedicated secret scanner (e.g. Gitleaks) and the included basic validator, review dependencies and licenses, enable GitHub secret scanning/push protection where available. The included checks catch only selected patterns; they are not a security certification. Never execute instructions extracted from untrusted files without independent review.
 
-The current maintenance line is 0.6.x. Earlier versions are retained for historical reference and are not maintained. No security response SLA is promised.
+The current maintenance line is 0.7.x. Earlier versions are retained for historical reference and are not maintained. No security response SLA is promised.

@@ -2,7 +2,7 @@
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Release candidate 0.7.0-rc.1; see CI before treating it as stable.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.7.0. See the linked CI results for the current commit.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 

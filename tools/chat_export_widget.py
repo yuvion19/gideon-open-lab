@@ -11,7 +11,7 @@ CSS = '''
 .chat-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:7px;max-height:300px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:8px}
 .chat-choices label{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;font-weight:500;min-height:44px;padding:6px;overflow-wrap:anywhere}.chat-choices input{width:20px;height:20px;min-height:20px;flex-shrink:0;margin:4px 0}.chat-output{width:100%;min-height:180px;resize:vertical;font:13px/1.5 ui-monospace,monospace;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}.chat-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chat-field{min-width:0;margin-bottom:12px}.chat-actions button:disabled{opacity:.5;cursor:default}#chat-status{overflow-wrap:anywhere}
 '''
-NAV = '<a href="#chat-export"><span data-en>Chat export (preview)</span><span data-ru hidden>Экспорт в чат (предпросмотр)</span></a>'
+NAV = '<a href="#chat-export"><span data-en>Chat export</span><span data-ru hidden>Экспорт в чат</span></a>'
 
 
 def render_widget(entries, packs):
@@ -19,7 +19,7 @@ def render_widget(entries, packs):
         return escape(' '.join([e['name'], e['title'], e['title_ru'], e['summary_ru'], *e['keywords']]), quote=True)
     skills = ''.join(f'<label data-chat-search="{search_text(e)}"><input type="checkbox" value="{escape(e["name"],quote=True)}" data-chat-skill><span><span data-en>{escape(e["title"])}</span><span data-ru hidden>{escape(e["title_ru"])}</span></span></label>' for e in sorted(entries,key=lambda e:e['name']))
     opts = ''.join(f'<option value="{escape(p["name"],quote=True)}">{escape(p["title"])} / {escape(p["title_ru"])}</option>' for p in packs)
-    return '''<section id="chat-export"><h2><span data-en>Chat prompt exporter — preview</span><span data-ru hidden>Экспорт навыков в чат — предварительная версия</span></h2>
+    return '''<section id="chat-export"><h2><span data-en>Chat prompt exporter</span><span data-ru hidden>Экспорт навыков в чат</span></h2>
 <p data-en>Choose skills or one pack, then copy a complete prompt to your preferred AI chat. Works locally; no account or API. Review the text and fill in the task yourself. Never include secrets.</p><p data-ru hidden>Выберите навыки или один набор, затем скопируйте готовый промпт в любой чат ИИ. Работает локально, без аккаунта и API. Проверьте текст и заполните задачу самостоятельно. Не добавляйте секреты.</p>
 <noscript>JavaScript required for export / Для экспорта нужен JavaScript.</noscript><div class="panel" id="chat-panel" hidden>
 <div class="chat-field"><label for="chat-pack"><span data-en>Pack or manual selection</span><span data-ru hidden>Набор или ручной выбор</span></label><select id="chat-pack"><option value="">Manual / Вручную</option>''' + opts + '''</select></div>

@@ -28,4 +28,8 @@ The public repository is live. Address the first macOS CI failures and verify th
 
 ## 0.7.0-rc.1
 
-The release candidate combines CLI and browser chat export, bilingual skill filtering and a consolidated beginner guide. Stable publication remains conditional on the remote CI for the exact candidate. Keep the 0.6.2 downloadable archive available until the candidate is verified.
+The release candidate combines CLI and browser chat export, bilingual skill filtering and a consolidated beginner guide. Both the candidate branch and the verified download-page generator passed six-job CI matrices. The two pull requests were merged without force pushes.
+
+## 0.7.0
+
+Consolidate the tested chat and archive tools; synchronize documentation, generated index and download archive. Next: independent routing evaluation, real agent-client trials and source-license/runtime verification. Final commit CI status is tracked in Actions.

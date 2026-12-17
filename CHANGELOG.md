@@ -1,14 +1,14 @@
 # Changelog
 
-## Next — verified download-page generator
+## 0.7.0 — verified chat workflows and releases
 
 - Generate a deterministic bilingual download page from one manifest-verified ZIP snapshot; refuse overwrites and invalid versions.
 - Browser verifies exact length and SHA-256 before enabling download. No automatic publication or external dependency.
 
-## 0.7.0-rc.1 — chat workflows release candidate
+### Chat workflows and search
 
 - Add bilingual search inside the chat exporter, a visible selection counter and filter reset that preserves chosen skills.
-- Clarify onboarding and distinguish the candidate from the last verified website archive.
+- Clarify onboarding and identify the exact archive version on the download page.
 - Keep the 0.6.x skills, packs, routing rules and catalog intact; add two structural tests and browser search regressions.
 
 ### Browser export
@@ -16,7 +16,7 @@
 - Add local bilingual chat prompt exporter UI, explicit skill/pack selection, strict Unicode character limit, copy and TXT download.
 - Add 3 structural unit tests and optional 78-case Chromium/Python parity test.
 
-## Unreleased
+### CLI export
 
 - Add an offline, bilingual chat-prompt exporter for explicitly selected skills or a single pack, with a strict character budget and UTF-8 output.
 - Add nine regression tests and a usage guide.
