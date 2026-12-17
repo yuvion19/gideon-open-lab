@@ -1,0 +1,62 @@
+# GIDEON Open Lab
+
+**Free-first engineering knowledge, reusable AI skills and practical tools.**
+
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.6.1.
+
+[Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+[Live library (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/) · [Public source download (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/download.html)
+
+## Start here
+
+Requires Python 3.10+ and optionally Git. No pip dependencies for core tools and unit tests. Optional browser smoke tests use Playwright.
+
+```sh
+python tools/check.py
+python -m unittest discover -s tests -v
+python tools/install_skill.py hyperflow --target ./local-skills
+python tools/install_skill.py hyperflow --target ./local-skills --apply
+```
+
+The first installation command is a dry run; `--apply` copies the selected skill and license notices to a new directory and refuses to overwrite an existing one. Choose a skills location supported by your agent. For a browser-only chat, paste the contents of the relevant SKILL.md and provide only non-sensitive task context.
+
+## What's included
+
+- 34 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
+- 10 standard-library Python tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit and skill-pack installer.
+- 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
+- Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
+
+Skill format reference: https://agentskills.io/specification. Support and loading paths vary by client. No client-specific integration, hardware benchmark, external project runtime test or token savings guarantee is claimed.
+
+## Explore and package
+
+```sh
+python tools/skill_router.py "regression test"
+python tools/build_site.py --check
+python tools/release.py build ../GIDEON-Open-Lab.zip
+python tools/release.py verify ../GIDEON-Open-Lab.zip
+```
+
+Open `docs/index.html` in a browser. It contains complete English and Russian skill bodies, search, filters, manual skill recommendations, task brief builder and copy support (manual copy fallback). The 43 upstream references remain catalog-only. See [recipes](docs/recipes.md) and [publication steps](docs/publish.md). Rule-based routing is deterministic but not semantic; no skill is selected automatically. An archive manifest verifies integrity, not provenance or security.
+
+## Principles
+
+Reuse verified work. Prefer reproducible evidence, least privilege, minimal context, free/open options and explicit approval for external side effects. Keep private data separate from public contributions. Mark proposed, tested and unverified results distinctly.
+
+## License
+
+Code, skill instructions and templates: Apache-2.0. Original educational prose in `docs/`: CC BY 4.0 (see [NOTICE](NOTICE)). External linked projects retain their own licenses. No affiliation with the linked projects is implied.
+
+## Client profiles and evaluation
+
+See [client installation](docs/clients.md) and [worked examples](examples/worked-examples.md). Run `python tools/evaluate_router.py --repeats 20` for a local synthetic router benchmark; this does not evaluate any AI model.
+
+## Practical offline tools
+
+See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link checks and the bilingual task brief builder. See [routing guide](docs/router.md) for controlled prefix matching, evidence, uncertainty and reproducible comparisons. On the new 36-case synthetic exercise set authored after rule freeze, top-1 improved from 16 to 22; the older 32-case set improved from 16 to 32 after tuning on its known results. Neither is an independently collected real-user benchmark. See [verification](docs/verification.md).
+
+## Community
+
+[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Five skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
