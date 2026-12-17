@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add an offline, bilingual chat-prompt exporter for explicitly selected skills or a single pack, with a strict character budget and UTF-8 output.
+- Add nine regression tests and a usage guide.
+
 ## 0.6.2 — macOS installer compatibility
 
 - Fix rejection of the standard macOS `/var` and `/tmp` aliases in single-skill, project-profile and pack installation. Only exact direct system aliases are rewritten; arbitrary and nested symlinks remain rejected.
