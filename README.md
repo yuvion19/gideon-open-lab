@@ -26,7 +26,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 ## What's included
 
 - 34 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 11 standard-library Python tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer and chat-prompt exporter.
+- 12 standard-library Python tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -57,7 +57,7 @@ See [client installation](docs/clients.md) and [worked examples](examples/worked
 
 ## Practical offline tools
 
-[Export selected skills as one chat prompt](docs/chat-export.md), without installing an agent or contacting an AI service.
+[Export selected skills as one chat prompt](docs/chat-export.md), without installing an agent or contacting an AI service. Maintainers can also [generate a verified download page](docs/release-page.md) for a reviewed ZIP.
 
 See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link checks and the bilingual task brief builder. See [routing guide](docs/router.md) for controlled prefix matching, evidence, uncertainty and reproducible comparisons. On the new 36-case synthetic exercise set authored after rule freeze, top-1 improved from 16 to 22; the older 32-case set improved from 16 to 32 after tuning on its known results. Neither is an independently collected real-user benchmark. See [verification](docs/verification.md).
 
