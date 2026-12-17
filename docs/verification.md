@@ -20,3 +20,7 @@ License-source review used upstream repository license files or official project
 ## Limitations
 
 Pack installation was tested against project-local folders, not actual Codex or Claude Code skill discovery. Preflight detects conflicts before writes in normal single-process use; a concurrent filesystem change or I/O error can leave partial output. No automatic rollback or privilege escalation. No physical Windows/iPhone or Safari test. Catalog license scopes are currently written in English. Native clipboard and direct file:// navigation have not been verified. Secret scanning is a basic pattern filter, not an external security audit. Manifest integrity is not authenticity. The public GitHub repository does not yet exist in the connected account; remote CI and deployment are not verified. See [publishing checklist](publish.md).
+
+## 0.6.1 Git distribution checks
+
+The 0.6.0 report above remains historical evidence. The 0.6.1 changes do not alter skill or router content. Git history is reconstructed from all six supplied release ZIPs, not an original repository. Each restored commit tree was compared byte-for-byte with its corresponding archive. Earlier source versions remain unmaintained. Local verification uses the Python standard library and Git; the new GitHub Actions matrix is configured but not executed remotely. A basic scan of the archived snapshots found no matches for the tested credential patterns or internal workspace paths; this is not a comprehensive secret audit. The public website still serves 0.6.0.

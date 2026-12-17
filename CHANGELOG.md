@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — Git distribution
+
+- Recover the six archived source snapshots as Git commits and annotated version tags, without importing private repositories or claiming original commit history.
+- Normalize checkout line endings and explicit UTF-8 reads for portable packaging.
+- Configure a least-privilege GitHub Actions matrix (Linux, Windows, macOS; Python 3.10–3.13 endpoints). Remote execution remains pending.
+- Correct the maintenance line and distinguish the published 0.6.0 website from the 0.6.1 repository candidate.
+
 ## 0.6.0
 
 - Add five project-local skill packs with full preflight and no-overwrite behavior.

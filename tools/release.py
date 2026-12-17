@@ -56,7 +56,7 @@ def allowed(name: str) -> bool:
     if len(name)>220 or not all(portable_component(part) for part in p.parts):
         return False
     if len(p.parts) == 1:
-        return name in ROOT_FILES or name == 'AGENTS.md'
+        return name in ROOT_FILES or name in {'AGENTS.md','.gitattributes'}
     return p.parts[0] in DIR_SUFFIXES and p.suffix in DIR_SUFFIXES[p.parts[0]] and all(not x.startswith('.') for x in p.parts[1:])
 
 

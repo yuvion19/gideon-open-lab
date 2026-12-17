@@ -16,3 +16,7 @@ Hybrid local rule router, uncertainty states and browser recommendations with 16
 ## 0.6.0
 
 Five curated skill packs, dated license-source evidence, searchable catalog and contribution templates. Remaining: real client trials, independent task evaluation, external runtime validation, remote repository creation and CI.
+
+## 0.6.1
+
+Git distribution candidate with recovered snapshot history, portable line endings and expanded CI configuration. Keep the existing 0.6.0 site intact until a newer web build is validated and published. Next: create the remote repository, push and verify actual CI, then continue with real client trials and independently designed evaluations.

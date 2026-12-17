@@ -27,7 +27,7 @@ def safe_url(value: str) -> str:
 def render(root: Path = ROOT) -> str:
     entries = json.loads((root / 'catalog/skills.json').read_text(encoding='utf-8'))
     tools = json.loads((root / 'catalog/tools.json').read_text(encoding='utf-8'))
-    version = escape((root / 'VERSION').read_text().strip())
+    version = escape((root / 'VERSION').read_text(encoding='utf-8').strip())
     cards = []
     for e in sorted(entries, key=lambda e: e['name']):
         slug = escape(e['name'], quote=True)
