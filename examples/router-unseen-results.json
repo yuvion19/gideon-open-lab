@@ -1,0 +1,310 @@
+{
+  "cases": 32,
+  "top1": 16,
+  "top3": 16,
+  "samples": 320,
+  "median_ms": 0.3773,
+  "min_ms": 0.3523,
+  "max_ms": 0.5232,
+  "python": "3.13.5",
+  "system": "Linux",
+  "rows": [
+    {
+      "query": "Check why the webpage takes so long to become interactive",
+      "lang": "en",
+      "expected": "web-performance",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Страница долго открывается на бюджетном телефоне",
+      "lang": "ru",
+      "expected": "web-performance",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "A user cannot reach the modal close button with Tab",
+      "lang": "en",
+      "expected": "accessibility-audit",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Пользователь не может закрыть окно с клавиатуры",
+      "lang": "ru",
+      "expected": "accessibility-audit",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Figure out what changed between the passing and failing builds",
+      "lang": "en",
+      "expected": "bug-triage",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "После обновления сборка перестала запускаться",
+      "lang": "ru",
+      "expected": "bug-triage",
+      "ranked": [
+        "release-packaging"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Keep the assistant from rereading every source file on each turn",
+      "lang": "en",
+      "expected": "hyperflow",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Не перечитывай весь проект в каждом сообщении",
+      "lang": "ru",
+      "expected": "hyperflow",
+      "ranked": [
+        "project-handoff"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Review whether an artist permits us to redistribute the texture",
+      "lang": "en",
+      "expected": "asset-license-audit",
+      "ranked": [
+        "code-review"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Можно ли распространять чужую текстуру вместе с игрой",
+      "lang": "ru",
+      "expected": "asset-license-audit",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Check what happens when the connection drops during a local save",
+      "lang": "en",
+      "expected": "offline-data",
+      "ranked": [
+        "local-ai-fit"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Как восстановить данные после сбоя браузера",
+      "lang": "ru",
+      "expected": "offline-data",
+      "ranked": [
+        "data-quality",
+        "privacy-sanitize"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Check the CSV header and count empty fields without displaying names",
+      "lang": "en",
+      "expected": "csv-quality-audit",
+      "ranked": [
+        "csv-quality-audit",
+        "data-quality"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проведи аудит CSV с пустыми строками без вывода значений",
+      "lang": "ru",
+      "expected": "csv-quality-audit",
+      "ranked": [
+        "csv-quality-audit",
+        "code-review",
+        "data-quality"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Find every broken anchor on the deployable site",
+      "lang": "en",
+      "expected": "static-link-audit",
+      "ranked": [
+        "static-link-audit",
+        "web-performance"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "На сайте появились битые ссылки после переноса",
+      "lang": "ru",
+      "expected": "static-link-audit",
+      "ranked": [
+        "static-link-audit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Check the ZIP integrity before publishing the archive",
+      "lang": "en",
+      "expected": "portable-archive-review",
+      "ranked": [
+        "portable-archive-review",
+        "release-packaging"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Нужна проверка ZIP перед распространением",
+      "lang": "ru",
+      "expected": "portable-archive-review",
+      "ranked": [
+        "portable-archive-review",
+        "test-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Prepare a task brief for a coding assistant with acceptance checks",
+      "lang": "en",
+      "expected": "task-brief-design",
+      "ranked": [
+        "task-brief-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Сделай задание для ИИ с условиями приёмки",
+      "lang": "ru",
+      "expected": "task-brief-design",
+      "ranked": [
+        "task-brief-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Design a way for separate workers to merge their changes safely",
+      "lang": "en",
+      "expected": "agent-coordination",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Как разделить работу между несколькими помощниками",
+      "lang": "ru",
+      "expected": "agent-coordination",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Determine whether a small language model fits in 8 GB VRAM",
+      "lang": "en",
+      "expected": "local-ai-fit",
+      "ranked": [
+        "local-ai-fit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Подбери нейросеть для видеокарты с небольшой памятью",
+      "lang": "ru",
+      "expected": "local-ai-fit",
+      "ranked": [
+        "local-ai-fit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Explain why the response format violates the API contract",
+      "lang": "en",
+      "expected": "api-contract",
+      "ranked": [
+        "api-contract"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверь контракт API между сервером и клиентом",
+      "lang": "ru",
+      "expected": "api-contract",
+      "ranked": [
+        "api-contract"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "We need to reconstruct the last valid state from backups",
+      "lang": "en",
+      "expected": "backup-restore",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Восстанови рабочую копию из резервной копии",
+      "lang": "ru",
+      "expected": "backup-restore",
+      "ranked": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "query": "Give me a recipe for vegetable soup",
+      "lang": "en",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Сколько времени варить картофель",
+      "lang": "ru",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Write a poem about the rain",
+      "lang": "en",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Расскажи смешную сказку про кота",
+      "lang": "ru",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    }
+  ]
+}

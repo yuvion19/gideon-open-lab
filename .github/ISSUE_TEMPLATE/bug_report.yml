@@ -1,0 +1,17 @@
+name: Bug report
+description: Report reproducible problems without private data
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction steps and version
+      description: Use synthetic data. Do not paste credentials or private logs.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Environment (OS, Python/browser)

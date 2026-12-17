@@ -1,0 +1,18 @@
+# Roadmap
+
+0.1: original portable skills, runnable utilities, tests and a small source catalog.
+0.2: 25 original skills, searchable standalone site, deterministic routing and packaging, expanded checks and contributor templates.
+0.3: 30 original skills in English and Russian; project-local installer profiles, synthetic router evaluation, worked examples and expanded regression checks.
+Next: independent compatibility checks in real agent clients, independently designed task evaluations, measured model context/token costs when available, reviewed upstream licenses, public site/repository after final publication review. Scale only when verification and maintenance capacity support it.
+
+## 0.4.0
+
+Task brief builder, two read-only audit tools and portable archive verification are implemented. Next: independent client execution trials, external catalog license checks, community contribution workflow and verified remote publication.
+
+## 0.5.0
+
+Hybrid local rule router, uncertainty states and browser recommendations with 168 parity cases. Next: independently collected multilingual evaluations, better out-of-domain rejection, genuine client execution trials, independently reviewed catalog entries and remote publication. Do not equate synthetic scores with production accuracy.
+
+## 0.6.0
+
+Five curated skill packs, dated license-source evidence, searchable catalog and contribution templates. Remaining: real client trials, independent task evaluation, external runtime validation, remote repository creation and CI.

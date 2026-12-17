@@ -1,0 +1,45 @@
+# Changelog
+
+## 0.6.0
+
+- Add five project-local skill packs with full preflight and no-overwrite behavior.
+- Expand catalog to 43 references; record 16 upstream license-source reviews with explicit scope.
+- Add offline catalog filtering, community contribution forms and conduct policy.
+- Preserve router rules and historical evaluations.
+
+## 0.5.0 — 2026-12-17
+
+- Bilingual controlled-prefix and multi-concept routing rules; transparent evidence and weak/ambiguous/no-match states.
+- Manual skill recommendations in the offline task builder, using the same rules as Python.
+- Frozen legacy router, four synthetic evaluation sets and full per-query results.
+- Rule schema validation and browser/Python parity checks.
+- Preserved all 34 original skills and prior source archives.
+
+## 0.4.0 — 2026-12-17
+
+- Four new bilingual skills; 34 total.
+- Read-only CSV and local HTML link audits.
+- Offline bilingual task brief builder.
+- Portable archive path collision and special entry checks.
+- Separate synthetic routing evaluation and expanded regression tests.
+- Repository working guide and mini tool documentation.
+
+# Version 0.3.0
+
+- Added five reusable skills: context packaging, asset licensing, API contracts, design systems and backup/restore.
+- Added Russian variants for all 30 skills and bilingual full text/copy in the HTML library.
+- Added project-local Codex and Claude Code installer profiles, dry-run by default, with no overwrite and language selection.
+- Added reproducible synthetic keyword-router evaluation, expanded keywords and regression fixtures; documented limitations.
+- Added client and worked-example guides.
+
+## 0.2.0 — 2026-12-17
+
+- 13 new skills, bilingual registry, local keyword router, 16 new catalog references and four templates.
+- Self-contained generated offline catalog with search, category filter, language toggle and copy fallback; no links outside the Pages folder.
+- Hardened validation, safe deterministic ZIP builder and archive manifest verification; contribution forms and publication instructions.
+- Expanded regression suite; see docs/verification.md for tested and untested scope.
+
+
+## 0.1.0 — 2026-12-17
+- Initial independent starter kit: 12 skills, 3 Python utilities, 5 templates, upstream reference catalog, offline index and unit tests.
+- No private repository contents imported. No client or third-party application execution claimed.

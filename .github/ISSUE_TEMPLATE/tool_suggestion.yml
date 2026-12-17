@@ -1,0 +1,35 @@
+name: Suggest an open tool
+description: Provide an upstream link, licensing scope and optional reproducible tests.
+title: "Catalog: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL (HTTPS)
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: License and scope
+      description: Link the upstream license; distinguish source, models, assets, dependencies and services. State unknowns.
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Reproducible test (optional)
+      description: Give version, environment, commands, expected and actual output. Never include secrets or private fixtures.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Contribution checklist
+      options:
+        - label: I have removed private data and checked redistribution rights.
+          required: true

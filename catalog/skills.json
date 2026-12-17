@@ -1,0 +1,583 @@
+[
+  {
+    "name": "3d-performance",
+    "title": "3D scene performance",
+    "title_ru": "Оптимизация 3D-сцен",
+    "category": "3d",
+    "summary_ru": "Ускорение 3D-сцен с сохранением визуального качества.",
+    "keywords": [
+      "3d",
+      "glb",
+      "gltf",
+      "lod",
+      "mesh",
+      "render",
+      "сцена",
+      "модель",
+      "геометрия"
+    ]
+  },
+  {
+    "name": "3d-reference-audit",
+    "title": "3D reference audit",
+    "title_ru": "Аудит 3D-референсов",
+    "category": "3d",
+    "summary_ru": "Сверка моделей с источниками, фотографиями и геометрией.",
+    "keywords": [
+      "3d",
+      "reference",
+      "photo",
+      "fidelity",
+      "фото",
+      "референсы",
+      "точность"
+    ]
+  },
+  {
+    "name": "accessibility-audit",
+    "title": "Accessibility audit",
+    "title_ru": "Доступность интерфейса",
+    "category": "web",
+    "summary_ru": "Семантика, клавиатура, контраст и фокус.",
+    "keywords": [
+      "accessibility",
+      "a11y",
+      "keyboard",
+      "wcag",
+      "доступность",
+      "клавиатура",
+      "контраст"
+    ]
+  },
+  {
+    "name": "agent-coordination",
+    "title": "Agent coordination",
+    "title_ru": "Координация агентов",
+    "category": "agents",
+    "summary_ru": "Разделение задач, зависимости и границы полномочий.",
+    "keywords": [
+      "agent",
+      "agents",
+      "parallel",
+      "coordination",
+      "агент",
+      "агенты",
+      "субагенты",
+      "параллельно",
+      "распределить задачи",
+      "agents coordination"
+    ]
+  },
+  {
+    "name": "api-contract",
+    "title": "API contract validation",
+    "title_ru": "Проверка API-контрактов",
+    "category": "engineering",
+    "summary_ru": "Определить и протестировать схемы API, ошибки и обратную совместимость.",
+    "keywords": [
+      "api contract",
+      "openapi",
+      "api schema",
+      "контракт api",
+      "схема api"
+    ]
+  },
+  {
+    "name": "asset-license-audit",
+    "title": "Asset license audit",
+    "title_ru": "Аудит лицензий ассетов",
+    "category": "3d",
+    "summary_ru": "Проверить права распространения текстур, моделей, фотографий, звука и генераций.",
+    "keywords": [
+      "asset license",
+      "texture license",
+      "лицензия ассетов",
+      "атрибуция"
+    ]
+  },
+  {
+    "name": "backup-restore",
+    "title": "Backup and restore",
+    "title_ru": "Резервирование и восстановление",
+    "category": "engineering",
+    "summary_ru": "Спланировать и проверить безопасные резервные копии, восстановление и откат.",
+    "keywords": [
+      "backup",
+      "restore",
+      "rollback",
+      "резервная копия",
+      "восстановление",
+      "откат"
+    ]
+  },
+  {
+    "name": "benchmark-design",
+    "title": "Reproducible benchmarks",
+    "title_ru": "Воспроизводимые бенчмарки",
+    "category": "research",
+    "summary_ru": "Сопоставимые измерения скорости, памяти и расхода контекста.",
+    "keywords": [
+      "benchmark",
+      "latency",
+      "memory",
+      "throughput",
+      "бенчмарк",
+      "скорость",
+      "замеры",
+      "производительность"
+    ]
+  },
+  {
+    "name": "bug-triage",
+    "title": "Bug triage",
+    "title_ru": "Диагностика ошибок",
+    "category": "development",
+    "summary_ru": "Поиск первопричины и воспроизведение ошибки.",
+    "keywords": [
+      "bug",
+      "error",
+      "debug",
+      "fix",
+      "ошибка",
+      "отладка",
+      "исправление",
+      "crash",
+      "root cause",
+      "падает",
+      "при запуске",
+      "сбой",
+      "не запускается"
+    ]
+  },
+  {
+    "name": "code-review",
+    "title": "Code review",
+    "title_ru": "Ревью кода",
+    "category": "development",
+    "summary_ru": "Проверка корректности кода, безопасности и регрессий.",
+    "keywords": [
+      "review",
+      "code",
+      "diff",
+      "ревью",
+      "код",
+      "аудит"
+    ]
+  },
+  {
+    "name": "context-pack",
+    "title": "Context pack",
+    "title_ru": "Пакет контекста",
+    "category": "agents",
+    "summary_ru": "Собрать минимальный контекст для задачи с манифестом и исключениями.",
+    "keywords": [
+      "context pack",
+      "manifest",
+      "контекст",
+      "манифест"
+    ]
+  },
+  {
+    "name": "csv-quality-audit",
+    "title": "CSV quality audit",
+    "title_ru": "Аудит качества CSV",
+    "category": "data",
+    "summary_ru": "Проверь структуру, полноту и потенциальные формулы CSV без раскрытия значений.",
+    "keywords": [
+      "csv audit",
+      "csv quality",
+      "csv header",
+      "csv structure",
+      "аудит csv",
+      "структура csv",
+      "заголовки csv"
+    ]
+  },
+  {
+    "name": "data-quality",
+    "title": "Structured data quality",
+    "title_ru": "Качество структурированных данных",
+    "category": "research",
+    "summary_ru": "Проверка схемы, пропусков, дубликатов и происхождения данных.",
+    "keywords": [
+      "data",
+      "dataset",
+      "schema",
+      "duplicates",
+      "csv",
+      "данные",
+      "таблица",
+      "дубликаты",
+      "схема",
+      "дубликатов",
+      "пропуски",
+      "missing values"
+    ]
+  },
+  {
+    "name": "dependency-audit",
+    "title": "Dependency audit",
+    "title_ru": "Аудит зависимостей",
+    "category": "security",
+    "summary_ru": "Проверка происхождения, лицензий, совместимости и рисков зависимостей.",
+    "keywords": [
+      "dependency",
+      "dependencies",
+      "package",
+      "license",
+      "supply-chain",
+      "зависимость",
+      "лицензия",
+      "пакет"
+    ]
+  },
+  {
+    "name": "design-system",
+    "title": "Design system audit",
+    "title_ru": "Аудит дизайн-системы",
+    "category": "web",
+    "summary_ru": "Согласовать компоненты, токены и состояния без поломки доступности.",
+    "keywords": [
+      "design system",
+      "design tokens",
+      "component states",
+      "дизайн система",
+      "дизайн токены",
+      "компоненты интерфейса",
+      "цветовые токены"
+    ]
+  },
+  {
+    "name": "documentation",
+    "title": "Technical documentation",
+    "title_ru": "Техническая документация",
+    "category": "documentation",
+    "summary_ru": "Инструкции, которые соответствуют реальному коду и версиям.",
+    "keywords": [
+      "documentation",
+      "docs",
+      "readme",
+      "manual",
+      "документация",
+      "инструкция",
+      "руководство",
+      "документацию",
+      "readme file"
+    ]
+  },
+  {
+    "name": "free-tool-research",
+    "title": "Free tool research",
+    "title_ru": "Поиск бесплатных инструментов",
+    "category": "research",
+    "summary_ru": "Сравнение бесплатных решений и условий использования.",
+    "keywords": [
+      "free",
+      "tool",
+      "research",
+      "open-source",
+      "бесплатно",
+      "инструменты",
+      "поиск"
+    ]
+  },
+  {
+    "name": "game-loop",
+    "title": "Game loop and simulation",
+    "title_ru": "Игровой цикл и симуляция",
+    "category": "gamedev",
+    "summary_ru": "Стабильный игровой цикл, физика и анимация.",
+    "keywords": [
+      "game",
+      "physics",
+      "simulation",
+      "animation",
+      "игра",
+      "физика",
+      "анимация",
+      "симуляция",
+      "физику",
+      "fixed timestep",
+      "gameplay"
+    ]
+  },
+  {
+    "name": "html-offline-app",
+    "title": "HTML offline app",
+    "title_ru": "Автономное HTML-приложение",
+    "category": "web",
+    "summary_ru": "Браузерные приложения без обязательного сервера.",
+    "keywords": [
+      "html",
+      "offline",
+      "browser",
+      "app",
+      "офлайн",
+      "браузер",
+      "приложение"
+    ]
+  },
+  {
+    "name": "hyperflow",
+    "title": "HyperFlow",
+    "title_ru": "HyperFlow: экономия контекста",
+    "category": "agents",
+    "summary_ru": "Повторное использование результатов и экономия контекста без снижения качества.",
+    "keywords": [
+      "hyperflow",
+      "context",
+      "tokens",
+      "optimize",
+      "контекст",
+      "токены",
+      "оптимизация"
+    ]
+  },
+  {
+    "name": "local-ai-fit",
+    "title": "Local AI fit",
+    "title_ru": "Подбор локального ИИ",
+    "category": "local-ai",
+    "summary_ru": "Выбор модели с учётом оборудования и условий лицензии.",
+    "keywords": [
+      "local",
+      "llm",
+      "gpu",
+      "vram",
+      "model",
+      "локальный",
+      "нейросеть",
+      "видеокарта",
+      "локальную модель",
+      "локальной модели",
+      "video memory"
+    ]
+  },
+  {
+    "name": "mcp-integration-review",
+    "title": "MCP integration review",
+    "title_ru": "Аудит MCP-интеграций",
+    "category": "agents",
+    "summary_ru": "Проверка границ доступа, данных и отказоустойчивости MCP.",
+    "keywords": [
+      "mcp",
+      "integration",
+      "connector",
+      "tool",
+      "интеграция",
+      "коннектор",
+      "инструмент",
+      "доступ",
+      "external tools",
+      "permissions",
+      "права доступа",
+      "интеграции",
+      "tool schema"
+    ]
+  },
+  {
+    "name": "offline-data",
+    "title": "Offline browser data",
+    "title_ru": "Локальное хранение в браузере",
+    "category": "web",
+    "summary_ru": "Хранение, миграции и резервные копии в автономных HTML-приложениях.",
+    "keywords": [
+      "offline",
+      "indexeddb",
+      "storage",
+      "backup",
+      "офлайн",
+      "хранилище",
+      "резервная",
+      "браузер"
+    ]
+  },
+  {
+    "name": "portable-archive-review",
+    "title": "Portable archive review",
+    "title_ru": "Проверка переносимости архива",
+    "category": "security",
+    "summary_ru": "Проверь безопасные пути, переносимость и целостность ZIP перед распространением.",
+    "keywords": [
+      "zip path audit",
+      "portable archive",
+      "archive collision",
+      "zip integrity",
+      "проверка zip",
+      "переносимость архива",
+      "конфликт путей"
+    ]
+  },
+  {
+    "name": "privacy-sanitize",
+    "title": "Public export privacy review",
+    "title_ru": "Очистка данных для публикации",
+    "category": "security",
+    "summary_ru": "Подготовка публичного экспорта без закрытых данных.",
+    "keywords": [
+      "privacy",
+      "sanitize",
+      "export",
+      "public",
+      "secrets",
+      "приватность",
+      "публикация",
+      "данные",
+      "утечки"
+    ]
+  },
+  {
+    "name": "project-handoff",
+    "title": "Project handoff",
+    "title_ru": "Передача проекта",
+    "category": "agents",
+    "summary_ru": "Передача работы другому человеку или ИИ без утечки данных.",
+    "keywords": [
+      "handoff",
+      "transfer",
+      "migration",
+      "передача",
+      "перенос",
+      "проект",
+      "передать проект",
+      "handover"
+    ]
+  },
+  {
+    "name": "prompt-evaluation",
+    "title": "Prompt evaluation",
+    "title_ru": "Оценка промптов",
+    "category": "agents",
+    "summary_ru": "Сравнение промптов на одинаковых задачах и критериях.",
+    "keywords": [
+      "prompt",
+      "evaluation",
+      "eval",
+      "rubric",
+      "промпт",
+      "оценка",
+      "качество",
+      "сравнение"
+    ]
+  },
+  {
+    "name": "release-packaging",
+    "title": "Reproducible packaging",
+    "title_ru": "Воспроизводимая сборка релиза",
+    "category": "development",
+    "summary_ru": "Сборка архивов с версиями, контрольными суммами и проверкой.",
+    "keywords": [
+      "release",
+      "package",
+      "archive",
+      "checksum",
+      "manifest",
+      "релиз",
+      "архив",
+      "сборка",
+      "хеш"
+    ]
+  },
+  {
+    "name": "repository-onboarding",
+    "title": "Repository onboarding",
+    "title_ru": "Вход в существующий проект",
+    "category": "development",
+    "summary_ru": "Изучение структуры и контрактов существующего проекта до правок.",
+    "keywords": [
+      "repository",
+      "repo",
+      "onboarding",
+      "architecture",
+      "репозиторий",
+      "архитектура",
+      "наследие"
+    ]
+  },
+  {
+    "name": "security-release",
+    "title": "Security release",
+    "title_ru": "Безопасный релиз",
+    "category": "security",
+    "summary_ru": "Проверки безопасности перед выпуском.",
+    "keywords": [
+      "security",
+      "secret",
+      "release",
+      "безопасность",
+      "релиз",
+      "ключи",
+      "секреты",
+      "утечка ключей",
+      "credential scan"
+    ]
+  },
+  {
+    "name": "static-link-audit",
+    "title": "Static site link audit",
+    "title_ru": "Аудит ссылок статического сайта",
+    "category": "web",
+    "summary_ru": "Найди битые локальные ссылки и якоря до публикации сайта.",
+    "keywords": [
+      "static link audit",
+      "broken link",
+      "broken anchor",
+      "internal link audit",
+      "битые ссылки",
+      "битые якоря",
+      "проверка ссылок"
+    ]
+  },
+  {
+    "name": "task-brief-design",
+    "title": "Task brief design",
+    "title_ru": "Конструктор задания для ИИ",
+    "category": "agents",
+    "summary_ru": "Сформируй ясное задание с границами полномочий и проверяемыми критериями.",
+    "keywords": [
+      "task brief",
+      "acceptance brief",
+      "конструктор задания",
+      "бриф задачи",
+      "задание для ии"
+    ]
+  },
+  {
+    "name": "test-design",
+    "title": "Regression test design",
+    "title_ru": "Проектирование регрессионных тестов",
+    "category": "development",
+    "summary_ru": "Тесты на регрессии, граничные случаи и ошибки.",
+    "keywords": [
+      "test",
+      "testing",
+      "regression",
+      "fixture",
+      "тест",
+      "регрессия",
+      "проверка"
+    ]
+  },
+  {
+    "name": "web-performance",
+    "title": "Web performance",
+    "title_ru": "Производительность сайта",
+    "category": "web",
+    "summary_ru": "Аудит скорости загрузки и отрисовки сайта.",
+    "keywords": [
+      "web",
+      "site",
+      "lighthouse",
+      "speed",
+      "сайт",
+      "загрузка",
+      "скорость",
+      "website",
+      "load faster",
+      "ускорить",
+      "загрузку",
+      "сайта",
+      "медленно грузится"
+    ]
+  }
+]

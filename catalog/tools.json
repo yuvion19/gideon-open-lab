@@ -1,0 +1,410 @@
+[
+  {
+    "name": "Agent Skills",
+    "category": "agents",
+    "url": "https://agentskills.io/specification",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Model Context Protocol",
+    "category": "agents",
+    "url": "https://modelcontextprotocol.io/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "llama.cpp",
+    "category": "local-ai",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; model weights and dependencies are separate."
+  },
+  {
+    "name": "Ollama",
+    "category": "local-ai",
+    "url": "https://github.com/ollama/ollama",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/ollama/ollama/blob/main/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; models and hosted services are separate."
+  },
+  {
+    "name": "whisper.cpp",
+    "category": "media",
+    "url": "https://github.com/ggml-org/whisper.cpp",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; model weights and dependencies are separate."
+  },
+  {
+    "name": "ComfyUI",
+    "category": "media",
+    "url": "https://github.com/Comfy-Org/ComfyUI",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "FFmpeg",
+    "category": "media",
+    "url": "https://ffmpeg.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Blender",
+    "category": "3d",
+    "url": "https://www.blender.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Godot",
+    "category": "gamedev",
+    "url": "https://godotengine.org/",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://godotengine.org/license/",
+    "license_checked": "2026-12-17",
+    "license_scope": "Engine; retain required notices for bundled engine and third-party components."
+  },
+  {
+    "name": "three.js",
+    "category": "3d",
+    "url": "https://github.com/mrdoob/three.js",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; example assets and dependencies may have other terms."
+  },
+  {
+    "name": "glTF",
+    "category": "3d",
+    "url": "https://github.com/KhronosGroup/glTF",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "Mixed",
+    "license_source": "https://github.com/KhronosGroup/glTF/blob/main/LICENSE.adoc",
+    "license_checked": "2026-12-17",
+    "license_scope": "Apache-2.0 for tooling, CC-BY-4.0 for specification markup; other terms apply to some specifications and extensions."
+  },
+  {
+    "name": "OpenStreetMap",
+    "category": "mapping",
+    "url": "https://www.openstreetmap.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "QGIS",
+    "category": "mapping",
+    "url": "https://qgis.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Playwright",
+    "category": "web",
+    "url": "https://github.com/microsoft/playwright",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "Apache-2.0",
+    "license_source": "https://github.com/microsoft/playwright/blob/main/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; bundled browser binaries have separate notices."
+  },
+  {
+    "name": "Lighthouse",
+    "category": "web",
+    "url": "https://github.com/GoogleChrome/lighthouse",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "axe-core",
+    "category": "web",
+    "url": "https://github.com/dequelabs/axe-core",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MPL-2.0",
+    "license_source": "https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; review obligations for modified covered files."
+  },
+  {
+    "name": "Gitleaks",
+    "category": "security",
+    "url": "https://github.com/gitleaks/gitleaks",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/gitleaks/gitleaks",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; upstream README currently describes security-patch-only maintenance. Review maintenance before adoption."
+  },
+  {
+    "name": "Trivy",
+    "category": "security",
+    "url": "https://github.com/aquasecurity/trivy",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Ruff",
+    "category": "development",
+    "url": "https://github.com/astral-sh/ruff",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/astral-sh/ruff/blob/main/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; source also includes third-party notices."
+  },
+  {
+    "name": "SQLite",
+    "category": "development",
+    "url": "https://sqlite.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "pytest",
+    "category": "development",
+    "url": "https://github.com/pytest-dev/pytest",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "MkDocs",
+    "category": "documentation",
+    "url": "https://www.mkdocs.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Penpot",
+    "category": "design",
+    "url": "https://github.com/penpot/penpot",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Krita",
+    "category": "design",
+    "url": "https://krita.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Git",
+    "category": "development",
+    "url": "https://git-scm.com/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "ripgrep",
+    "category": "development",
+    "url": "https://github.com/BurntSushi/ripgrep",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT OR Unlicense",
+    "license_source": "https://github.com/BurntSushi/ripgrep/blob/master/COPYING",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; choose either offered license."
+  },
+  {
+    "name": "uv",
+    "category": "development",
+    "url": "https://github.com/astral-sh/uv",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT OR Apache-2.0",
+    "license_source": "https://github.com/astral-sh/uv/blob/main/docs/reference/policies/license.md",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; downloaded packages have their own licenses."
+  },
+  {
+    "name": "DuckDB",
+    "category": "development",
+    "url": "https://duckdb.org/",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/duckdb/duckdb-web/blob/main/faq.md",
+    "license_checked": "2026-12-17",
+    "license_scope": "Engine per official FAQ; extensions and hosted services may differ."
+  },
+  {
+    "name": "Vite",
+    "category": "web",
+    "url": "https://vite.dev/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Svelte",
+    "category": "web",
+    "url": "https://svelte.dev/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "OpenCV",
+    "category": "media",
+    "url": "https://opencv.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Inkscape",
+    "category": "design",
+    "url": "https://inkscape.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "GIMP",
+    "category": "design",
+    "url": "https://www.gimp.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "MeshLab",
+    "category": "3d",
+    "url": "https://www.meshlab.net/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "glTF Transform",
+    "category": "3d",
+    "url": "https://gltf-transform.dev/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Bevy",
+    "category": "gamedev",
+    "url": "https://bevy.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Pandoc",
+    "category": "documentation",
+    "url": "https://pandoc.org/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Docusaurus",
+    "category": "documentation",
+    "url": "https://docusaurus.io/",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Zstandard",
+    "category": "development",
+    "url": "https://github.com/facebook/zstd",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "OpenSSF Scorecard",
+    "category": "security",
+    "url": "https://github.com/ossf/scorecard",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "MarkItDown",
+    "category": "documentation",
+    "url": "https://github.com/microsoft/markitdown",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/microsoft/markitdown/blob/main/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; optional converters and services may differ."
+  },
+  {
+    "name": "ggml",
+    "category": "local-ai",
+    "url": "https://github.com/ggml-org/ggml",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/ggml-org/ggml/blob/master/LICENSE",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository code; models and third-party components are separate."
+  },
+  {
+    "name": "Pyodide",
+    "category": "web",
+    "url": "https://github.com/pyodide/pyodide",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MPL-2.0",
+    "license_source": "https://github.com/pyodide/pyodide",
+    "license_checked": "2026-12-17",
+    "license_scope": "Repository licensing label; Python packages and bundled components are separate."
+  }
+]

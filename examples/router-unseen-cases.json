@@ -1,0 +1,162 @@
+[
+  {
+    "lang": "en",
+    "query": "Check why the webpage takes so long to become interactive",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "ru",
+    "query": "Страница долго открывается на бюджетном телефоне",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "en",
+    "query": "A user cannot reach the modal close button with Tab",
+    "expected": "accessibility-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Пользователь не может закрыть окно с клавиатуры",
+    "expected": "accessibility-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Figure out what changed between the passing and failing builds",
+    "expected": "bug-triage"
+  },
+  {
+    "lang": "ru",
+    "query": "После обновления сборка перестала запускаться",
+    "expected": "bug-triage"
+  },
+  {
+    "lang": "en",
+    "query": "Keep the assistant from rereading every source file on each turn",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "ru",
+    "query": "Не перечитывай весь проект в каждом сообщении",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "en",
+    "query": "Review whether an artist permits us to redistribute the texture",
+    "expected": "asset-license-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Можно ли распространять чужую текстуру вместе с игрой",
+    "expected": "asset-license-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Check what happens when the connection drops during a local save",
+    "expected": "offline-data"
+  },
+  {
+    "lang": "ru",
+    "query": "Как восстановить данные после сбоя браузера",
+    "expected": "offline-data"
+  },
+  {
+    "lang": "en",
+    "query": "Check the CSV header and count empty fields without displaying names",
+    "expected": "csv-quality-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Проведи аудит CSV с пустыми строками без вывода значений",
+    "expected": "csv-quality-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Find every broken anchor on the deployable site",
+    "expected": "static-link-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "На сайте появились битые ссылки после переноса",
+    "expected": "static-link-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Check the ZIP integrity before publishing the archive",
+    "expected": "portable-archive-review"
+  },
+  {
+    "lang": "ru",
+    "query": "Нужна проверка ZIP перед распространением",
+    "expected": "portable-archive-review"
+  },
+  {
+    "lang": "en",
+    "query": "Prepare a task brief for a coding assistant with acceptance checks",
+    "expected": "task-brief-design"
+  },
+  {
+    "lang": "ru",
+    "query": "Сделай задание для ИИ с условиями приёмки",
+    "expected": "task-brief-design"
+  },
+  {
+    "lang": "en",
+    "query": "Design a way for separate workers to merge their changes safely",
+    "expected": "agent-coordination"
+  },
+  {
+    "lang": "ru",
+    "query": "Как разделить работу между несколькими помощниками",
+    "expected": "agent-coordination"
+  },
+  {
+    "lang": "en",
+    "query": "Determine whether a small language model fits in 8 GB VRAM",
+    "expected": "local-ai-fit"
+  },
+  {
+    "lang": "ru",
+    "query": "Подбери нейросеть для видеокарты с небольшой памятью",
+    "expected": "local-ai-fit"
+  },
+  {
+    "lang": "en",
+    "query": "Explain why the response format violates the API contract",
+    "expected": "api-contract"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверь контракт API между сервером и клиентом",
+    "expected": "api-contract"
+  },
+  {
+    "lang": "en",
+    "query": "We need to reconstruct the last valid state from backups",
+    "expected": "backup-restore"
+  },
+  {
+    "lang": "ru",
+    "query": "Восстанови рабочую копию из резервной копии",
+    "expected": "backup-restore"
+  },
+  {
+    "lang": "en",
+    "query": "Give me a recipe for vegetable soup",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Сколько времени варить картофель",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Write a poem about the rain",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Расскажи смешную сказку про кота",
+    "expected": null
+  }
+]

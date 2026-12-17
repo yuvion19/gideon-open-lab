@@ -1,0 +1,29 @@
+name: Suggest a skill
+description: Propose a reusable, testable AI workflow.
+title: "Skill: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem and intended audience
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Suggested procedure, stop conditions and verification
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example and expected result
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Contribution checklist
+      options:
+        - label: This is original or appropriately licensed material with no private data.
+          required: true

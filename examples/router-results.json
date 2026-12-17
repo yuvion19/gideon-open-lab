@@ -1,0 +1,609 @@
+{
+  "cases": 58,
+  "top1": 58,
+  "top3": 58,
+  "samples": 1160,
+  "median_ms": 0.3387,
+  "min_ms": 0.319,
+  "max_ms": 3.8558,
+  "python": "3.13.5",
+  "system": "Linux",
+  "rows": [
+    {
+      "query": "Audit keyboard accessibility and WCAG labels",
+      "lang": "en",
+      "expected": "accessibility-audit",
+      "ranked": [
+        "accessibility-audit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить клавиатура и контраст",
+      "lang": "ru",
+      "expected": "accessibility-audit",
+      "ranked": [
+        "accessibility-audit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Review a code diff before merging",
+      "lang": "en",
+      "expected": "code-review",
+      "ranked": [
+        "code-review"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Найти ошибка и провести отладка",
+      "lang": "ru",
+      "expected": "bug-triage",
+      "ranked": [
+        "bug-triage"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Validate OpenAPI API schema",
+      "lang": "en",
+      "expected": "api-contract",
+      "ranked": [
+        "api-contract",
+        "data-quality"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить контракт API перед изменением",
+      "lang": "ru",
+      "expected": "api-contract",
+      "ranked": [
+        "api-contract"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Prepare a context pack with file manifest",
+      "lang": "en",
+      "expected": "context-pack",
+      "ranked": [
+        "context-pack",
+        "hyperflow",
+        "release-packaging"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Уменьшить контекст и токены",
+      "lang": "ru",
+      "expected": "hyperflow",
+      "ranked": [
+        "hyperflow",
+        "context-pack"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Audit texture license before redistribution",
+      "lang": "en",
+      "expected": "asset-license-audit",
+      "ranked": [
+        "asset-license-audit",
+        "dependency-audit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить лицензия ассетов и атрибуция",
+      "lang": "ru",
+      "expected": "asset-license-audit",
+      "ranked": [
+        "asset-license-audit",
+        "dependency-audit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Measure latency throughput benchmark",
+      "lang": "en",
+      "expected": "benchmark-design",
+      "ranked": [
+        "benchmark-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Выполнить замеры производительность",
+      "lang": "ru",
+      "expected": "benchmark-design",
+      "ranked": [
+        "benchmark-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Design an offline HTML browser app",
+      "lang": "en",
+      "expected": "html-offline-app",
+      "ranked": [
+        "html-offline-app",
+        "offline-data"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить IndexedDB хранилище офлайн",
+      "lang": "ru",
+      "expected": "offline-data",
+      "ranked": [
+        "offline-data",
+        "html-offline-app"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Test a regression fixture",
+      "lang": "en",
+      "expected": "test-design",
+      "ranked": [
+        "test-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Подготовить тест и регрессия",
+      "lang": "ru",
+      "expected": "test-design",
+      "ranked": [
+        "test-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Choose a local LLM GPU VRAM configuration",
+      "lang": "en",
+      "expected": "local-ai-fit",
+      "ranked": [
+        "local-ai-fit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Подобрать локальный нейросеть видеокарта",
+      "lang": "ru",
+      "expected": "local-ai-fit",
+      "ranked": [
+        "local-ai-fit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Audit a dependency package license",
+      "lang": "en",
+      "expected": "dependency-audit",
+      "ranked": [
+        "dependency-audit",
+        "release-packaging"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить зависимость лицензия пакет",
+      "lang": "ru",
+      "expected": "dependency-audit",
+      "ranked": [
+        "dependency-audit"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Review an MCP connector integration",
+      "lang": "en",
+      "expected": "mcp-integration-review",
+      "ranked": [
+        "mcp-integration-review",
+        "code-review"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить коннектор MCP и доступ",
+      "lang": "ru",
+      "expected": "mcp-integration-review",
+      "ranked": [
+        "mcp-integration-review"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Check design tokens and component states",
+      "lang": "en",
+      "expected": "design-system",
+      "ranked": [
+        "design-system",
+        "hyperflow"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Согласовать дизайн система и дизайн токены",
+      "lang": "ru",
+      "expected": "design-system",
+      "ranked": [
+        "design-system",
+        "hyperflow"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Prepare release archive checksum",
+      "lang": "en",
+      "expected": "release-packaging",
+      "ranked": [
+        "release-packaging",
+        "security-release"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить релиз архив сборка хеш",
+      "lang": "ru",
+      "expected": "release-packaging",
+      "ranked": [
+        "release-packaging",
+        "security-release"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Test backup restore rollback",
+      "lang": "en",
+      "expected": "backup-restore",
+      "ranked": [
+        "backup-restore",
+        "offline-data",
+        "test-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить резервная копия и восстановление",
+      "lang": "ru",
+      "expected": "backup-restore",
+      "ranked": [
+        "backup-restore",
+        "offline-data"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Plan LOD for GLB mesh",
+      "lang": "en",
+      "expected": "3d-performance",
+      "ranked": [
+        "3d-performance"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Сравнить фото референсы точность 3D",
+      "lang": "ru",
+      "expected": "3d-reference-audit",
+      "ranked": [
+        "3d-reference-audit",
+        "3d-performance"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Evaluate prompt with rubric",
+      "lang": "en",
+      "expected": "prompt-evaluation",
+      "ranked": [
+        "prompt-evaluation"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить промпт оценка качества",
+      "lang": "ru",
+      "expected": "prompt-evaluation",
+      "ranked": [
+        "prompt-evaluation"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Plan parallel agent coordination",
+      "lang": "en",
+      "expected": "agent-coordination",
+      "ranked": [
+        "agent-coordination"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Координировать субагенты параллельно",
+      "lang": "ru",
+      "expected": "agent-coordination",
+      "ranked": [
+        "agent-coordination"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Review game physics simulation",
+      "lang": "en",
+      "expected": "game-loop",
+      "ranked": [
+        "game-loop",
+        "code-review"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить физика анимация игра",
+      "lang": "ru",
+      "expected": "game-loop",
+      "ranked": [
+        "game-loop"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Remove secrets before public export",
+      "lang": "en",
+      "expected": "privacy-sanitize",
+      "ranked": [
+        "privacy-sanitize"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Убрать утечки перед публикация",
+      "lang": "ru",
+      "expected": "privacy-sanitize",
+      "ranked": [
+        "privacy-sanitize"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Document repository onboarding architecture",
+      "lang": "en",
+      "expected": "repository-onboarding",
+      "ranked": [
+        "repository-onboarding"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Подготовить передача проект перенос",
+      "lang": "ru",
+      "expected": "project-handoff",
+      "ranked": [
+        "project-handoff"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Review CSV dataset duplicates",
+      "lang": "en",
+      "expected": "data-quality",
+      "ranked": [
+        "data-quality",
+        "code-review"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Проверить таблица данные дубликаты",
+      "lang": "ru",
+      "expected": "data-quality",
+      "ranked": [
+        "data-quality",
+        "privacy-sanitize"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Audit web site speed with Lighthouse",
+      "lang": "en",
+      "expected": "web-performance",
+      "ranked": [
+        "web-performance"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Измерить скорость загрузка сайт",
+      "lang": "ru",
+      "expected": "web-performance",
+      "ranked": [
+        "web-performance",
+        "benchmark-design"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Write documentation and README",
+      "lang": "en",
+      "expected": "documentation",
+      "ranked": [
+        "documentation"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Подготовить документация руководство",
+      "lang": "ru",
+      "expected": "documentation",
+      "ranked": [
+        "documentation"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Research free open-source tools",
+      "lang": "en",
+      "expected": "free-tool-research",
+      "ranked": [
+        "free-tool-research"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Найти бесплатно инструменты поиск",
+      "lang": "ru",
+      "expected": "free-tool-research",
+      "ranked": [
+        "free-tool-research"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Make tea",
+      "lang": "en",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Приготовить чай",
+      "lang": "ru",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Reconcile an invoice",
+      "lang": "en",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Написать поздравление",
+      "lang": "ru",
+      "expected": null,
+      "ranked": [],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Find the root cause of a crash",
+      "lang": "en",
+      "expected": "bug-triage",
+      "ranked": [
+        "bug-triage"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Почему приложение падает при запуске",
+      "lang": "ru",
+      "expected": "bug-triage",
+      "ranked": [
+        "bug-triage",
+        "html-offline-app"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Make our website load faster",
+      "lang": "en",
+      "expected": "web-performance",
+      "ranked": [
+        "web-performance"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Ускорить загрузку сайта",
+      "lang": "ru",
+      "expected": "web-performance",
+      "ranked": [
+        "web-performance"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Review permissions for external tools",
+      "lang": "en",
+      "expected": "mcp-integration-review",
+      "ranked": [
+        "mcp-integration-review",
+        "code-review"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "query": "Оценить права доступа интеграции",
+      "lang": "ru",
+      "expected": "mcp-integration-review",
+      "ranked": [
+        "mcp-integration-review"
+      ],
+      "top1": true,
+      "top3": true
+    }
+  ]
+}

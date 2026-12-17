@@ -1,0 +1,212 @@
+[
+  {
+    "lang": "en",
+    "query": "Our landing page stutters on low-end mobile devices",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "ru",
+    "query": "Лендинг тормозит на слабом смартфоне",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "en",
+    "query": "Screen reader announces nothing when opening the dialog",
+    "expected": "accessibility-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Скринридер не озвучивает кнопку отправки",
+    "expected": "accessibility-audit"
+  },
+  {
+    "lang": "en",
+    "query": "The program stopped working after the latest update",
+    "expected": "bug-triage"
+  },
+  {
+    "lang": "ru",
+    "query": "Программа вылетает после обновления",
+    "expected": "bug-triage"
+  },
+  {
+    "lang": "en",
+    "query": "Avoid repeatedly loading the entire conversation into the assistant",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "ru",
+    "query": "Не загружать всю переписку в модель каждый раз",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "en",
+    "query": "May we redistribute a purchased sound effect with our product?",
+    "expected": "asset-license-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Разрешено ли включить чужую фотографию в коммерческий релиз?",
+    "expected": "asset-license-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Preserve drafts after closing the browser tab",
+    "expected": "offline-data"
+  },
+  {
+    "lang": "ru",
+    "query": "Черновик исчезает при перезагрузке вкладки",
+    "expected": "offline-data"
+  },
+  {
+    "lang": "en",
+    "query": "Inspect a comma-separated file for inconsistent column counts",
+    "expected": "csv-quality-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверить количество столбцов в CSV без раскрытия содержимого",
+    "expected": "csv-quality-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Our documentation navigation points to nonexistent local pages",
+    "expected": "static-link-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "После переезда документации не открываются внутренние страницы по ссылкам",
+    "expected": "static-link-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Reject case-insensitive filename collisions inside the compressed bundle",
+    "expected": "portable-archive-review"
+  },
+  {
+    "lang": "ru",
+    "query": "В архиве конфликтуют имена файлов без учёта регистра",
+    "expected": "portable-archive-review"
+  },
+  {
+    "lang": "en",
+    "query": "Specify the desired outcome and acceptance criteria for an AI developer",
+    "expected": "task-brief-design"
+  },
+  {
+    "lang": "ru",
+    "query": "Сформулируй ТЗ нейросети и критерии приёмки",
+    "expected": "task-brief-design"
+  },
+  {
+    "lang": "en",
+    "query": "Prevent two coding assistants from editing the same files simultaneously",
+    "expected": "agent-coordination"
+  },
+  {
+    "lang": "ru",
+    "query": "Два помощника меняют одни и те же файлы одновременно",
+    "expected": "agent-coordination"
+  },
+  {
+    "lang": "en",
+    "query": "Will a quantized language model run on my graphics card?",
+    "expected": "local-ai-fit"
+  },
+  {
+    "lang": "ru",
+    "query": "Хватит ли видеопамяти для квантизированной нейросети?",
+    "expected": "local-ai-fit"
+  },
+  {
+    "lang": "en",
+    "query": "Verify that server responses comply with the documented JSON schema",
+    "expected": "api-contract"
+  },
+  {
+    "lang": "ru",
+    "query": "Сервер возвращает поля не по спецификации интерфейса API",
+    "expected": "api-contract"
+  },
+  {
+    "lang": "en",
+    "query": "Recover the last known good copy from a snapshot",
+    "expected": "backup-restore"
+  },
+  {
+    "lang": "ru",
+    "query": "Восстановить проект из сохранённого снимка",
+    "expected": "backup-restore"
+  },
+  {
+    "lang": "en",
+    "query": "Reduce polygon count without damaging the silhouette",
+    "expected": "3d-performance"
+  },
+  {
+    "lang": "ru",
+    "query": "Уменьши число полигонов модели без потери силуэта",
+    "expected": "3d-performance"
+  },
+  {
+    "lang": "en",
+    "query": "Measure frame time across repeated controlled runs",
+    "expected": "benchmark-design"
+  },
+  {
+    "lang": "ru",
+    "query": "Сравни время кадра в нескольких одинаковых прогонах",
+    "expected": "benchmark-design"
+  },
+  {
+    "lang": "en",
+    "query": "Compare generated building facades against actual photographs",
+    "expected": "3d-reference-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Сверь фасад здания с настоящими фотографиями",
+    "expected": "3d-reference-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Write a recipe for a blueberry pie",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Как сварить рис на ужин",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Tell me about the history of jazz",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Сочини стихотворение о зиме",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Hello there",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Добрый вечер",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Improve everything",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Сделай лучше",
+    "expected": null
+  }
+]

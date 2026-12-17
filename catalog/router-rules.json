@@ -1,0 +1,319 @@
+{
+  "3d-performance": [
+    "polygon*",
+    "полигон*",
+    "draw call*",
+    "triangle count",
+    "треугольник*",
+    "mesh decimat*",
+    "lod",
+    "gltf",
+    "glb"
+  ],
+  "3d-reference-audit": [
+    "facade* photo*",
+    "building photograph*",
+    "фасад* фото*",
+    "здани* фотограф*",
+    "reference image*",
+    "свер* референс*",
+    "photogrammetr*"
+  ],
+  "accessibility-audit": [
+    "screen reader",
+    "скринридер*",
+    "keyboard",
+    "клавиатур*",
+    "wcag",
+    "tab focus",
+    "modal tab",
+    "aria",
+    "focus trap",
+    "фокус клавиатур*",
+    "контраст*"
+  ],
+  "agent-coordination": [
+    "multiple assistant*",
+    "separate worker*",
+    "parallel agent*",
+    "coding assistant* same file*",
+    "помощник* одновременно",
+    "нескольк* помощник*",
+    "субагент*",
+    "agent orchestrat*",
+    "координ* агент*",
+    "конфликт* агент*"
+  ],
+  "api-contract": [
+    "api contract",
+    "api schema",
+    "api спецификац*",
+    "openapi",
+    "server response* schema",
+    "json schema response*",
+    "контракт* api",
+    "ответ* сервер* схем*"
+  ],
+  "asset-license-audit": [
+    "redistribut* texture*",
+    "redistribut* sound*",
+    "redistribut* asset*",
+    "texture* licen*",
+    "распростран* текстур*",
+    "чуж* фотограф* коммерческ*",
+    "asset* licen*",
+    "лицензи* ассет*",
+    "музык* лиценз*",
+    "sound effect* licen*"
+  ],
+  "backup-restore": [
+    "backup* restor*",
+    "recover* snapshot*",
+    "restore* snapshot*",
+    "last valid state backup*",
+    "восстанов* резервн* копи*",
+    "восстанов* сним*",
+    "резервн* копи*",
+    "rollback",
+    "откат*"
+  ],
+  "benchmark-design": [
+    "frame time measure*",
+    "frame time run*",
+    "время кадр* прогон*",
+    "benchmark*",
+    "latency throughput",
+    "repeated measur*",
+    "замер* производительност*",
+    "сравн* прогон*"
+  ],
+  "bug-triage": [
+    "stopped working",
+    "failing build*",
+    "after update crash*",
+    "after update stopped",
+    "program stopped",
+    "перестал* запуска*",
+    "вылета* обновлен*",
+    "не запуска*",
+    "пада* запуск*",
+    "root cause",
+    "regression crash*",
+    "ошиб* отлад*"
+  ],
+  "code-review": [
+    "code diff",
+    "review* code",
+    "pull request review*",
+    "ревью код*",
+    "проверк* исходник*",
+    "static analysis code"
+  ],
+  "context-pack": [
+    "context pack",
+    "context manifest",
+    "file manifest",
+    "карта контекст*",
+    "контекст* манифест*"
+  ],
+  "csv-quality-audit": [
+    "csv header*",
+    "csv column*",
+    "csv столбц*",
+    "csv пуст*",
+    "csv audit",
+    "аудит csv",
+    "comma separated column*",
+    "csv delimiter*"
+  ],
+  "data-quality": [
+    "dataset duplicate*",
+    "missing value*",
+    "таблиц* дубликат*",
+    "пропуск* данн*",
+    "data quality",
+    "duplicate* record*",
+    "дубликат* запис*"
+  ],
+  "dependency-audit": [
+    "dependenc* licen*",
+    "dependenc* audit",
+    "supply chain",
+    "зависимост* лицензи*",
+    "пакет* зависимост*",
+    "vulnerab* dependenc*"
+  ],
+  "design-system": [
+    "design token*",
+    "design system",
+    "component state*",
+    "дизайн токен*",
+    "дизайн систем*",
+    "компонент* интерфейс*"
+  ],
+  "documentation": [
+    "write readme",
+    "readme file",
+    "user manual",
+    "документаци* руководств*",
+    "напис* документаци*"
+  ],
+  "free-tool-research": [
+    "free open source",
+    "free alternative*",
+    "бесплатн* аналог*",
+    "бесплатн* инструмент*",
+    "open source tool*"
+  ],
+  "game-loop": [
+    "fixed timestep",
+    "game physic*",
+    "game loop",
+    "игров* физик*",
+    "игров* цикл*",
+    "animation simulation"
+  ],
+  "html-offline-app": [
+    "offline html",
+    "html offline",
+    "html офлайн",
+    "автономн* html",
+    "browser app offline"
+  ],
+  "hyperflow": [
+    "reread* file*",
+    "repeated* conversation",
+    "entire conversation assistant",
+    "не перечитыва* проект*",
+    "всю переписк* модел*",
+    "context token*",
+    "контекст* токен*",
+    "hyperflow",
+    "повторн* контекст*"
+  ],
+  "local-ai-fit": [
+    "vram",
+    "gpu memory",
+    "language model graphic* card*",
+    "quantiz* model",
+    "нейросет* видеокарт*",
+    "видеопамят*",
+    "локальн* модел*",
+    "local llm",
+    "video memory"
+  ],
+  "mcp-integration-review": [
+    "mcp",
+    "connector permission*",
+    "tool schema",
+    "external tool* permission*",
+    "коннектор* доступ*",
+    "прав* доступ* интеграци*"
+  ],
+  "offline-data": [
+    "local save connection",
+    "browser crash* data",
+    "browser tab draft*",
+    "draft* browser",
+    "черновик* вкладк*",
+    "данн* сбой* браузер*",
+    "indexeddb",
+    "storage offline",
+    "хранилищ* офлайн",
+    "данн* сбо* браузер*"
+  ],
+  "portable-archive-review": [
+    "zip integrity",
+    "проверк* zip",
+    "filename collision*",
+    "case insensitive filename*",
+    "архив* конфликт* имен*",
+    "zip traversal",
+    "archive symlink*"
+  ],
+  "privacy-sanitize": [
+    "public export secret*",
+    "personal data publish*",
+    "публикаци* утеч*",
+    "личн* данн* публикац*",
+    "privacy sanitiz*",
+    "redact* export*"
+  ],
+  "project-handoff": [
+    "project handoff",
+    "transfer project",
+    "переда* проект*",
+    "handover",
+    "миграци* проект*"
+  ],
+  "prompt-evaluation": [
+    "prompt rubric",
+    "prompt eval*",
+    "промпт* оценк*",
+    "сравн* промпт*",
+    "evaluation prompt*"
+  ],
+  "release-packaging": [
+    "release checksum",
+    "release archive",
+    "сборк* релиз*",
+    "архив* хеш*",
+    "reproducible build",
+    "воспроизводим* сборк*"
+  ],
+  "repository-onboarding": [
+    "repository architecture",
+    "repo onboarding",
+    "архитектур* репозитор*",
+    "onboard* repository"
+  ],
+  "security-release": [
+    "credential scan",
+    "secret scan",
+    "утечк* ключ*",
+    "security release",
+    "безопасност* релиз*"
+  ],
+  "static-link-audit": [
+    "broken anchor*",
+    "broken link*",
+    "бит* ссылк*",
+    "бит* якор*",
+    "navigation nonexistent*",
+    "внутренн* страниц* ссылк*",
+    "internal link audit",
+    "проверк* ссылок"
+  ],
+  "task-brief-design": [
+    "task brief",
+    "acceptance brief",
+    "задани* ии",
+    "конструктор* задани*",
+    "acceptance criteria assistant",
+    "acceptance criteria ai",
+    "тз нейросет*",
+    "критери* приёмк*",
+    "критери* приемк*"
+  ],
+  "test-design": [
+    "regression fixture",
+    "regression test",
+    "тест* регресси*",
+    "test case*",
+    "тестов* сценар*",
+    "unit test*"
+  ],
+  "web-performance": [
+    "webpage interactive",
+    "page load*",
+    "website load*",
+    "landing page stutter*",
+    "лендинг* тормоз*",
+    "страниц* долго открыва*",
+    "lighthouse",
+    "core web vitals",
+    "загрузк* сайт*",
+    "сайт* медлен*",
+    "web site speed"
+  ]
+}

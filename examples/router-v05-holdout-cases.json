@@ -1,0 +1,182 @@
+[
+  {
+    "lang": "en",
+    "query": "Image assets have pushed our mobile page load past five seconds",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "ru",
+    "query": "Мобильная версия сайта загружается слишком медленно",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "en",
+    "query": "Users with assistive technology need accessible names on icon buttons",
+    "expected": "accessibility-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Как сделать видимым индикатор фокуса на кнопках",
+    "expected": "accessibility-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Our latest commit introduced an exception during startup",
+    "expected": "bug-triage"
+  },
+  {
+    "lang": "ru",
+    "query": "После патча появилась ошибка при запуске",
+    "expected": "bug-triage"
+  },
+  {
+    "lang": "en",
+    "query": "Compress repetitive conversation history without losing decisions",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "ru",
+    "query": "Сократи число токенов, сохрани решения и контекст",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "en",
+    "query": "Determine attribution obligations for a downloaded character model",
+    "expected": "asset-license-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверить лицензию купленной 3D-модели",
+    "expected": "asset-license-audit"
+  },
+  {
+    "lang": "en",
+    "query": "IndexedDB transactions may be interrupted by a refresh",
+    "expected": "offline-data"
+  },
+  {
+    "lang": "ru",
+    "query": "Нужно сохранять локальные данные между сеансами",
+    "expected": "offline-data"
+  },
+  {
+    "lang": "en",
+    "query": "Identify malformed CSV records before importing them",
+    "expected": "csv-quality-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "В CSV есть строки с разным числом полей",
+    "expected": "csv-quality-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Locate dead hyperlinks inside generated documentation",
+    "expected": "static-link-audit"
+  },
+  {
+    "lang": "ru",
+    "query": "Найдите якоря, которые ведут в никуда",
+    "expected": "static-link-audit"
+  },
+  {
+    "lang": "en",
+    "query": "Ensure the ZIP cannot contain a parent-directory path",
+    "expected": "portable-archive-review"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверить архив на выход за пределы папки при распаковке",
+    "expected": "portable-archive-review"
+  },
+  {
+    "lang": "en",
+    "query": "Write clear acceptance criteria for an AI assistant",
+    "expected": "task-brief-design"
+  },
+  {
+    "lang": "ru",
+    "query": "Составь задание для ИИ с измеримым результатом",
+    "expected": "task-brief-design"
+  },
+  {
+    "lang": "en",
+    "query": "Orchestrate independent agents with dependency barriers",
+    "expected": "agent-coordination"
+  },
+  {
+    "lang": "ru",
+    "query": "Распредели задачи между субагентами",
+    "expected": "agent-coordination"
+  },
+  {
+    "lang": "en",
+    "query": "Estimate RAM and VRAM for a quantized LLM",
+    "expected": "local-ai-fit"
+  },
+  {
+    "lang": "ru",
+    "query": "Подобрать локальную языковую модель на старый компьютер",
+    "expected": "local-ai-fit"
+  },
+  {
+    "lang": "en",
+    "query": "Generate contract tests for the OpenAPI specification",
+    "expected": "api-contract"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверь схему API и обязательные поля ответа",
+    "expected": "api-contract"
+  },
+  {
+    "lang": "en",
+    "query": "Restore a known-good backup after accidental corruption",
+    "expected": "backup-restore"
+  },
+  {
+    "lang": "ru",
+    "query": "Нужен безопасный откат к предыдущей версии",
+    "expected": "backup-restore"
+  },
+  {
+    "lang": "en",
+    "query": "Read a bedtime story about a dragon",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Назови столицу Канады",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Review my grocery budget",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Найди бесплатный рецепт супа",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Choose a model of running shoes",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Нарисуй игрового кота",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Help me decide what to do",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Что сегодня приготовить?",
+    "expected": null
+  }
+]

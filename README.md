@@ -2,11 +2,9 @@
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.6.1.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.6.0.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
-
-[Live library (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/) · [Public source download (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/download.html)
 
 ## Start here
 
