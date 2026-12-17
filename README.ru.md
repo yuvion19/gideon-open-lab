@@ -53,3 +53,5 @@ python tools/release.py verify ../GIDEON-Open-Lab.zip
 ## Сообщество
 
 [Руководство участника](docs/community.md) · [Правила поведения](CODE_OF_CONDUCT.md). Пять тематических наборов навыков можно просмотреть командой `python tools/install_pack.py --list --lang ru`. В каталоге 43 ресурса, из них 16 имеют датированные ссылки на первоисточники лицензий. Запуск сторонних программ не проверен.
+
+Browser chat exporter preview / Браузерный экспорт навыков: [guide / инструкция](docs/chat-export.md).

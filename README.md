@@ -6,7 +6,7 @@ An independent community-oriented collection of agent instructions and small too
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-[GitHub repository](https://github.com/yuvion19/gideon-open-lab) · [CI results](https://github.com/yuvion19/gideon-open-lab/actions) · [Live library (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/) · [Verified site archive (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/download.html)
+[GitHub repository](https://github.com/yuvion19/gideon-open-lab) · [CI results](https://github.com/yuvion19/gideon-open-lab/actions) · [Live library (0.6.2)](https://drevniy-rusalka-qy3.pusk.io/) · [Verified site archive (0.6.0)](https://drevniy-rusalka-qy3.pusk.io/download.html)
 
 **New to AI skills?** [Start without installing anything](docs/quickstart.md). Download the current repository snapshot from GitHub using Code → Download ZIP; that snapshot is not the separately manifest-verified site archive.
 
@@ -64,3 +64,5 @@ See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link c
 ## Community
 
 [Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Five skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
+
+Browser chat exporter preview / Браузерный экспорт навыков: [guide / инструкция](docs/chat-export.md).
