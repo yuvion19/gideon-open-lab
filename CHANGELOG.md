@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2 — macOS installer compatibility
+
+- Fix rejection of the standard macOS `/var` and `/tmp` aliases in single-skill, project-profile and pack installation. Only exact direct system aliases are rewritten; arbitrary and nested symlinks remain rejected.
+- Add seven alias regression cases and make profile assertions portable across canonical temporary paths.
+- Update public onboarding, contribution links and CI evidence. The website archive remains separately versioned.
+
 ## 0.6.1 — Git distribution
 
 - Recover the six archived source snapshots as Git commits and annotated version tags, without importing private repositories or claiming original commit history.

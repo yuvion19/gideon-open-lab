@@ -6,9 +6,9 @@ import re
 import sys
 
 if __package__:
-    from .install_skill import install, project_target, PROFILES, ROOT
+    from .install_skill import install, project_target, PROFILES, ROOT, checked_target
 else:
-    from install_skill import install, project_target, PROFILES, ROOT
+    from install_skill import install, project_target, PROFILES, ROOT, checked_target
 
 NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 
@@ -44,11 +44,8 @@ def plan(name, target, lang='en', root=ROOT):
     pack=next((p for p in load_packs(root) if p['name']==name),None)
     if pack is None:
         raise ValueError('unknown pack')
-    target=Path(target).expanduser().absolute()
-    # Reject regular-file ancestors and case-insensitive collisions even on Linux.
-    for p in (target,*target.parents):
-        if p.is_symlink() or (p.exists() and not p.is_dir()):
-            raise ValueError('invalid target ancestor')
+    target=checked_target(target)
+    # Reject case-insensitive collisions even on Linux.
     occupied={p.name.casefold() for p in target.iterdir()} if target.is_dir() else set()
     if any(n.casefold() in occupied for n in pack['skills']):
         raise FileExistsError('pack conflicts with an existing skill; nothing written')

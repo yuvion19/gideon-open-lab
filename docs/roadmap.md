@@ -20,3 +20,8 @@ Five curated skill packs, dated license-source evidence, searchable catalog and 
 ## 0.6.1
 
 Git distribution candidate with recovered snapshot history, portable line endings and expanded CI configuration. Keep the existing 0.6.0 site intact until a newer web build is validated and published. Next: create the remote repository, push and verify actual CI, then continue with real client trials and independently designed evaluations.
+
+
+## 0.6.2
+
+The public repository is live. Address the first macOS CI failures and verify the full matrix before a stable release. Improve beginner onboarding and public contribution links. Next: independently collected task evaluations, actual agent-client trials and evidence-backed catalog/runtime reviews.

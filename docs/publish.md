@@ -1,29 +1,19 @@
 # Publishing checklist / Публикация
 
-This package is a local release candidate, not a published GitHub repository. Do not make a private repository public to reuse its history.
+The public repository is [yuvion19/gideon-open-lab](https://github.com/yuvion19/gideon-open-lab). See [actual CI runs](https://github.com/yuvion19/gideon-open-lab/actions) for the current commit. The website and its verified source archive are separate releases at [the public library](https://drevniy-rusalka-qy3.pusk.io/) and [download page](https://drevniy-rusalka-qy3.pusk.io/download.html), both still at 0.6.0 when the 0.6.2 patch was prepared.
 
-1. Review content and licensing; run `python tools/check.py`, `python tools/build_site.py --check` and `python -m unittest discover -s tests -v`. Review the ZIP manifest and inspect the exact files for secrets with a dedicated scanner. The built-in checker is only a basic filter.
-2. Create a new, empty repository using your own signed-in GitHub account: https://github.com/new. Choose public visibility only after review. Do not import private histories or real fixtures. Upload the reviewed tree (including dotfiles), or initialize and push it using your normal approved Git workflow. No credentials should be pasted into a chat or committed.
-3. Enable GitHub Pages from the `main` branch and `/docs` folder in Settings → Pages if desired. The generated index is self-contained and does not rely on files outside `/docs`. See [GitHub's Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-4. Check the actual remote commit, CI run, site URL and anonymous accessibility. Record exact evidence. The CI workflow is configured but has not been run on GitHub in this package.
-5. Create a version tag/release only after validation. Publish checksum alongside the archive. A checksum is not a signature.
+1. Review content and licensing; run `python tools/check.py`, `python tools/build_site.py --check`, `python tools/link_audit.py docs` and `python -m unittest discover -s tests -v`. Review the ZIP manifest and use a dedicated secret scanner. The built-in checker is only a basic filter.
+2. Submit focused changes through an authorized Git workflow. Do not import private histories or real fixtures. Never paste credentials into chat or commit them. Do not force-push to the public branch.
+3. Verify the actual remote commit and all CI matrix jobs. Fix failures before tagging or claiming a stable release. Publish the exact archive SHA-256 alongside any release; it verifies integrity, not the identity of the author.
+4. If updating the website, keep the index, archive version and checksum in sync; test the public URL anonymously. Do not label an older download as the current repository version.
+5. GitHub Pages from `main` and `/docs` is an optional additional deployment; do not claim it is enabled until verified. See [GitHub's Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 For maintainers: edit `skills/*/SKILL.md`, `skills/*/SKILL.ru.md` and `catalog/skills.json`, regenerate the site (`python tools/build_site.py`) and run the checks again. Never include private data in skill examples.
 
-## Git distribution candidate 0.6.1
+## Source history
 
-The existing public 0.6.0 library is at https://drevniy-rusalka-qy3.pusk.io/ and its 0.6.0 source download at https://drevniy-rusalka-qy3.pusk.io/download.html. These are not a GitHub repository or a 0.6.1 deployment.
+The local 0.6.1 Git bundle reconstructs six older ZIP snapshots and contains seven local version tags. It is not the original development history, and those historical tags have not been verified on GitHub. Preserve the bundle separately; do not overwrite the existing public history to import it.
 
-The prepared Git bundle contains a `main` branch and annotated version tags. Its older commits reconstruct the previously supplied ZIP snapshots, not original development commits. The commit author is a project-only placeholder; set your own Git identity for future commits.
+## Для участников
 
-After reviewing the bundle and creating an empty public GitHub repository with no auto-generated README/license/gitignore, use an authenticated Git client:
-
-```sh
-git clone -b main GIDEON-Open-Lab-v0.6.1.bundle gideon-open-lab
-cd gideon-open-lab
-git remote set-url origin https://github.com/YOUR-ACCOUNT/gideon-open-lab.git
-git push -u origin main
-git push origin --tags
-```
-
-Replace `YOUR-ACCOUNT` with the signed-in account. Use normal browser/credential-manager authorization, never disclose a token in chat. Do not force-push or modify an unrelated repository. Confirm the remote branch and tags, anonymous visibility, and the actual CI results before claiming a successful GitHub release. The GitHub Actions workflow includes a six-job OS/Python matrix and a release-build verification step, but it has not executed remotely yet.
+Скачайте текущий снимок через Code → Download ZIP, а результаты проверок смотрите в разделе Actions. Для предложения исправления используйте [Issues](https://github.com/yuvion19/gideon-open-lab/issues/new/choose). Архив GitHub не равнозначен сборке с проверяемым манифестом, а успешная проверка не заменяет независимый аудит безопасности.

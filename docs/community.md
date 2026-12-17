@@ -1,6 +1,6 @@
 # Community starter / Для участников
 
-The library is an unpublished release candidate. Once a repository is created, use the tool and skill suggestion forms in `.github/ISSUE_TEMPLATE/`. Until then, keep feedback as local Markdown. No external account or service is required to use the offline package.
+The library has a [public GitHub repository](https://github.com/yuvion19/gideon-open-lab). Use the [issue forms](https://github.com/yuvion19/gideon-open-lab/issues/new/choose) for reproducible bugs, original skills or upstream references. No external account or service is required to use the offline package.
 
 ## Add evidence, not popularity claims
 
@@ -20,4 +20,4 @@ For an existing disposable project, use `--client codex --project ../demo` or `-
 
 ## Русский
 
-Предлагайте не просто ссылки, а конкретную задачу, первоисточник, условия лицензии, ограничения и воспроизводимый результат. Статус `source-reviewed` означает только просмотр источника лицензии, не аудит всей программы. Для установки набора сначала выполните команду без `--apply`. Если один из навыков уже существует, установщик откажется от записи всего набора на этапе предварительной проверки. При ошибке диска возможна неполная запись. Публичный репозиторий и служба модерации пока не запущены.
+Предлагайте не просто ссылки, а конкретную задачу, первоисточник, условия лицензии, ограничения и воспроизводимый результат. Статус `source-reviewed` означает только просмотр источника лицензии, не аудит всей программы. Для установки набора сначала выполните команду без `--apply`. Если один из навыков уже существует, установщик откажется от записи всего набора на этапе предварительной проверки. При ошибке диска возможна неполная запись. [Предложения и сообщения об ошибках](https://github.com/yuvion19/gideon-open-lab/issues/new/choose) принимаются через публичный GitHub. Срок ответа и работа службы модерации не гарантируются.

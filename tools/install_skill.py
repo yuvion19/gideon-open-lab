@@ -2,6 +2,22 @@
 from pathlib import Path
 import argparse, re, shutil, sys
 ROOT = Path(__file__).resolve().parents[1]
+# macOS exposes two standard system directories through root-owned aliases.
+# Only rewrite these exact, direct links; never resolve arbitrary target symlinks.
+DARWIN_PATH_ALIASES = {Path('/var'): Path('/private/var'), Path('/tmp'): Path('/private/tmp')}
+
+
+def checked_target(path: Path) -> Path:
+    target = Path(path).expanduser().absolute()
+    if sys.platform == 'darwin':
+        for alias, canonical in DARWIN_PATH_ALIASES.items():
+            if target == alias or alias in target.parents:
+                if alias.is_symlink() and alias.parent / alias.readlink() == canonical:
+                    target = canonical / target.relative_to(alias)
+                break
+    if any(p.is_symlink() or (p.exists() and not p.is_dir()) for p in (target, *target.parents)):
+        raise ValueError('invalid target ancestor')
+    return target
 
 def install(name: str, target: Path, apply: bool=False, root: Path=ROOT, lang: str="en") -> Path:
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',name) or len(name)>64: raise ValueError('invalid skill name')
@@ -10,8 +26,7 @@ def install(name: str, target: Path, apply: bool=False, root: Path=ROOT, lang: s
     if (root/'skills').is_symlink() or source.is_symlink() or not (source/'SKILL.md').is_file(): raise ValueError('unknown skill')
     if lang=='ru' and not (source/'SKILL.ru.md').is_file(): raise ValueError('missing Russian translation')
     if any(p.is_symlink() for p in source.rglob('*')): raise ValueError('skill contains a symlink')
-    target=target.expanduser().absolute()
-    if any(p.is_symlink() or (p.exists() and not p.is_dir()) for p in (target,*target.parents)): raise ValueError('invalid target ancestor')
+    target=checked_target(target)
     dest=target/name
     if dest.exists() or dest.is_symlink() or (target.is_dir() and any(p.name.casefold()==name.casefold() for p in target.iterdir())): raise FileExistsError('destination already exists; refusing overwrite')
     for filename in ('LICENSE','NOTICE'):
@@ -35,8 +50,8 @@ PROFILES = {'codex': Path('.agents/skills'), 'claude-code': Path('.claude/skills
 
 def project_target(client: str, project: Path) -> Path:
     if client not in PROFILES: raise ValueError('unknown client')
-    project=project.expanduser().absolute()
-    if not project.is_dir() or any(p.is_symlink() for p in (project,*project.parents)):
+    project=checked_target(project)
+    if not project.is_dir():
         raise ValueError('project must be an existing non-symlink directory')
     return project / PROFILES[client]
 

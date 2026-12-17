@@ -24,3 +24,10 @@ Pack installation was tested against project-local folders, not actual Codex or 
 ## 0.6.1 Git distribution checks
 
 The 0.6.0 report above remains historical evidence. The 0.6.1 changes do not alter skill or router content. Git history is reconstructed from all six supplied release ZIPs, not an original repository. Each restored commit tree was compared byte-for-byte with its corresponding archive. Earlier source versions remain unmaintained. Local verification uses the Python standard library and Git; the new GitHub Actions matrix is configured but not executed remotely. A basic scan of the archived snapshots found no matches for the tested credential patterns or internal workspace paths; this is not a comprehensive secret audit. The public website still serves 0.6.0.
+
+
+## 0.6.2 — first remote CI findings and local fix
+
+The 0.6.1 public `main` commit `fd5d616fc8f26dab04e719356370fb58197983c5` was checked against the local bundle: both trees were `eaf099f254a2d62c528a0d55108b20fd6c64eb3f`. The [first CI run](https://github.com/yuvion19/gideon-open-lab/actions/runs/50160672644) showed four successful Linux/Windows jobs and thirteen installer-related errors on macOS/Python 3.13 when inspected. The macOS/Python 3.10 job was still in progress at that inspection. The log shows a target under `/var/folders/…`; the installer incorrectly rejected the standard macOS system alias.
+
+The patch shares a narrowly scoped path check between both installers and the client-profile resolver. It does not generally dereference links. Local Python tests: 111 passed, including seven new simulated alias cases. Existing skills, router rules and the upstream catalog are unchanged. The new remote CI results must be checked separately. No concurrency safety guarantee or independent security certification is made.

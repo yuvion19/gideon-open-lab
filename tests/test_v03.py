@@ -26,10 +26,10 @@ class V03Tests(unittest.TestCase):
             with self.assertRaises(ValueError): install('hyperflow',Path(tmp),lang='xx')
     def test_codex_profile(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target=project_target('codex',Path(tmp)); self.assertEqual(target,Path(tmp)/'.agents/skills'); self.assertFalse(target.exists())
+            target=project_target('codex',Path(tmp)); self.assertEqual(target,Path(tmp).resolve()/'.agents/skills'); self.assertFalse(target.exists())
     def test_claude_profile(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target=project_target('claude-code',Path(tmp));self.assertEqual(target,Path(tmp)/'.claude/skills');self.assertFalse(target.exists())
+            target=project_target('claude-code',Path(tmp));self.assertEqual(target,Path(tmp).resolve()/'.claude/skills');self.assertFalse(target.exists())
     def test_missing_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError): project_target('codex',Path(tmp)/'missing')
