@@ -3,7 +3,7 @@
 ## 0.6.2 — macOS installer compatibility
 
 - Fix rejection of the standard macOS `/var` and `/tmp` aliases in single-skill, project-profile and pack installation. Only exact direct system aliases are rewritten; arbitrary and nested symlinks remain rejected.
-- Add seven alias regression cases and make profile assertions portable across canonical temporary paths.
+- Add seven alias regression cases and make profile assertions compare the existing project directory identity and exact client suffix, including Windows short-path aliases.
 - Update public onboarding, contribution links and CI evidence. The website archive remains separately versioned.
 
 ## 0.6.1 — Git distribution
