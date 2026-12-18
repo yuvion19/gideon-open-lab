@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.1 — consolidated local ecosystem candidate
+
+- Add 60 bilingual workflows and seven packs; retain the 40 existing skills and seven existing pack memberships.
+- Add dependency planning, bounded context selection and measured-cost arithmetic, explicit project-scoped SQLite notes, paired evaluation, Python diagnosis, glTF structural checks a read-only MCP stdio server, an allowlisted local workflow runner and a unified CLI.
+- Add a static starter, maintainer attribution and consolidated onboarding.
+- Retain explicit limitations: no autonomous model execution, external runtime/license verification, physical Safari testing or new repository creation.
+
+
 ## 0.8.0 — practical workflow expansion
 
 - Add six original bilingual workflows for browser compatibility, localization/RTL, performance regression, source verification, resumable jobs and 3D scene validation; 40 skills in total.

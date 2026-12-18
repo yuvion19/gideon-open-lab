@@ -47,6 +47,7 @@ class V02Tests(unittest.TestCase):
         self.assertTrue(all(x in p.ids for x in p.copy_targets))
         for link in p.hrefs:
             if link.startswith('#'): self.assertIn(link[1:],p.ids)
+            elif link=='starter.html': self.assertTrue((ROOT/'docs'/link).is_file())
             else: self.assertTrue(link.startswith('https://'),link)
     def test_url_rejected(self):
         for u in ('javascript:alert(1)','http://example.org','https://a:b@example.org','https://[bad','https://example.org bad',None):

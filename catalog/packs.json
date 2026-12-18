@@ -1,9 +1,171 @@
 [
-  {"name":"starter","title":"AI engineering starter","title_ru":"Стартовый набор ИИ-инженера","skills":["hyperflow","task-brief-design","context-pack","test-design","project-handoff"]},
-  {"name":"web-quality","title":"Web quality","title_ru":"Качество веб-проектов","skills":["web-performance","accessibility-audit","html-offline-app","static-link-audit","design-system"]},
-  {"name":"secure-release","title":"Secure release","title_ru":"Безопасный релиз","skills":["security-release","privacy-sanitize","dependency-audit","release-packaging","portable-archive-review","backup-restore"]},
-  {"name":"3d-game","title":"3D and games","title_ru":"3D и игры","skills":["3d-reference-audit","3d-performance","asset-license-audit","game-loop","benchmark-design"]},
-  {"name":"data-quality","title":"Data quality","title_ru":"Качество данных","skills":["data-quality","csv-quality-audit","offline-data","api-contract","documentation"]},
-  {"name":"cross-browser-web","title":"Cross-browser and multilingual web","title_ru":"Браузеры и многоязычный веб","skills":["browser-compatibility","localization-rtl","accessibility-audit","performance-regression","static-link-audit"]},
-  {"name":"reliable-workflows","title":"Reliable workflows","title_ru":"Надёжные рабочие процессы","skills":["source-verification","resumable-jobs","backup-restore","test-design","project-handoff"]}
+  {
+    "name": "starter",
+    "title": "AI engineering starter",
+    "title_ru": "Стартовый набор ИИ-инженера",
+    "skills": [
+      "hyperflow",
+      "task-brief-design",
+      "context-pack",
+      "test-design",
+      "project-handoff"
+    ]
+  },
+  {
+    "name": "web-quality",
+    "title": "Web quality",
+    "title_ru": "Качество веб-проектов",
+    "skills": [
+      "web-performance",
+      "accessibility-audit",
+      "html-offline-app",
+      "static-link-audit",
+      "design-system"
+    ]
+  },
+  {
+    "name": "secure-release",
+    "title": "Secure release",
+    "title_ru": "Безопасный релиз",
+    "skills": [
+      "security-release",
+      "privacy-sanitize",
+      "dependency-audit",
+      "release-packaging",
+      "portable-archive-review",
+      "backup-restore"
+    ]
+  },
+  {
+    "name": "3d-game",
+    "title": "3D and games",
+    "title_ru": "3D и игры",
+    "skills": [
+      "3d-reference-audit",
+      "3d-performance",
+      "asset-license-audit",
+      "game-loop",
+      "benchmark-design"
+    ]
+  },
+  {
+    "name": "data-quality",
+    "title": "Data quality",
+    "title_ru": "Качество данных",
+    "skills": [
+      "data-quality",
+      "csv-quality-audit",
+      "offline-data",
+      "api-contract",
+      "documentation"
+    ]
+  },
+  {
+    "name": "cross-browser-web",
+    "title": "Cross-browser and multilingual web",
+    "title_ru": "Браузеры и многоязычный веб",
+    "skills": [
+      "browser-compatibility",
+      "localization-rtl",
+      "accessibility-audit",
+      "performance-regression",
+      "static-link-audit"
+    ]
+  },
+  {
+    "name": "reliable-workflows",
+    "title": "Reliable workflows",
+    "title_ru": "Надёжные рабочие процессы",
+    "skills": [
+      "source-verification",
+      "resumable-jobs",
+      "backup-restore",
+      "test-design",
+      "project-handoff"
+    ]
+  },
+  {
+    "name": "agent-operations",
+    "title": "Agent operations",
+    "title_ru": "Управление агентами",
+    "skills": [
+      "agent-task-dag",
+      "agent-result-contract",
+      "agent-permission-matrix",
+      "agent-approval-gate",
+      "agent-handoff-summary"
+    ]
+  },
+  {
+    "name": "efficient-context",
+    "title": "Efficient context",
+    "title_ru": "Эффективный контекст",
+    "skills": [
+      "context-deduplication",
+      "context-budget-allocation",
+      "token-cost-accounting",
+      "local-memory-schema",
+      "memory-retrieval-review"
+    ]
+  },
+  {
+    "name": "release-engineering",
+    "title": "Release engineering",
+    "title_ru": "Инженерия релизов",
+    "skills": [
+      "repository-release-gate",
+      "semantic-versioning-review",
+      "regression-bisection",
+      "minimal-repair-patch",
+      "ci-failure-classification"
+    ]
+  },
+  {
+    "name": "mcp-safety",
+    "title": "MCP safety",
+    "title_ru": "Безопасность MCP",
+    "skills": [
+      "mcp-tool-contract",
+      "mcp-capability-inventory",
+      "mcp-server-smoke",
+      "prompt-injection-review",
+      "least-privilege-review"
+    ]
+  },
+  {
+    "name": "web-starter",
+    "title": "Web starter",
+    "title_ru": "Веб-стартер",
+    "skills": [
+      "web-static-starter",
+      "web-responsive-layout",
+      "web-form-validation",
+      "web-cache-strategy",
+      "web-deployment-smoke"
+    ]
+  },
+  {
+    "name": "3d-pipeline",
+    "title": "3D pipeline",
+    "title_ru": "Конвейер 3D",
+    "skills": [
+      "blender-scene-inventory",
+      "gltf-accessor-audit",
+      "pbr-material-review",
+      "texture-memory-budget",
+      "godot-import-review"
+    ]
+  },
+  {
+    "name": "research-quality",
+    "title": "Research quality",
+    "title_ru": "Качество исследований",
+    "skills": [
+      "benchmark-sample-design",
+      "benchmark-paired-comparison",
+      "research-license-evidence",
+      "research-reproducibility",
+      "research-claim-correction"
+    ]
+  }
 ]

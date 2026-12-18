@@ -389,5 +389,245 @@
     "загрузк* сайт*",
     "сайт* медлен*",
     "web site speed"
+  ],
+  "agent-task-dag": [
+    "agent task dag",
+    "граф задач агентов"
+  ],
+  "agent-result-contract": [
+    "agent result contract",
+    "контракт результатов агента"
+  ],
+  "agent-conflict-resolution": [
+    "agent conflict resolution",
+    "разрешение конфликтов агентов"
+  ],
+  "agent-permission-matrix": [
+    "agent permission matrix",
+    "матрица прав агентов"
+  ],
+  "agent-model-selection": [
+    "agent model selection",
+    "выбор модели для агента"
+  ],
+  "agent-job-lease": [
+    "agent job lease",
+    "аренда задачи агента"
+  ],
+  "agent-approval-gate": [
+    "agent approval gate",
+    "шлюз согласования агента"
+  ],
+  "agent-evidence-ledger": [
+    "agent evidence ledger",
+    "журнал доказательств агента"
+  ],
+  "agent-retry-policy": [
+    "agent retry policy",
+    "политика повторов агента"
+  ],
+  "agent-handoff-summary": [
+    "agent handoff summary",
+    "сводка передачи агенту"
+  ],
+  "context-deduplication": [
+    "context deduplication",
+    "дедупликация контекста"
+  ],
+  "context-budget-allocation": [
+    "context budget allocation",
+    "распределение бюджета контекста"
+  ],
+  "token-cost-accounting": [
+    "token cost accounting",
+    "учет стоимости токенов"
+  ],
+  "prompt-injection-review": [
+    "prompt injection review",
+    "проверка инъекций промпта"
+  ],
+  "local-memory-schema": [
+    "local memory schema",
+    "схема локальной памяти"
+  ],
+  "memory-retrieval-review": [
+    "memory retrieval review",
+    "проверка поиска памяти"
+  ],
+  "rag-chunk-design": [
+    "rag chunk design",
+    "проектирование фрагментов rag"
+  ],
+  "embedding-index-audit": [
+    "embedding index audit",
+    "аудит индекса эмбеддингов"
+  ],
+  "local-model-resource-budget": [
+    "local model resource budget",
+    "ресурсный бюджет локальной модели"
+  ],
+  "model-output-schema": [
+    "model output schema",
+    "схема вывода модели"
+  ],
+  "repository-release-gate": [
+    "repository release gate",
+    "шлюз релиза репозитория"
+  ],
+  "semantic-versioning-review": [
+    "semantic versioning review",
+    "проверка семантических версий"
+  ],
+  "regression-bisection": [
+    "regression bisection",
+    "бисекция регрессии"
+  ],
+  "minimal-repair-patch": [
+    "minimal repair patch",
+    "минимальный исправляющий патч"
+  ],
+  "configuration-drift": [
+    "configuration drift",
+    "расхождение конфигураций"
+  ],
+  "ci-failure-classification": [
+    "ci failure classification",
+    "классификация ошибок ci"
+  ],
+  "dependency-lock-review": [
+    "dependency lock review",
+    "проверка файла блокировок"
+  ],
+  "api-migration-plan": [
+    "api migration plan",
+    "план миграции api"
+  ],
+  "log-structured-events": [
+    "structured event logging",
+    "структурированные события журнала"
+  ],
+  "project-decision-record": [
+    "project decision record",
+    "запись архитектурного решения"
+  ],
+  "secret-exposure-review": [
+    "secret exposure review",
+    "проверка утечки секретов"
+  ],
+  "public-artifact-boundary": [
+    "public artifact boundary",
+    "граница публичного артефакта"
+  ],
+  "archive-size-limits": [
+    "archive size limits",
+    "ограничения размера архива"
+  ],
+  "least-privilege-review": [
+    "least privilege review",
+    "проверка минимальных прав"
+  ],
+  "supply-chain-inventory": [
+    "supply chain inventory",
+    "инвентаризация цепочки поставки"
+  ],
+  "mcp-tool-contract": [
+    "mcp tool contract",
+    "контракт инструмента mcp"
+  ],
+  "mcp-capability-inventory": [
+    "mcp capability inventory",
+    "инвентаризация возможностей mcp"
+  ],
+  "mcp-server-smoke": [
+    "mcp server smoke test",
+    "дымовой тест сервера mcp"
+  ],
+  "web-cache-strategy": [
+    "web cache strategy",
+    "стратегия веб кэширования"
+  ],
+  "web-form-validation": [
+    "web form validation",
+    "валидация веб форм"
+  ],
+  "web-responsive-layout": [
+    "responsive layout checks",
+    "проверка адаптивной верстки"
+  ],
+  "web-service-worker-update": [
+    "service worker update",
+    "обновление service worker"
+  ],
+  "web-content-security-policy": [
+    "content security policy review",
+    "проверка content security policy"
+  ],
+  "web-deployment-smoke": [
+    "web deployment smoke test",
+    "дымовой тест веб публикации"
+  ],
+  "web-metadata-review": [
+    "web metadata review",
+    "проверка метаданных сайта"
+  ],
+  "web-static-starter": [
+    "static web starter",
+    "стартовый статический сайт"
+  ],
+  "blender-scene-inventory": [
+    "blender scene inventory",
+    "инвентаризация сцены blender"
+  ],
+  "gltf-accessor-audit": [
+    "gltf accessor audit",
+    "аудит accessor gltf"
+  ],
+  "mesh-topology-review": [
+    "mesh topology review",
+    "проверка топологии сетки"
+  ],
+  "pbr-material-review": [
+    "pbr material review",
+    "проверка pbr материалов"
+  ],
+  "texture-memory-budget": [
+    "texture memory budget",
+    "бюджет памяти текстур"
+  ],
+  "asset-lod-validation": [
+    "asset lod validation",
+    "проверка уровней lod"
+  ],
+  "animation-retarget-review": [
+    "animation retarget review",
+    "проверка ретаргетинга анимации"
+  ],
+  "godot-import-review": [
+    "godot import review",
+    "проверка импорта godot"
+  ],
+  "benchmark-sample-design": [
+    "benchmark sample design",
+    "проектирование выборки бенчмарка"
+  ],
+  "benchmark-paired-comparison": [
+    "paired benchmark comparison",
+    "парное сравнение бенчмарков"
+  ],
+  "research-license-evidence": [
+    "research license evidence",
+    "доказательства лицензий исследований"
+  ],
+  "research-reproducibility": [
+    "research reproducibility",
+    "воспроизводимость исследования"
+  ],
+  "free-tier-constraint-review": [
+    "free tier constraint review",
+    "проверка ограничений бесплатного тарифа"
+  ],
+  "research-claim-correction": [
+    "research claim correction",
+    "исправление исследовательского утверждения"
   ]
 }

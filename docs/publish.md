@@ -19,3 +19,7 @@ The local 0.6.1 Git bundle reconstructs six older ZIP snapshots and contains sev
 ## Для участников
 
 Скачайте текущий снимок через Code → Download ZIP, а результаты проверок смотрите в разделе Actions. Для предложения исправления используйте [Issues](https://github.com/yuvion19/gideon-open-lab/issues/new/choose). Архив GitHub не равнозначен сборке с проверяемым манифестом, а успешная проверка не заменяет независимый аудит безопасности.
+
+## Candidate release workflow
+
+The new manually dispatched `Publish reviewed release` workflow requires an explicit confirmation, a successful push CI run for the exact `main` commit with all six jobs, and a previously unused tag. It rebuilds and verifies the ZIP, attaches SHA-256 sums, and marks release candidates as prereleases. It does not publish on push or on PR. The workflow itself has not yet been executed; review it before dispatch. Reference: https://cli.github.com/manual/gh_release_create. GitHub Releases and tags are not created merely by adding this file. The maintainer must dispatch the workflow using the exact reviewed run ID; if unavailable, keep the prior stable release.

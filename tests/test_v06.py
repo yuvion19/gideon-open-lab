@@ -23,8 +23,8 @@ class V06Tests(unittest.TestCase):
             'cross-browser-web':['browser-compatibility','localization-rtl','accessibility-audit','performance-regression','static-link-audit'],
             'reliable-workflows':['source-verification','resumable-jobs','backup-restore','test-design','project-handoff'],
         }
-        self.assertEqual({pack['name']:pack['skills'] for pack in packs},expected)
-        self.assertEqual(len(packs),len(expected))
+        self.assertEqual({pack['name']:pack['skills'] for pack in packs if pack['name'] in expected},expected)
+        self.assertEqual(len({pack['name'] for pack in packs}),len(packs))
     def test_pack_dry_run(self):
         with tempfile.TemporaryDirectory() as t:
             target=Path(t)/'new';plan=install_pack('starter',target)

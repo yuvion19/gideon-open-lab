@@ -1,0 +1,6 @@
+[
+  {"id":"inventory","title":"Inspect the synthetic project","status":"done","evidence":"example-only-report"},
+  {"id":"implementation","title":"Implement agreed scope","depends_on":["inventory"]},
+  {"id":"tests","title":"Run acceptance checks","depends_on":["implementation"]},
+  {"id":"publish","title":"Publish the verified artifact","depends_on":["tests"],"approval_required":true}
+]
