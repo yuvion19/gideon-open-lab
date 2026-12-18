@@ -34,6 +34,21 @@
     ]
   },
   {
+    "name": "3d-scene-validation",
+    "title": "3D scene validation",
+    "title_ru": "Проверка 3D-сцены",
+    "category": "3d",
+    "summary_ru": "Проверка геометрии, материалов, трансформаций и анимаций в целевом движке.",
+    "keywords": [
+      "scene validation",
+      "gltf validation",
+      "3d scene validation",
+      "проверка сцены",
+      "валидация сцены",
+      "проверка 3d сцены"
+    ]
+  },
+  {
     "name": "accessibility-audit",
     "title": "Accessibility audit",
     "title_ru": "Доступность интерфейса",
@@ -125,6 +140,21 @@
       "скорость",
       "замеры",
       "производительность"
+    ]
+  },
+  {
+    "name": "browser-compatibility",
+    "title": "Browser compatibility",
+    "title_ru": "Совместимость браузеров",
+    "category": "web",
+    "summary_ru": "Проверка важных сценариев по браузерам, движкам и устройствам с явными границами покрытия.",
+    "keywords": [
+      "browser compatibility",
+      "cross browser",
+      "browser matrix",
+      "совместимость браузеров",
+      "кроссбраузерность",
+      "матрица браузеров"
     ]
   },
   {
@@ -354,6 +384,21 @@
     ]
   },
   {
+    "name": "localization-rtl",
+    "title": "Localization and RTL",
+    "title_ru": "Локализация и RTL",
+    "category": "web",
+    "summary_ru": "Проверка переводов, направления письма и смешанного текста в многоязычном интерфейсе.",
+    "keywords": [
+      "localization rtl",
+      "bidirectional text",
+      "rtl layout",
+      "локализация rtl",
+      "направление письма",
+      "двунаправленный текст"
+    ]
+  },
+  {
     "name": "mcp-integration-review",
     "title": "MCP integration review",
     "title_ru": "Аудит MCP-интеграций",
@@ -390,6 +435,21 @@
       "хранилище",
       "резервная",
       "браузер"
+    ]
+  },
+  {
+    "name": "performance-regression",
+    "title": "Performance regression checks",
+    "title_ru": "Контроль регрессий производительности",
+    "category": "engineering",
+    "summary_ru": "Сравнение версий на одинаковой нагрузке с заранее заданными метриками, порогами и учётом шума.",
+    "keywords": [
+      "performance regression",
+      "performance budget",
+      "baseline comparison",
+      "регрессия производительности",
+      "бюджет производительности",
+      "сравнение базовой версии"
     ]
   },
   {
@@ -495,6 +555,21 @@
     ]
   },
   {
+    "name": "resumable-jobs",
+    "title": "Resumable jobs",
+    "title_ru": "Возобновляемые задачи",
+    "category": "engineering",
+    "summary_ru": "Контрольные точки, ограниченные повторы и восстановление задач без повторения внешних действий.",
+    "keywords": [
+      "resumable jobs",
+      "job checkpoint",
+      "idempotent retry",
+      "возобновление задач",
+      "контрольная точка задачи",
+      "идемпотентный повтор"
+    ]
+  },
+  {
     "name": "security-release",
     "title": "Security release",
     "title_ru": "Безопасный релиз",
@@ -510,6 +585,21 @@
       "секреты",
       "утечка ключей",
       "credential scan"
+    ]
+  },
+  {
+    "name": "source-verification",
+    "title": "Source verification",
+    "title_ru": "Проверка источников",
+    "category": "research",
+    "summary_ru": "Связь каждого утверждения с первоисточником, датой и областью подтверждения; явное разделение фактов и выводов.",
+    "keywords": [
+      "source verification",
+      "claim evidence",
+      "primary source",
+      "проверка источников",
+      "проверка утверждений",
+      "первоисточник"
     ]
   },
   {

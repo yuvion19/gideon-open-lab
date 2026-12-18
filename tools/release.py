@@ -16,7 +16,7 @@ MAX_FILE = 1_000_000
 MAX_TOTAL = 20_000_000
 MAX_FILES = 1000
 ROOT_FILES = {'VERSION','README.md','README.ru.md','LICENSE','NOTICE','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','CODE_OF_CONDUCT.md','.gitignore'}
-DIR_SUFFIXES = {'.github': {'.yml','.yaml','.md'},'catalog': {'.json','.md'},'docs': {'.html','.md'},'examples': {'.md','.json','.py'},'skills': {'.md'},'tests': {'.py'},'tools': {'.py'}}
+DIR_SUFFIXES = {'.github': {'.yml','.yaml','.md'},'catalog': {'.json','.md'},'docs': {'.html','.md'},'examples': {'.md','.json','.py'},'skills': {'.md'},'tests': {'.py','.mjs'},'tools': {'.py'}}
 
 
 def portable_component(part: str) -> bool:

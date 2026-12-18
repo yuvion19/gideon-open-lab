@@ -12,8 +12,19 @@ from tools.catalog_widget import render_catalog
 class V06Tests(unittest.TestCase):
     def test_packs_registry(self):
         packs=load_packs()
-        self.assertEqual(len(packs),5)
-        self.assertEqual(sum(len(p['skills']) for p in packs),26)
+        # Preserve the original ordered pack membership while allowing the
+        # explicitly reviewed additions in the 0.8 catalog.
+        expected={
+            'starter':['hyperflow','task-brief-design','context-pack','test-design','project-handoff'],
+            'web-quality':['web-performance','accessibility-audit','html-offline-app','static-link-audit','design-system'],
+            'secure-release':['security-release','privacy-sanitize','dependency-audit','release-packaging','portable-archive-review','backup-restore'],
+            '3d-game':['3d-reference-audit','3d-performance','asset-license-audit','game-loop','benchmark-design'],
+            'data-quality':['data-quality','csv-quality-audit','offline-data','api-contract','documentation'],
+            'cross-browser-web':['browser-compatibility','localization-rtl','accessibility-audit','performance-regression','static-link-audit'],
+            'reliable-workflows':['source-verification','resumable-jobs','backup-restore','test-design','project-handoff'],
+        }
+        self.assertEqual({pack['name']:pack['skills'] for pack in packs},expected)
+        self.assertEqual(len(packs),len(expected))
     def test_pack_dry_run(self):
         with tempfile.TemporaryDirectory() as t:
             target=Path(t)/'new';plan=install_pack('starter',target)

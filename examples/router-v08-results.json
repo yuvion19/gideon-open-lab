@@ -1,0 +1,849 @@
+{
+  "scope": "synthetic development/regression checks; no LLM or real-user benchmark",
+  "baseline_version": "0.7.0",
+  "candidate_version": "0.8.0",
+  "historical": {
+    "router-cases": {
+      "cases": 58,
+      "changed_rankings": 0,
+      "top1": 58
+    },
+    "router-unseen-cases": {
+      "cases": 32,
+      "changed_rankings": 0,
+      "top1": 32
+    },
+    "router-v05-cases": {
+      "cases": 42,
+      "changed_rankings": 0,
+      "top1": 41
+    },
+    "router-v05-holdout-cases": {
+      "cases": 36,
+      "changed_rankings": 0,
+      "top1": 22
+    }
+  },
+  "changes": [],
+  "new": [
+    {
+      "case": {
+        "query": "Check browser compatibility across Chromium, Firefox and WebKit.",
+        "expected": "browser-compatibility",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "browser-compatibility",
+            "title": "Browser compatibility",
+            "title_ru": "Совместимость браузеров",
+            "score": 17,
+            "matched": [
+              "browser compatibility"
+            ],
+            "cues": [
+              "browser compatib*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Составь матрицу браузеров для проверки основных сценариев.",
+        "expected": "browser-compatibility",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "browser-compatibility",
+            "title": "Browser compatibility",
+            "title_ru": "Совместимость браузеров",
+            "score": 8,
+            "matched": [],
+            "cues": [
+              "матриц* браузер*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Check Safari and Firefox behavior for the same checkout flow.",
+        "expected": "browser-compatibility",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "browser-compatibility",
+            "title": "Browser compatibility",
+            "title_ru": "Совместимость браузеров",
+            "score": 10,
+            "matched": [],
+            "cues": [
+              "safari firefox check*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Audit RTL layout with mixed Arabic and Latin text.",
+        "expected": "localization-rtl",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "localization-rtl",
+            "title": "Localization and RTL",
+            "title_ru": "Локализация и RTL",
+            "score": 12,
+            "matched": [
+              "rtl layout"
+            ],
+            "cues": [
+              "rtl",
+              "rtl layout*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Проверь направление письма и двунаправленный текст в интерфейсе.",
+        "expected": "localization-rtl",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "localization-rtl",
+            "title": "Localization and RTL",
+            "title_ru": "Локализация и RTL",
+            "score": 15,
+            "matched": [
+              "двунаправленный текст",
+              "направление письма"
+            ],
+            "cues": [
+              "двунаправлен* текст*",
+              "направлен* письм*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Проверь интерфейс справа налево после переключения языка.",
+        "expected": "localization-rtl",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "localization-rtl",
+            "title": "Localization and RTL",
+            "title_ru": "Локализация и RTL",
+            "score": 10,
+            "matched": [],
+            "cues": [
+              "интерфейс* справа налево"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Check performance regression against a fixed baseline.",
+        "expected": "performance-regression",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "performance-regression",
+            "title": "Performance regression checks",
+            "title_ru": "Контроль регрессий производительности",
+            "score": 17,
+            "matched": [
+              "performance regression"
+            ],
+            "cues": [
+              "performance regress*"
+            ]
+          },
+          {
+            "name": "test-design",
+            "title": "Regression test design",
+            "title_ru": "Проектирование регрессионных тестов",
+            "score": 2,
+            "matched": [
+              "regression"
+            ],
+            "cues": []
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Найди регрессию производительности новой версии по одинаковой нагрузке.",
+        "expected": "performance-regression",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "performance-regression",
+            "title": "Performance regression checks",
+            "title_ru": "Контроль регрессий производительности",
+            "score": 8,
+            "matched": [],
+            "cues": [
+              "регресси* производительност*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Define a performance budget before comparing the two builds.",
+        "expected": "performance-regression",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "performance-regression",
+            "title": "Performance regression checks",
+            "title_ru": "Контроль регрессий производительности",
+            "score": 11,
+            "matched": [
+              "performance budget"
+            ],
+            "cues": [
+              "performance budget*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Design resumable jobs with durable checkpoints.",
+        "expected": "resumable-jobs",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "resumable-jobs",
+            "title": "Resumable jobs",
+            "title_ru": "Возобновляемые задачи",
+            "score": 17,
+            "matched": [
+              "resumable jobs"
+            ],
+            "cues": [
+              "resumable job*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Настрой возобновление задач после остановки процесса.",
+        "expected": "resumable-jobs",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "resumable-jobs",
+            "title": "Resumable jobs",
+            "title_ru": "Возобновляемые задачи",
+            "score": 11,
+            "matched": [
+              "возобновление задач"
+            ],
+            "cues": [
+              "возобнов* задач*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Use idempotent retry after a job loses its response.",
+        "expected": "resumable-jobs",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "resumable-jobs",
+            "title": "Resumable jobs",
+            "title_ru": "Возобновляемые задачи",
+            "score": 11,
+            "matched": [
+              "idempotent retry"
+            ],
+            "cues": [
+              "idempotent retr*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Verify claims against primary sources and record the evidence.",
+        "expected": "source-verification",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "source-verification",
+            "title": "Source verification",
+            "title_ru": "Проверка источников",
+            "score": 11,
+            "matched": [],
+            "cues": [
+              "source* verif* evidence",
+              "verify claim*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Проверка источников: найди первоисточник утверждения и дату.",
+        "expected": "source-verification",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "source-verification",
+            "title": "Source verification",
+            "title_ru": "Проверка источников",
+            "score": 14,
+            "matched": [
+              "первоисточник",
+              "проверка источников"
+            ],
+            "cues": [
+              "первоисточник*",
+              "провер* утвержден*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Record claim evidence and separate inference from observation.",
+        "expected": "source-verification",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "source-verification",
+            "title": "Source verification",
+            "title_ru": "Проверка источников",
+            "score": 11,
+            "matched": [
+              "claim evidence"
+            ],
+            "cues": [
+              "claim evidence"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Validate the 3D scene transforms before import.",
+        "expected": "3d-scene-validation",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "3d-scene-validation",
+            "title": "3D scene validation",
+            "title_ru": "Проверка 3D-сцены",
+            "score": 11,
+            "matched": [],
+            "cues": [
+              "3d scene transform*",
+              "3d scene validat*"
+            ]
+          },
+          {
+            "name": "3d-performance",
+            "title": "3D scene performance",
+            "title_ru": "Оптимизация 3D-сцен",
+            "score": 2,
+            "matched": [
+              "3d"
+            ],
+            "cues": []
+          },
+          {
+            "name": "3d-reference-audit",
+            "title": "3D reference audit",
+            "title_ru": "Аудит 3D-референсов",
+            "score": 2,
+            "matched": [
+              "3d"
+            ],
+            "cues": []
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Проверь 3D-сцену перед импортом: масштабы и материалы.",
+        "expected": "3d-scene-validation",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "3d-scene-validation",
+            "title": "3D scene validation",
+            "title_ru": "Проверка 3D-сцены",
+            "score": 11,
+            "matched": [],
+            "cues": [
+              "3d сцен* импорт*",
+              "провер* 3d сцен*"
+            ]
+          },
+          {
+            "name": "3d-performance",
+            "title": "3D scene performance",
+            "title_ru": "Оптимизация 3D-сцен",
+            "score": 2,
+            "matched": [
+              "3d"
+            ],
+            "cues": []
+          },
+          {
+            "name": "3d-reference-audit",
+            "title": "3D reference audit",
+            "title_ru": "Аудит 3D-референсов",
+            "score": 2,
+            "matched": [
+              "3d"
+            ],
+            "cues": []
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Run glTF validation and inspect missing textures after import.",
+        "expected": "3d-scene-validation",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "3d-scene-validation",
+            "title": "3D scene validation",
+            "title_ru": "Проверка 3D-сцены",
+            "score": 14,
+            "matched": [
+              "gltf validation"
+            ],
+            "cues": [
+              "gltf validat*",
+              "missing texture* import*"
+            ]
+          },
+          {
+            "name": "3d-performance",
+            "title": "3D scene performance",
+            "title_ru": "Оптимизация 3D-сцен",
+            "score": 8,
+            "matched": [
+              "gltf"
+            ],
+            "cues": [
+              "gltf"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Review code diff for an off-by-one error.",
+        "expected": "code-review",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "code-review",
+            "title": "Code review",
+            "title_ru": "Ревью кода",
+            "score": 19,
+            "matched": [
+              "code",
+              "diff",
+              "review"
+            ],
+            "cues": [
+              "code diff",
+              "review* code"
+            ]
+          },
+          {
+            "name": "bug-triage",
+            "title": "Bug triage",
+            "title_ru": "Диагностика ошибок",
+            "score": 2,
+            "matched": [
+              "error"
+            ],
+            "cues": []
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Проверь битые ссылки и якоря.",
+        "expected": "static-link-audit",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "static-link-audit",
+            "title": "Static site link audit",
+            "title_ru": "Аудит ссылок статического сайта",
+            "score": 15,
+            "matched": [
+              "битые ссылки",
+              "битые якоря"
+            ],
+            "cues": [
+              "бит* ссылк*",
+              "бит* якор*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Reduce polygon count and draw calls.",
+        "expected": "3d-performance",
+        "lang": "en"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "3d-performance",
+            "title": "3D scene performance",
+            "title_ru": "Оптимизация 3D-сцен",
+            "score": 9,
+            "matched": [],
+            "cues": [
+              "draw call*",
+              "polygon*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Восстанови резервную копию.",
+        "expected": "backup-restore",
+        "lang": "ru"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "backup-restore",
+            "title": "Backup and restore",
+            "title_ru": "Резервирование и восстановление",
+            "score": 11,
+            "matched": [],
+            "cues": [
+              "восстанов* резервн* копи*",
+              "резервн* копи*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Write a recipe for lentil soup.",
+        "expected": null,
+        "lang": "en"
+      },
+      "result": {
+        "status": "no-match",
+        "ranked": [],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "query": "Сколько минут варить картофель?",
+        "expected": null,
+        "lang": "ru"
+      },
+      "result": {
+        "status": "no-match",
+        "ranked": [],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "en",
+        "query": "Validate a crime scene report",
+        "expected": null
+      },
+      "result": {
+        "status": "no-match",
+        "ranked": [],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "en",
+        "query": "Validate scene transitions in a theatre performance",
+        "expected": null
+      },
+      "result": {
+        "status": "no-match",
+        "ranked": [],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "ru",
+        "query": "Проверка источника питания ноутбука",
+        "expected": null
+      },
+      "result": {
+        "status": "no-match",
+        "ranked": [],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "en",
+        "query": "Verify the power source",
+        "expected": null
+      },
+      "result": {
+        "status": "no-match",
+        "ranked": [],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "ru",
+        "query": "Нужно перевести интерфейс на арабский и проверить RTL",
+        "expected": "localization-rtl"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "localization-rtl",
+            "title": "Localization and RTL",
+            "title_ru": "Локализация и RTL",
+            "score": 6,
+            "matched": [],
+            "cues": [
+              "rtl"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "en",
+        "query": "Translate UI strings and check right to left Hebrew text",
+        "expected": "localization-rtl"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "localization-rtl",
+            "title": "Localization and RTL",
+            "title_ru": "Локализация и RTL",
+            "score": 10,
+            "matched": [],
+            "cues": [
+              "right to left"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "en",
+        "query": "Retry failed batch items without duplicate effects",
+        "expected": "resumable-jobs"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "resumable-jobs",
+            "title": "Resumable jobs",
+            "title_ru": "Возобновляемые задачи",
+            "score": 10,
+            "matched": [],
+            "cues": [
+              "batch retr* duplicat*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    },
+    {
+      "case": {
+        "lang": "ru",
+        "query": "Возобнови пакетную обработку после сбоя с контрольной точки",
+        "expected": "resumable-jobs"
+      },
+      "result": {
+        "status": "suggested",
+        "ranked": [
+          {
+            "name": "resumable-jobs",
+            "title": "Resumable jobs",
+            "title_ru": "Возобновляемые задачи",
+            "score": 11,
+            "matched": [],
+            "cues": [
+              "возобнов* пакетн* обработ*",
+              "контрольн* точк* обработ*"
+            ]
+          }
+        ],
+        "automatic_action": false
+      },
+      "top1": true
+    }
+  ],
+  "new_case_count": 32,
+  "new_top1": 32
+}

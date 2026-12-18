@@ -19,6 +19,20 @@
     "свер* референс*",
     "photogrammetr*"
   ],
+  "3d-scene-validation": [
+    "3d scene validat*",
+    "gltf validat*",
+    "glb validat*",
+    "3d scene transform*",
+    "3d сцен* импорт*",
+    "провер* 3d сцен*",
+    "валид* 3d сцен*",
+    "missing texture* import*",
+    "провер* 3д сцен*",
+    "3д сцен* импорт*",
+    "валидац* gltf",
+    "валидац* glb"
+  ],
   "accessibility-audit": [
     "screen reader",
     "скринридер*",
@@ -86,6 +100,15 @@
     "repeated measur*",
     "замер* производительност*",
     "сравн* прогон*"
+  ],
+  "browser-compatibility": [
+    "browser compatib*",
+    "cross browser",
+    "browser matrix",
+    "совместимост* браузер*",
+    "матриц* браузер*",
+    "кроссбраузер*",
+    "safari firefox check*"
   ],
   "bug-triage": [
     "stopped working",
@@ -202,6 +225,21 @@
     "local llm",
     "video memory"
   ],
+  "localization-rtl": [
+    "locali* rtl",
+    "rtl layout*",
+    "bidirectional text",
+    "bidi text",
+    "направлен* письм*",
+    "двунаправлен* текст*",
+    "локализац* rtl",
+    "интерфейс* справа налево",
+    "rtl",
+    "bidi",
+    "локализац* интерфейс*",
+    "multilingual interface*",
+    "right to left"
+  ],
   "mcp-integration-review": [
     "mcp",
     "connector permission*",
@@ -221,6 +259,14 @@
     "storage offline",
     "хранилищ* офлайн",
     "данн* сбо* браузер*"
+  ],
+  "performance-regression": [
+    "performance regress*",
+    "performance budget*",
+    "baseline performance compar*",
+    "регресси* производительност*",
+    "бюджет* производительност*",
+    "замедлен* верси* сравни*"
   ],
   "portable-archive-review": [
     "zip integrity",
@@ -267,12 +313,40 @@
     "архитектур* репозитор*",
     "onboard* repository"
   ],
+  "resumable-jobs": [
+    "resumable job*",
+    "job checkpoint*",
+    "idempotent retr*",
+    "resume job* checkpoint*",
+    "возобнов* задач*",
+    "контрольн* точк* задач*",
+    "идемпотент* повтор*",
+    "возобнов* задан*",
+    "контрольн* точк* задан*",
+    "resume batch",
+    "batch retr* duplicat*",
+    "возобнов* пакетн* обработ*",
+    "контрольн* точк* обработ*"
+  ],
   "security-release": [
     "credential scan",
     "secret scan",
     "утечк* ключ*",
     "security release",
     "безопасност* релиз*"
+  ],
+  "source-verification": [
+    "claim evidence",
+    "primary source",
+    "verify claim*",
+    "провер* утвержден*",
+    "первоисточник*",
+    "подтверд* утвержден*",
+    "source* verif* evidence",
+    "провер* источник* информац*",
+    "провер* факт*",
+    "достоверност* источник*",
+    "fact check*"
   ],
   "static-link-audit": [
     "broken anchor*",

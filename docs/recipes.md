@@ -21,3 +21,15 @@ Use `3d-reference-audit` → `3d-performance` → `game-loop` → `benchmark-des
 ## Build an offline browser tool / Автономное веб-приложение
 
 Use `html-offline-app` → `offline-data` → `accessibility-audit` → `test-design`. Validate import, migration and recovery, including quota or unsupported features. Run actual offline and mobile browser checks where possible.
+
+## Check a multilingual web release / Проверка многоязычного веб-релиза
+
+Use the `cross-browser-web` pack: `browser-compatibility` → `localization-rtl` → `accessibility-audit` → `performance-regression` → `static-link-audit`. Establish the supported environments and an unchanged baseline first. Deliver a browser/locale checklist, reproducible defects and measurements with explicit untested cases. Emulation is not a physical-device test.
+
+## Resume interrupted work / Возобновление прерванной работы
+
+Use the `reliable-workflows` pack: `source-verification` → `resumable-jobs` → `backup-restore` → `test-design` → `project-handoff`. Start from verified inputs, preserve checkpoints and reconcile unknown external outcomes before repeating actions. Deliver restart evidence and a recovery handoff. The instructions do not supply a queue or start a service.
+
+## Validate a delivered scene / Проверка передаваемой сцены
+
+Use `3d-reference-audit` → `3d-scene-validation` → `3d-performance`. Record export identity and inspect it in the target runtime. Separate format validity, visual quality, measured resource use and agreement with real-world references.
