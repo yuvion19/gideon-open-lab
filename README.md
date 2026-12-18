@@ -2,7 +2,7 @@
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.7.0. See the linked CI results for the current commit.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.8.0. See the linked CI results for the current commit.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -25,7 +25,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 
 ## What's included
 
-- 34 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
+- 40 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
 - 12 standard-library Python tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
@@ -63,6 +63,10 @@ See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link c
 
 ## Community
 
-[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Five skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
+[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Seven skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
 
 Browser exporter: search by bilingual name or keyword, select skills or one pack, then copy or save the generated text. Filtering never removes your selections. See [the guide](docs/chat-export.md).
+
+## Practical workflow expansion / Новые практические навыки
+
+Six new bilingual skills cover browser compatibility, localization/RTL, performance regression, source verification, resumable jobs and 3D scene validation. Two new packs — `cross-browser-web` and `reliable-workflows` — reuse existing installation and chat export tools. [Choose a workflow and see its evidence contract](docs/practical-skills.md). [0.8.0 verification scope](docs/verification-v0.8.0.md).

@@ -1,0 +1,162 @@
+[
+  {
+    "query": "Check browser compatibility across Chromium, Firefox and WebKit.",
+    "expected": "browser-compatibility",
+    "lang": "en"
+  },
+  {
+    "query": "Составь матрицу браузеров для проверки основных сценариев.",
+    "expected": "browser-compatibility",
+    "lang": "ru"
+  },
+  {
+    "query": "Check Safari and Firefox behavior for the same checkout flow.",
+    "expected": "browser-compatibility",
+    "lang": "en"
+  },
+  {
+    "query": "Audit RTL layout with mixed Arabic and Latin text.",
+    "expected": "localization-rtl",
+    "lang": "en"
+  },
+  {
+    "query": "Проверь направление письма и двунаправленный текст в интерфейсе.",
+    "expected": "localization-rtl",
+    "lang": "ru"
+  },
+  {
+    "query": "Проверь интерфейс справа налево после переключения языка.",
+    "expected": "localization-rtl",
+    "lang": "ru"
+  },
+  {
+    "query": "Check performance regression against a fixed baseline.",
+    "expected": "performance-regression",
+    "lang": "en"
+  },
+  {
+    "query": "Найди регрессию производительности новой версии по одинаковой нагрузке.",
+    "expected": "performance-regression",
+    "lang": "ru"
+  },
+  {
+    "query": "Define a performance budget before comparing the two builds.",
+    "expected": "performance-regression",
+    "lang": "en"
+  },
+  {
+    "query": "Design resumable jobs with durable checkpoints.",
+    "expected": "resumable-jobs",
+    "lang": "en"
+  },
+  {
+    "query": "Настрой возобновление задач после остановки процесса.",
+    "expected": "resumable-jobs",
+    "lang": "ru"
+  },
+  {
+    "query": "Use idempotent retry after a job loses its response.",
+    "expected": "resumable-jobs",
+    "lang": "en"
+  },
+  {
+    "query": "Verify claims against primary sources and record the evidence.",
+    "expected": "source-verification",
+    "lang": "en"
+  },
+  {
+    "query": "Проверка источников: найди первоисточник утверждения и дату.",
+    "expected": "source-verification",
+    "lang": "ru"
+  },
+  {
+    "query": "Record claim evidence and separate inference from observation.",
+    "expected": "source-verification",
+    "lang": "en"
+  },
+  {
+    "query": "Validate the 3D scene transforms before import.",
+    "expected": "3d-scene-validation",
+    "lang": "en"
+  },
+  {
+    "query": "Проверь 3D-сцену перед импортом: масштабы и материалы.",
+    "expected": "3d-scene-validation",
+    "lang": "ru"
+  },
+  {
+    "query": "Run glTF validation and inspect missing textures after import.",
+    "expected": "3d-scene-validation",
+    "lang": "en"
+  },
+  {
+    "query": "Review code diff for an off-by-one error.",
+    "expected": "code-review",
+    "lang": "en"
+  },
+  {
+    "query": "Проверь битые ссылки и якоря.",
+    "expected": "static-link-audit",
+    "lang": "ru"
+  },
+  {
+    "query": "Reduce polygon count and draw calls.",
+    "expected": "3d-performance",
+    "lang": "en"
+  },
+  {
+    "query": "Восстанови резервную копию.",
+    "expected": "backup-restore",
+    "lang": "ru"
+  },
+  {
+    "query": "Write a recipe for lentil soup.",
+    "expected": null,
+    "lang": "en"
+  },
+  {
+    "query": "Сколько минут варить картофель?",
+    "expected": null,
+    "lang": "ru"
+  },
+  {
+    "lang": "en",
+    "query": "Validate a crime scene report",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Validate scene transitions in a theatre performance",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Проверка источника питания ноутбука",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Verify the power source",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Нужно перевести интерфейс на арабский и проверить RTL",
+    "expected": "localization-rtl"
+  },
+  {
+    "lang": "en",
+    "query": "Translate UI strings and check right to left Hebrew text",
+    "expected": "localization-rtl"
+  },
+  {
+    "lang": "en",
+    "query": "Retry failed batch items without duplicate effects",
+    "expected": "resumable-jobs"
+  },
+  {
+    "lang": "ru",
+    "query": "Возобнови пакетную обработку после сбоя с контрольной точки",
+    "expected": "resumable-jobs"
+  }
+]

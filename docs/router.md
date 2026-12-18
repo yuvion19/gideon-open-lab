@@ -32,3 +32,7 @@ python -m unittest discover -s tests -v
 The legacy engine reproduces the older exact-match algorithm. The new rules were designed with the known 32-case set and the new 42-case development set visible. The final 36-case exercise set was written after rule freeze by the same assistant, without further ranking changes. All sets are synthetic, not independently collected data. Full rankings and uncertainty labels are preserved in `examples/router-v05-results.json`. Timings measure local lookup only, not model latency, token usage or client skill execution.
 
 Contributors: add domain cues rather than full sentences copied from benchmarks. Add separate evaluation cases, report both matches and errors, and regenerate the site. See [verification](verification.md).
+
+## 0.8.0 expansion
+
+Six added domains use explicit phrases and controlled prefixes. Russian scene-check rules require a 3D/3Д cue so that words such as “сценариев” do not route generic test scenarios to 3D validation. The 32 cases in `examples/router-v08-cases.json` are labeled development/regression examples authored with the rules visible. They are not an unseen or independent quality benchmark. Historical fixtures and saved result files remain unchanged. See [the release verification report](verification-v0.8.0.md) for before/after ranking comparisons and execution scope.

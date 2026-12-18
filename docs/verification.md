@@ -1,4 +1,8 @@
-# Local verification — 2026-12-17, version 0.6.0
+# Verification history
+
+Current release: [0.8.0 verification report](verification-v0.8.0.md). The sections below preserve evidence and limitations as recorded for earlier versions.
+
+## Local verification — 2026-12-17, version 0.6.0
 
 The 0.5.0 archive was verified against its 131-file manifest before extraction; all 86 existing unit tests passed before modifications. The prior ZIP remains unchanged. This is a local release candidate, with no imported private-project files or paid services.
 

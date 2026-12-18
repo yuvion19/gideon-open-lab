@@ -28,4 +28,10 @@ Optional browser verification (requires Playwright and a Chromium installation, 
 python tests/browser_chat_export.py
 ```
 
-Set `CHROMIUM_PATH` to an existing Chromium executable if needed. The smoke test exercises 78 exact CLI/browser comparisons, character-budget behavior, locale switching, file download, clipboard fallback, reset, and mobile/desktop layout. Safari and real AI-client execution are not verified.
+Set `CHROMIUM_PATH` to an existing Chromium executable if needed. For the 0.8.0 catalog, the smoke test exercises 94 exact CLI/browser comparisons, character-budget behavior, locale switching, file download, clipboard fallback, reset, and mobile/desktop layout. Safari and real AI-client execution are not verified.
+
+## 0.8.0 workflow packs / Наборы 0.8.0
+
+Choose `cross-browser-web` for browser coverage, localization and performance checks, or `reliable-workflows` for source evidence and restart recovery. Both use the same explicit selection, ordering and strict character-budget behavior. The optional exporter check derives its cases from the current registry: 40 skills and seven packs in two languages produce 94 exact comparisons. A test definition is not an execution result; see [current verification](verification-v0.8.0.md).
+
+An optional alternative uses an already installed Node/Chrome pair without npm packages: see the [0.8.0 CDP verification scope](verification-v0.8.0.md). That run compares rendered/exported text and routing; native clipboard and downloaded TXT bytes remain outside its recorded scope.

@@ -3,5 +3,7 @@
   {"name":"web-quality","title":"Web quality","title_ru":"Качество веб-проектов","skills":["web-performance","accessibility-audit","html-offline-app","static-link-audit","design-system"]},
   {"name":"secure-release","title":"Secure release","title_ru":"Безопасный релиз","skills":["security-release","privacy-sanitize","dependency-audit","release-packaging","portable-archive-review","backup-restore"]},
   {"name":"3d-game","title":"3D and games","title_ru":"3D и игры","skills":["3d-reference-audit","3d-performance","asset-license-audit","game-loop","benchmark-design"]},
-  {"name":"data-quality","title":"Data quality","title_ru":"Качество данных","skills":["data-quality","csv-quality-audit","offline-data","api-contract","documentation"]}
+  {"name":"data-quality","title":"Data quality","title_ru":"Качество данных","skills":["data-quality","csv-quality-audit","offline-data","api-contract","documentation"]},
+  {"name":"cross-browser-web","title":"Cross-browser and multilingual web","title_ru":"Браузеры и многоязычный веб","skills":["browser-compatibility","localization-rtl","accessibility-audit","performance-regression","static-link-audit"]},
+  {"name":"reliable-workflows","title":"Reliable workflows","title_ru":"Надёжные рабочие процессы","skills":["source-verification","resumable-jobs","backup-restore","test-design","project-handoff"]}
 ]

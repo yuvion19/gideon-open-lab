@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 — practical workflow expansion
+
+- Add six original bilingual workflows for browser compatibility, localization/RTL, performance regression, source verification, resumable jobs and 3D scene validation; 40 skills in total.
+- Add cross-browser-web and reliable-workflows packs while retaining the original five pack definitions and order.
+- Extend deterministic routing with explicit domain cues and 32 labeled development regression cases; preserve historical fixtures and results. Require a 3D cue in Russian scene-check rules to avoid matching unrelated scenarios.
+- Verify exact catalog contents in the optional browser smoke check and exercise every skill in both installer languages.
+- Include an optional dependency-free Node/CDP harness and Python-derived fixtures for an existing Chrome installation, with recorded Windows browser evidence. Permit `.mjs` only in the archive test directory.
+- Document practical use, primary technical references and the exact tested/unverified scope. Core Python tools remain standard-library only.
+
 ## 0.7.0 — verified chat workflows and releases
 
 - Generate a deterministic bilingual download page from one manifest-verified ZIP snapshot; refuse overwrites and invalid versions.

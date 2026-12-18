@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "method": "CDP DOM-event verification; not the Playwright suite",
+  "node": "v26.13.1",
+  "browser": "Chrome/158.0.8127.108",
+  "protocol": "1.3",
+  "html_sha256": "a2d78365bc16f595b4bd26c34b7dd088285ed8a45c1c281a5994a443b3097902",
+  "fixture_sha256": "2e18105645fdebeebe2173c9a40b96f6717831350c500333e9879cc199d2af47",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "status": "pass",
+      "skills": 40,
+      "sources": 80,
+      "packs": 7,
+      "routes": 200,
+      "exports": 94,
+      "checks": [
+        "exact catalog controls",
+        "EN/RU source visibility and counters",
+        "search/filter/reset",
+        "selection retained through filter",
+        "default and exact Unicode budgets",
+        "no partial export",
+        "manual router selection",
+        "no horizontal overflow"
+      ],
+      "version_label": "OPEN KNOWLEDGE / VERSION 0.8.0",
+      "page_errors": 0,
+      "outbound_attempts": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": "pass",
+      "skills": 40,
+      "sources": 80,
+      "packs": 7,
+      "routes": 200,
+      "exports": 94,
+      "checks": [
+        "exact catalog controls",
+        "EN/RU source visibility and counters",
+        "search/filter/reset",
+        "selection retained through filter",
+        "default and exact Unicode budgets",
+        "no partial export",
+        "manual router selection",
+        "no horizontal overflow"
+      ],
+      "version_label": "OPEN KNOWLEDGE / VERSION 0.8.0",
+      "page_errors": 0,
+      "outbound_attempts": 0
+    }
+  ],
+  "untested": [
+    "native clipboard",
+    "TXT file download",
+    "secure download-page WebCrypto",
+    "Safari",
+    "physical mobile device",
+    "real AI-client loading"
+  ],
+  "network_scope": "Page HTTP(S)/WebSocket URLs blocked and page offline; browser background traffic is not audited",
+  "no_javascript": {
+    "status": "pass",
+    "skills": 40,
+    "native_details": "verified",
+    "inspection": "CDP DOM; application scripts disabled",
+    "page_errors": 0,
+    "outbound_attempts": 0
+  },
+  "cleanup": {
+    "owned_browser_closed": true,
+    "temporary_profile_removed": true
+  }
+}

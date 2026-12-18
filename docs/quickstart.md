@@ -35,3 +35,9 @@ For context sizing, use `python tools/context_budget.py README.md docs/quickstar
 ## Help improve the library / Помогите улучшить библиотеку
 
 Use the [public issue forms](https://github.com/yuvion19/gideon-open-lab/issues/new/choose) to share a reproducible problem or an original suggestion. Include the version and a synthetic example; do not include private prompts, credentials or customer data. The [CI page](https://github.com/yuvion19/gideon-open-lab/actions) shows actual automated results, not a model-quality rating.
+
+## Choose a practical pack / Выберите практический набор
+
+In Chat Export, select `cross-browser-web` for a multilingual website release or `reliable-workflows` for an interrupted batch process. Set the output language, generate the text and fill in the goal and allowed actions. For one exported 3D scene, select `3d-scene-validation` directly. The [workflow guide](practical-skills.md) explains the expected evidence; a copied instruction alone does not run checks.
+
+В экспорте в чат выберите набор «Браузеры и многоязычный веб» или «Надёжные рабочие процессы», затем язык и цель. Для отдельной 3D-сцены доступен навык «Проверка 3D-сцены». Укажите доступные инструменты: если чат не умеет запускать программу, результатом будут инструкции и перечень непроверенного.
