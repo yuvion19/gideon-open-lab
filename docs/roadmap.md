@@ -49,3 +49,7 @@ Add the offline, bilingual Studio graph editor with validated JSON export, and a
 ## 1.3.0-rc.1 — explicit model policy and workflow API
 
 Implement deterministic, data-only model selection with independent remote/paid policy, capacity checks and exact integer price arithmetic. Connect it and retrieval to the pure local runner and expose the runner through the SDK. Next: independently verified provider metadata and separately reviewed execution adapters, real client trials and semantic retrieval. Metadata selection does not execute a model, reserve money or prove model quality.
+
+## 1.4.0-rc.1 — local inference transport
+
+Add an opt-in, digest-pinned Ollama adapter with a pure preview and fail-closed preflight; verify actual HTTP exchanges against a synthetic loopback server and package the adapter in the SDK. Actual local model generation, independently verified hardware fit, external clients, formal releases and hosted deployment remain open.

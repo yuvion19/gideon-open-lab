@@ -71,3 +71,7 @@ print(run_workflow(jobs))
 ```
 
 Run these examples from the extracted source kit after installing the wheel; examples are not bundled inside the wheel. The installed command `gideon model-route PATH_TO_JSON` reads one explicit bounded input and exits 0 for selection, 1 for no eligible model, or 2 for invalid input. MCP's sixth tool is `route_model` with required `models` and `request` arguments. It remains read-only. No model is executed and no spending balance is enforced.
+
+## Local inference adapter (1.4 preview)
+
+`plan_local(job)` is pure; `generate_local(job, confirm_local_only=True, port=11434, timeout=60)` is a separate, explicit loopback call, not part of MCP or the pure workflow runner. See [the adapter contract](local-inference.md). Installed entry point: `gideon-local-infer`. The provider response is not independent proof of local execution or billing.

@@ -56,7 +56,19 @@ assert g.run_workflow(jobs)['jobs']['retrieve']['status']=='blocked'
 source.write_text(json.dumps(payload),encoding='utf-8')
 p=subprocess.run([str(folder/('gideon'+suffix)), 'model-route',str(source)],capture_output=True,timeout=30)
 assert p.returncode==1 and json.loads(p.stdout)['status']=='no_eligible_model'
-print('PASS: installed wheel API, model-route CLI, six-operation workflow and subprocess MCP retrieval/routing; no model calls')
+payload['models'][0]['context_tokens']=1000
+local_job=dict(payload, bindings=[{'id':'demo-installed','name':'demo:latest','digest':'a'*64}], prompt='Hello',context_tokens=512)
+assert g.plan_local(local_job)['status']=='ready'
+try:
+    g.generate_local(local_job)
+except ValueError:
+    pass
+else:
+    raise AssertionError('missing confirmation accepted')
+source.write_text(json.dumps(local_job),encoding='utf-8')
+p=subprocess.run([str(folder/('gideon-local-infer'+suffix)),str(source)],capture_output=True,check=True,timeout=30)
+assert json.loads(p.stdout)==g.plan_local(local_job)
+print('PASS: installed wheel API, model-route CLI, six-operation workflow, subprocess MCP retrieval/routing and local inference dry-run; no model calls')
 '''
 
 def main():

@@ -16,11 +16,11 @@ else:
 
 MODULES=('sdk','extension_registry','skill_router','chat_export','install_pack','install_skill',
          'project_plan','context_optimizer','paired_benchmark','mcp_local','retrieval',
-         'model_router','workflow_runner','python_diagnostics','gltf_audit')
+         'model_router','workflow_runner','python_diagnostics','gltf_audit','local_inference')
 CATALOG=('skills.json','packs.json','router-rules.json','extension-schema.json')
 EXPORTS=('API_VERSION','version','list_skills','list_packs','get_skill','suggest_skills','make_prompt',
          'plan_tasks','optimize_context','compare_answers','doctor','validate_extension','verify_extension','retrieve_context',
-         'route_model','run_workflow')
+         'route_model','run_workflow','plan_local','generate_local')
 
 
 def stage(root, destination):
