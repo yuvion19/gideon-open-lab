@@ -1,6 +1,6 @@
 # GIDEON local ecosystem / Локальная экосистема
 
-Version 1.5.0-rc.1: development preview of the consolidated distribution. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
+Version 1.6.0-rc.1: development preview of the consolidated distribution. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
 
 ## Modules / Модули
 
@@ -17,6 +17,8 @@ Version 1.5.0-rc.1: development preview of the consolidated distribution. Core t
 | Web Starter | [Static starter](starter.html), web packs | Accessible offline HTML example. |
 | Studio | [Offline editor](studio.html), [local job guide](studio-local.md) | Task graph and single-model job preparation, validated JSON export, no browser network or execution. |
 | Local adapter | `tools/local_inference.py`, [contract](local-inference.md) | Pure preview, separately authorized metadata inspection or generation on loopback. Server observations do not verify free memory or local-only configuration. |
+| Resource observation | `tools/local_resources.py`, [contract](local-resources.md) | Native client RAM and optional NVIDIA samples; pure admission check against declared needs. Unknown budgets block guarded execution; memory is not reserved. |
+| Run receipts | `tools/run_receipt.py`, [contract](run-receipts.md) | Explicit append-only JSONL lifecycle, redacted summaries and bounded structural inspection. No automatic retry or proof of authenticity. |
 | Free AI / Research Library | `catalog/tools.json`, research packs | External references only, source-license evidence where recorded. No assumption of ongoing free availability. |
 | Installer | `tools/install_skill.py`, `tools/install_pack.py` | Preview-first, explicit apply, no overwrite. |
 

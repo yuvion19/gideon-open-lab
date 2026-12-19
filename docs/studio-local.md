@@ -22,16 +22,20 @@ gideon-local-infer local-job.json
 This first command performs no networking. After independently checking a trusted cloud-disabled local server, inspect its metadata without sending the prompt:
 
 ```sh
-gideon-local-infer local-job.json --inspect --confirm-local-only
+gideon-local-infer local-job.json --inspect --confirm-local-only --require-resources --report inspect-run.jsonl
 ```
 
 A separate explicit execution request is:
 
 ```sh
-gideon-local-infer local-job.json --execute --confirm-local-only
+gideon-local-infer local-job.json --execute --confirm-local-only --require-resources --report generation-run.jsonl
 ```
 
 From the source tree, replace `gideon-local-infer` with `python tools/lab.py local-infer`. The page itself never runs these commands. Server inspection, model execution and resource assertions retain the [adapter's documented trust boundaries](local-inference.md). A valid form is not proof of installation, resource fit, server provenance or model license.
+
+Version 1.6 adds the explicit resource gate and separate new receipt filenames to these examples. An unknown or insufficient client memory budget blocks the guarded operation. The journal must be writable before any HTTP request and is never overwritten. Inspect it with `gideon-receipt generation-run.jsonl`; it reports completion or uncertainty without repeating the request. Resource sampling does not reserve memory, and journal structure does not prove inference. See [resources](local-resources.md) and [receipts](run-receipts.md).
+
+В версии 1.6 примеры команд включают свежую проверку памяти и журнал без текста запроса и ответа. Недостаточные или неизвестные ресурсы блокируют запуск. Для каждой операции требуется новое имя журнала; проверка журнала ничего не запускает повторно. Studio только показывает команды и сохраняет JSON задания.
 
 ## По-русски
 

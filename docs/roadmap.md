@@ -57,3 +57,7 @@ Add an opt-in, digest-pinned Ollama adapter with a pure preview and fail-closed 
 ## 1.5.0-rc.1 — offline job preparation and local observation
 
 Prepare single-model jobs in the existing bilingual Studio, export reviewed JSON and inspect installed/loaded model metadata without sending prompts. Freeze execution input and report uncertain generation failures explicitly. Keep unknown measurements distinct from zero and server assertions distinct from hardware verification. Next: actual local model trials, measured resource admission, external client loading, signed distribution and separately verified hosted publication. The 1.5 milestone remains a development candidate; its browser editor is not an inference server.
+
+## 1.6.0-rc.1 — resource admission and run receipts
+
+Add native client resource samples, conservative handling of containment and GPU ambiguity, and an opt-in gate before generation. Add explicit durable redacted JSONL receipts with exclusive creation, structural inspection and no automatic replay. Retain the single private job snapshot and the default adapter contract. Next gates: an actual already-installed model trial on an authorized available device, independent client loading, server-process/device-specific resource evidence, and separately reviewed distribution/publication. A sufficient client sample is not a reservation or model-fit proof; a structurally completed receipt is not independent execution evidence.

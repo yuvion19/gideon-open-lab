@@ -13,8 +13,12 @@ import sys
 
 if __package__:
     from .model_router import route_model, _object, _json_integer, _not_integer
+    from .local_resources import observe_local_resources, evaluate_resource_budget
+    from .run_receipt import RunReceipt
 else:
     from model_router import route_model, _object, _json_integer, _not_integer
+    from local_resources import observe_local_resources, evaluate_resource_budget
+    from run_receipt import RunReceipt
 
 MAX_INPUT_BYTES = 1_000_000
 MAX_PROMPT_BYTES = 64_000
@@ -143,7 +147,7 @@ def _remote_markers(obj):
     return any(obj.get(k) not in (None, '', False) for k in ('remote_model','remote_host','cloud','remote'))
 
 
-def _prepare(job, confirm_local_only, port, timeout):
+def _prepare(job, confirm_local_only, port, timeout, require_resources=False):
     # Validate and use one private snapshot. In particular, never reread the
     # caller's prompt or token limits after network operations have started.
     snapshot = copy.deepcopy(job)
@@ -151,7 +155,32 @@ def _prepare(job, confirm_local_only, port, timeout):
     if confirm_local_only is not True:
         raise ValueError('explicit confirmation of trusted cloud-disabled local server required')
     _int(port, 1, 65535, 'port'); _int(timeout, 1, 120, 'timeout')
+    if type(require_resources) is not bool:
+        raise ValueError('require_resources must be a boolean')
     return snapshot, plan
+
+
+def _resource_guard(snapshot, plan):
+    """Fresh client observation against caller-declared needs, never a fit proof."""
+    selected = next(m for m in snapshot['models'] if m['id'] == plan['model_id'])
+    requirements = {key: selected[key] for key in ('ram_mib', 'vram_mib')}
+    try:
+        observation = observe_local_resources(include_gpu=requirements['vram_mib'] > 0)
+        evaluation = evaluate_resource_budget(requirements, observation,
+                                              now_utc=datetime.now(timezone.utc).isoformat())
+    except (OSError, ValueError, TypeError, KeyError, OverflowError):
+        raise LocalInferenceError('local resource observation failed; generation not requested',
+                                  stage='resources') from None
+    return dict(evaluation, observation=observation, scope='client_process_environment')
+
+
+def _with_resource_guard(snapshot, result):
+    guard = _resource_guard(snapshot, result)
+    result = dict(result, resource_guard=guard)
+    if guard['status'] != 'sufficient':
+        result.update(status='blocked', reason='resource_guard_'+guard['status'],
+                      generation_may_have_started=False)
+    return result
 
 
 def _provider_preflight(plan, port, timeout):
@@ -192,14 +221,15 @@ def _optional_observation(entry, key, minimum=0, maximum=2**63-1):
     return value
 
 
-def inspect_local(job, *, confirm_local_only=False, port=11434, timeout=60):
+def inspect_local(job, *, confirm_local_only=False, port=11434, timeout=60,
+                  require_resources=False):
     """Observe installed/loaded metadata without submitting the prompt.
 
     These are dated server assertions, not host telemetry or reserved resources.
     An unloaded model is not a failed model. A loaded context is not a promise
     about the next request. No generation, model loading or retry is performed.
     """
-    _, plan = _prepare(job, confirm_local_only, port, timeout)
+    snapshot, plan = _prepare(job, confirm_local_only, port, timeout, require_resources)
     if plan['status'] != 'ready':
         return plan
     try:
@@ -225,15 +255,18 @@ def inspect_local(job, *, confirm_local_only=False, port=11434, timeout=60):
                 loaded_context_tokens=_optional_observation(entry, 'context_length', 1, 10_000_000),
                 loaded_size_bytes=_optional_observation(entry, 'size'),
                 loaded_vram_bytes=_optional_observation(entry, 'size_vram'))
-        return dict(plan, status='inspected', network_used=True, observation=observed,
+        result = dict(plan, status='inspected', network_used=True, observation=observed,
                     observed_at=datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z'),
                     server_local_only_attested=True)
+        return _with_resource_guard(snapshot, result) if require_resources else result
     except LocalInferenceError as exc:
-        exc.stage = 'inspection'
+        if exc.stage != 'resources':
+            exc.stage = 'inspection'
         raise
 
 
-def generate_local(job, *, confirm_local_only=False, port=11434, timeout=60):
+def generate_local(job, *, confirm_local_only=False, port=11434, timeout=60,
+                   require_resources=False):
     """Explicit execution on a trusted local-only Ollama instance.
 
     This is not a network sandbox for Ollama. The operator must independently
@@ -241,12 +274,18 @@ def generate_local(job, *, confirm_local_only=False, port=11434, timeout=60):
     are server assertions, not a local weights attestation. Socket timeout is
     an inactivity limit, not a total server computation deadline.
     """
-    snapshot, plan = _prepare(job, confirm_local_only, port, timeout)
+    snapshot, plan = _prepare(job, confirm_local_only, port, timeout, require_resources)
     if plan['status'] != 'ready':
         return plan
     stage = 'preflight'
     try:
         _provider_preflight(plan, port, timeout)
+        if require_resources:
+            stage = 'resources'
+            plan = _with_resource_guard(snapshot, dict(plan, network_used=True,
+                                                       server_local_only_attested=True))
+            if plan['status'] == 'blocked':
+                return plan
         stage = 'generation'
         result = _json_request(port, '/api/generate', {'model':plan['name'], 'prompt':snapshot['prompt'],
             'stream':False,'raw':True,'options':{'num_ctx':plan['context_tokens'],
@@ -291,6 +330,31 @@ def load_job(path):
                       parse_float=_not_integer,parse_constant=_not_integer)
 
 
+def _recorded_operation(operation, job, mode, report):
+    """Reserve and sync the receipt before any operation; never retry on failure."""
+    generation_maybe = False
+    try:
+        with RunReceipt(report, mode=mode, job=job) as receipt:
+            receipt.start()
+            generation_maybe = mode == 'execute'
+            try:
+                result = operation()
+            except LocalInferenceError as exc:
+                generation_maybe = exc.generation_may_have_started
+                receipt.fail(exc.as_dict())
+                raise
+            generation_maybe = mode == 'execute' and result['status'] == 'completed'
+            receipt.finish(result)
+        return result
+    except LocalInferenceError:
+        raise
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, RecursionError):
+        # A failed terminal write must not be presented as an unexecuted model.
+        # The operation may have run even when its receipt is incomplete.
+        raise LocalInferenceError('run receipt or operation failed; inspect receipt before a manual retry',
+            stage='receipt', generation_may_have_started=generation_maybe) from None
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input',type=Path)
@@ -300,16 +364,30 @@ def main(argv=None):
     parser.add_argument('--confirm-local-only',action='store_true',help='attest trusted Ollama with cloud disabled')
     parser.add_argument('--port',type=int,default=11434)
     parser.add_argument('--timeout',type=int,default=60)
+    parser.add_argument('--require-resources',action='store_true',
+                        help='require a fresh sufficient RAM/VRAM observation before generation')
+    parser.add_argument('--report',type=Path,
+                        help='create a new redacted JSONL receipt before any requested HTTP')
     a=parser.parse_args(argv)
     try:
         job=load_job(a.input)
         if a.confirm_local_only and not (a.execute or a.inspect):
             raise ValueError('confirmation requires --execute or --inspect')
+        if a.require_resources and not (a.execute or a.inspect):
+            raise ValueError('resource guard requires --execute or --inspect')
         if a.execute or a.inspect:
-            operation=generate_local if a.execute else inspect_local
-            result=operation(job,confirm_local_only=a.confirm_local_only,port=a.port,timeout=a.timeout)
+            job, _ = _prepare(job,a.confirm_local_only,a.port,a.timeout,a.require_resources)
+            selected_operation=generate_local if a.execute else inspect_local
+            operation=lambda:selected_operation(job,confirm_local_only=True,port=a.port,
+                                                timeout=a.timeout,require_resources=a.require_resources)
         else:
-            result=plan_local(job)
+            # Validate before creating an output file. Both the fingerprint and
+            # the operation use this same private snapshot.
+            job=copy.deepcopy(job)
+            plan_local(job)
+            operation=lambda:plan_local(job)
+        mode_name='execute' if a.execute else 'inspect' if a.inspect else 'preview'
+        result=_recorded_operation(operation,job,mode_name,a.report) if a.report is not None else operation()
         sys.stdout.buffer.write((json.dumps(result,ensure_ascii=True,indent=2)+'\n').encode('utf-8'))
         return int(result['status']=='blocked')
     except LocalInferenceError as exc:

@@ -4,7 +4,7 @@ Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecos
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Local job Studio and server inspection development preview 1.5.0-rc.1; the hosted library is independently versioned.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Resource admission and durable run receipts development preview 1.6.0-rc.1; the hosted library is independently versioned.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -28,7 +28,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 ## What's included
 
 - 100 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 27 core Python tools (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
+- 29 core Python tools (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -109,4 +109,14 @@ python tools/lab.py local-infer local-job.json
 python tools/lab.py local-infer local-job.json --inspect --confirm-local-only
 ```
 
-The first command is offline. The second explicitly reads metadata from a trusted cloud-disabled loopback server and never sends the prompt. Loaded-model measurements are dated server assertions, not free-memory measurements or a guarantee of fit. Generation requires a separate `--execute --confirm-local-only` call. The SDK freezes each job before checking it; provider failures identify their stage and whether generation may have started. [Verification scope](docs/verification-v1.5.0-rc.1.md).
+The first command is offline. The second explicitly reads metadata from a trusted cloud-disabled loopback server and never sends the prompt. Loaded-model measurements are dated server assertions, not free-memory measurements or a guarantee of fit. Generation requires a separate `--execute --confirm-local-only` call. The SDK freezes each job before checking it; provider failures identify their stage and whether generation may have started. [Verification scope](docs/verification-v1.6.0-rc.1.md).
+
+## Resource admission and run receipts
+
+```sh
+python tools/lab.py resources
+python tools/lab.py local-infer local-job.json --inspect --confirm-local-only --require-resources --report inspect-run.jsonl
+python tools/lab.py receipt inspect-run.jsonl
+```
+
+The optional [resource gate](docs/local-resources.md) samples client memory after server metadata checks and blocks an insufficient or unknown budget before prompt submission. It does not reserve memory or prove fit in the server process. Explicit [JSONL receipts](docs/run-receipts.md) record prepared, started and terminal states without prompt or response text. A new receipt must be writable and synced before HTTP begins; uncertain generation is never retried automatically. Installed CLI equivalents: `gideon-resources`, `gideon-local-infer`, `gideon-receipt`. Studio now displays these guarded command examples.
