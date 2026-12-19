@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gideon-open-lab-sdk"
+dynamic = ["version"]
+description = "Offline bilingual AI skill library and local engineering SDK"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "yuvion19"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/yuvion19/gideon-open-lab"
+
+[project.scripts]
+gideon = "gideon_open_lab.tools.sdk:main"
+gideon-mcp = "gideon_open_lab.tools.mcp_local:main"
+gideon-verify-extension = "gideon_open_lab.tools.extension_registry:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["gideon_open_lab", "gideon_open_lab.tools"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {file = ["VERSION"]}
+
+[tool.setuptools.package-data]
+gideon_open_lab = ["VERSION", "LICENSE", "NOTICE", "catalog/*.json", "skills/*/*.md"]

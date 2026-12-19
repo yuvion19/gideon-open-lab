@@ -1,0 +1,52 @@
+# GIDEON SDK — preview / Предварительная версия
+
+This SDK is a local Python distribution of the existing library, not a model or autonomous agent. The wheel is assembled from an explicit source allowlist, preserving the original catalog, skills, licenses and tested functions. No runtime third-party dependencies, API calls or credentials are required. The `gideon-open-lab-sdk` distribution name is proposed; it is not a claim that the package is published or reserved on PyPI.
+
+## Offline build and install
+
+Python 3.10+, pip and a preinstalled setuptools >=77.0.3 build backend are required to build. The builder refuses an existing output directory and uses `--no-index --no-deps --no-build-isolation`. It never installs build dependencies. Run from a checked-out, reviewed source kit:
+
+```sh
+python tools/build_sdk.py ../wheelhouse
+```
+
+Install the resulting wheel into a dedicated virtual environment using `python -m pip install --no-index --no-deps PATH_TO_WHEEL` (replace the path with the actual produced filename). Use only a verified wheel from a trusted source. Python normalizes the source release-candidate version in wheel metadata.
+
+```sh
+gideon doctor
+gideon route "browser compatibility"
+gideon prompt --skill hyperflow --lang ru
+gideon-mcp
+```
+
+`gideon-mcp` is a stdio server; configure a supported client to launch it instead of typing arbitrary text into its stdin. The SDK's client compatibility is not inferred from a successful package install.
+
+```python
+from gideon_open_lab import doctor, suggest_skills, make_prompt, plan_tasks
+print(doctor())
+print(suggest_skills("browser compatibility"))
+text = make_prompt(["hyperflow"], lang="ru")
+print(plan_tasks([{"id": "review", "title": "Review the result"}]))
+```
+
+The API also exposes `list_skills`, `list_packs`, `get_skill`, `optimize_context`, `compare_answers`, `validate_extension` and `verify_extension`. These functions do not call models or execute supplied task text. The doctor checks bundled metadata and data availability, not installed agent-client behavior, network reachability or security posture. Keep API compatibility under test before declaring it stable.
+
+## Extension registry descriptor v1
+
+See [the machine-readable schema](../catalog/extension-schema.json). Submit a descriptor containing a namespace/name id, version, kind, declared license, source HTTPS URL without credentials/query/fragment (reachability is not verified), actual artifact size and SHA-256. The runtime validator is authoritative for additional bounds, URL and identifier rules. Validate and verify explicitly provided bytes using:
+
+```sh
+gideon-verify-extension PATH_TO_DESCRIPTOR --artifact PATH_TO_ARTIFACT
+```
+
+Without `--artifact`, the command validates metadata only. It never follows the source URL, extracts archives, loads plugins or executes code. The digest checks identity against a supplied descriptor; it is not a publisher signature, proof of safety or verification of the declared license. External content needs separate human review before distribution. Registry discovery, signed publisher identities, automated installs and a remote MCP service are outside this preview.
+
+## По-русски
+
+SDK предоставляет существующие навыки и локальные вычислительные функции как устанавливаемый пакет. Сборка использует проверенные файлы текущего репозитория, а не вторую копию библиотеки. Команда `gideon doctor` проверяет наличие ресурсов, `gideon route` рекомендует навыки, `gideon prompt` формирует инструкции, `gideon-mcp` запускает локальный сервер stdio. Реальный вызов модели и совместимость с каждым клиентом проверяются отдельно. Публикация в PyPI и MCP Registry пока не выполнена.
+
+Формат расширений v1 описывает метаданные и хэш локального файла. Проверка целостности не означает доверия автору, проверки лицензии или безопасности содержимого. Автоматическое скачивание, импорт и исполнение расширений запрещены на данном этапе.
+
+## Reproducible checks
+
+`python tests/sdk_wheel_smoke.py ../wheelhouse` installs the exact wheel in a temporary environment and tests the installed entry points outside the source tree. Separate read-only SDK CI pins the build backend by wheel SHA-256, then builds and installs without network dependencies. Local source/wheel checks and remote workflow outcomes must be recorded separately. No source distribution is produced; the builder uses an explicit ASCII path allowlist and stages only public source bytes.
