@@ -15,6 +15,8 @@ if __package__:
     from .paired_benchmark import compare as compare_answers
     from .extension_registry import validate_extension, verify_extension
     from .retrieval import retrieve as retrieve_context
+    from .model_router import route_model, load_input as load_model_input
+    from .workflow_runner import run as run_workflow
 else:
     from skill_router import recommend, validate_rules
     from chat_export import export_prompt
@@ -24,6 +26,8 @@ else:
     from paired_benchmark import compare as compare_answers
     from extension_registry import validate_extension, verify_extension
     from retrieval import retrieve as retrieve_context
+    from model_router import route_model, load_input as load_model_input
+    from workflow_runner import run as run_workflow
 
 ROOT=Path(__file__).resolve().parents[1]
 NAME=re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
@@ -91,6 +95,7 @@ def main():
     sub=p.add_subparsers(dest='command',required=True)
     for name in ('doctor','skills','packs'):sub.add_parser(name)
     r=sub.add_parser('route');r.add_argument('query');r.add_argument('--limit',type=int,default=5)
+    m=sub.add_parser('model-route',help='Plan from explicit model metadata; never call a model');m.add_argument('input',type=Path)
     g=sub.add_parser('skill');g.add_argument('name');g.add_argument('--lang',choices=['en','ru'],default='en')
     e=sub.add_parser('prompt');group=e.add_mutually_exclusive_group(required=True);group.add_argument('--skill',action='append',default=[]);group.add_argument('--pack');e.add_argument('--lang',choices=['en','ru'],default='en');e.add_argument('--max-chars',type=int,default=16000)
     a=p.parse_args()
@@ -99,11 +104,14 @@ def main():
         elif a.command=='prompt':output=make_prompt(a.skill,pack=a.pack,lang=a.lang,max_chars=a.max_chars)
         else:
             result={'doctor':doctor,'skills':list_skills,'packs':list_packs}.get(a.command)
-            result=result() if result else suggest_skills(a.query,a.limit)
+            if a.command=='model-route':result=route_model(**load_model_input(a.input))
+            else:result=result() if result else suggest_skills(a.query,a.limit)
             output=json.dumps(result,ensure_ascii=True,indent=2)+'\n'
-            sys.stdout.buffer.write(output.encode('utf-8'));return int(a.command=='doctor' and not result['ok'])
+            sys.stdout.buffer.write(output.encode('utf-8'))
+            if a.command=='model-route':return int(result['status']!='selected')
+            return int(a.command=='doctor' and not result['ok'])
         sys.stdout.buffer.write(output.encode('utf-8'));return 0
-    except (OSError,ValueError,TypeError,KeyError) as exc:
+    except (OSError,ValueError,TypeError,KeyError,UnicodeError,RecursionError) as exc:
         p.exit(2,f'Error: {exc}\n')
 
 if __name__=='__main__':raise SystemExit(main())

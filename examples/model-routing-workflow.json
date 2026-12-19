@@ -1,0 +1,100 @@
+[
+  {
+    "id": "select-model",
+    "title": "Check declared model metadata only",
+    "operation": "route_model",
+    "arguments": {
+      "models": [
+        {
+          "id": "demo-local-text",
+          "location": "local",
+          "availability": "available",
+          "capabilities": [
+            "text",
+            "tools"
+          ],
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "ram_mib": 4096,
+          "vram_mib": 0,
+          "input_microusd_per_million": 0,
+          "output_microusd_per_million": 0,
+          "priority": 10
+        },
+        {
+          "id": "demo-remote-paid",
+          "location": "remote",
+          "availability": "available",
+          "capabilities": [
+            "text",
+            "tools",
+            "vision"
+          ],
+          "context_tokens": 32768,
+          "max_output_tokens": 4096,
+          "ram_mib": null,
+          "vram_mib": null,
+          "input_microusd_per_million": 2000000,
+          "output_microusd_per_million": 4000000,
+          "priority": 20
+        },
+        {
+          "id": "demo-local-unknown",
+          "location": "local",
+          "availability": "unknown",
+          "capabilities": [
+            "text"
+          ],
+          "context_tokens": null,
+          "max_output_tokens": null,
+          "ram_mib": null,
+          "vram_mib": null,
+          "input_microusd_per_million": null,
+          "output_microusd_per_million": null,
+          "priority": 0
+        }
+      ],
+      "request": {
+        "capabilities": [
+          "text",
+          "tools"
+        ],
+        "input_tokens": 2000,
+        "max_output_tokens": 1000,
+        "available_ram_mib": 8192,
+        "available_vram_mib": 0,
+        "max_cost_microusd": 0,
+        "allow_remote": false,
+        "allow_paid": false,
+        "policy": "local_first"
+      }
+    }
+  },
+  {
+    "id": "retrieve",
+    "title": "Retrieve explicit demonstration text",
+    "depends_on": [
+      "select-model"
+    ],
+    "operation": "retrieve_context",
+    "arguments": {
+      "documents": [
+        {
+          "id": "demo-source",
+          "text": "Synthetic example: a model selection is a plan.\nNo inference or payment occurs."
+        }
+      ],
+      "query": "selection plan",
+      "limit": 2,
+      "budget": 2000
+    }
+  },
+  {
+    "id": "static-check",
+    "title": "Independent syntax diagnosis",
+    "operation": "diagnose_python",
+    "arguments": {
+      "source": "example = 1\n"
+    }
+  }
+]
