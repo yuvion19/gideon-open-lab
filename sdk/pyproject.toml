@@ -20,6 +20,8 @@ gideon = "gideon_open_lab.tools.sdk:main"
 gideon-mcp = "gideon_open_lab.tools.mcp_local:main"
 gideon-verify-extension = "gideon_open_lab.tools.extension_registry:main"
 gideon-local-infer = "gideon_open_lab.tools.local_inference:main"
+gideon-resources = "gideon_open_lab.tools.local_resources:main"
+gideon-receipt = "gideon_open_lab.tools.run_receipt:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

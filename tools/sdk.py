@@ -18,6 +18,8 @@ if __package__:
     from .model_router import route_model, load_input as load_model_input
     from .workflow_runner import run as run_workflow
     from .local_inference import plan_local, inspect_local, generate_local
+    from .local_resources import observe_local_resources, evaluate_resource_budget
+    from .run_receipt import summarize_run_receipt
 else:
     from skill_router import recommend, validate_rules
     from chat_export import export_prompt
@@ -30,6 +32,8 @@ else:
     from model_router import route_model, load_input as load_model_input
     from workflow_runner import run as run_workflow
     from local_inference import plan_local, inspect_local, generate_local
+    from local_resources import observe_local_resources, evaluate_resource_budget
+    from run_receipt import summarize_run_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 NAME=re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0-rc.1 — resource admission and durable run receipts
+
+- Add native, read-only client RAM observation with conservative Linux cgroup and Windows Job Object handling. Optional NVIDIA observations use a fixed local executable, bounded output and a timeout; unknown remains unknown.
+- Add an optional fresh resource gate after provider metadata checks and before prompt submission. Compare caller-declared incremental RAM/VRAM needs plus reserves; block insufficient or unknown measurements, and never aggregate multiple GPUs into one budget.
+- Create explicit, exclusive JSONL run receipts before requested HTTP. Flush and sync each transition; retain job/response fingerprints and sanitized outcome summaries without prompt or response text. Existing files are never overwritten and uncertain runs are never retried automatically.
+- Expose observations, pure budget evaluation and receipt inspection through the SDK and source/installed CLIs. Preserve default adapter behavior, 100 bilingual skills, 14 packs and the six pure MCP/workflow operations.
+- Resource samples do not reserve memory or prove fit in the separate server process. Receipt validation checks structure, not authenticity or independent model execution. Actual model trials, hosted deployment and registry publication remain separate gates.
+
 ## 1.5.0-rc.1 — local job Studio and server inspection
 
 - Extend the existing offline bilingual Studio with a single-model job builder, strict validation, UTF-8 input reserve, JSON download and explicit CLI steps. Memory figures remain caller declarations; the page makes no requests or model calls.

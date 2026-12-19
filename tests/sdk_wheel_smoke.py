@@ -9,6 +9,7 @@ import venv
 
 SMOKE = r'''
 import json, subprocess, sys, threading
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import gideon_open_lab as g
@@ -70,6 +71,27 @@ for operation in (g.inspect_local, g.generate_local):
 source.write_text(json.dumps(local_job),encoding='utf-8')
 p=subprocess.run([str(folder/('gideon-local-infer'+suffix)),str(source)],capture_output=True,check=True,timeout=30)
 assert json.loads(p.stdout)==g.plan_local(local_job)
+# Native collection is real; unknown scope is valid and must stay explicit.
+p=subprocess.run([str(folder/('gideon-resources'+suffix))],capture_output=True,check=True,timeout=30)
+resources=json.loads(p.stdout)
+assert resources['schema_version']==1 and resources['network_used'] is False
+assert resources['gpu']['status']=='not_requested' and resources['resources_reserved'] is False
+assert resources['ram']['status'] in {'ok','unknown'}
+budget=g.evaluate_resource_budget({'ram_mib':64,'vram_mib':0}, resources,
+    now_utc=datetime.now(timezone.utc).isoformat())
+assert budget['status'] in {'sufficient','insufficient','unknown'} and budget['fit_verified'] is False
+assert g.observe_local_resources()['network_used'] is False
+preview_receipt=Path.cwd()/'preview.jsonl'
+p=subprocess.run([str(folder/('gideon-local-infer'+suffix)),str(source),'--report',str(preview_receipt)],
+    capture_output=True,check=True,timeout=30)
+assert json.loads(p.stdout)['status']=='ready'
+p=subprocess.run([str(folder/('gideon-receipt'+suffix)),str(preview_receipt)],
+    capture_output=True,check=True,timeout=30)
+summary=json.loads(p.stdout)
+assert summary==g.summarize_run_receipt(preview_receipt)
+assert summary['state']=='completed' and summary['result']['status']=='ready'
+assert summary['generation_may_have_started'] is False and summary['integrity_scope']=='structural_only'
+assert local_job['prompt'] not in preview_receipt.read_text(encoding='utf-8')
 # Exercise the installed CLI's HTTP boundary, with synthetic metadata only.
 calls=[]
 replies={
@@ -94,8 +116,10 @@ server=ThreadingHTTPServer(('127.0.0.1',0),MetadataHandler)
 thread=threading.Thread(target=server.serve_forever,kwargs={'poll_interval':0.01},daemon=True)
 thread.start()
 try:
+    inspection_receipt=Path.cwd()/'inspection.jsonl'
     p=subprocess.run([str(folder/('gideon-local-infer'+suffix)),str(source),'--inspect',
-        '--confirm-local-only','--port',str(server.server_port)],capture_output=True,check=True,timeout=30)
+        '--confirm-local-only','--port',str(server.server_port),'--report',str(inspection_receipt)],
+        capture_output=True,check=True,timeout=30)
     observed=json.loads(p.stdout)
     assert observed['status']=='inspected' and observed['model_executed'] is False
     assert observed['memory_verified'] is False and observed['server_local_only_verified'] is False
@@ -103,9 +127,18 @@ try:
         'loaded':True,'loaded_context_tokens':512,'loaded_size_bytes':4096,'loaded_vram_bytes':0}
     assert calls==[('GET','/api/tags',None),('POST','/api/show',{'model':'demo:latest','verbose':False}),('GET','/api/ps',None)]
     assert local_job['prompt'] not in json.dumps(calls)
+    inspection_summary=g.summarize_run_receipt(inspection_receipt)
+    assert inspection_summary['state']=='completed' and inspection_summary['result']['status']=='inspected'
+    assert inspection_summary['generation_may_have_started'] is False
+    assert local_job['prompt'] not in inspection_receipt.read_text(encoding='utf-8')
+    # Existing receipt is rejected before any second HTTP request sequence.
+    p=subprocess.run([str(folder/('gideon-local-infer'+suffix)),str(source),'--inspect',
+        '--confirm-local-only','--port',str(server.server_port),'--report',str(inspection_receipt)],
+        capture_output=True,timeout=30)
+    assert p.returncode==2 and len(calls)==3
 finally:
     server.shutdown(); server.server_close(); thread.join(2)
-print('PASS: installed wheel API, CLI, six-operation workflow, subprocess MCP and actual loopback metadata inspection against a fake provider; no model inference')
+print('PASS: installed wheel API, CLI, six-operation workflow, subprocess MCP, native resource observation, receipt lifecycle and actual loopback metadata inspection against a fake provider; no model inference')
 '''
 
 def main():
