@@ -56,6 +56,13 @@ def _hash(value):
         raise ValueError('invalid receipt fingerprint')
 
 
+def _regular_without_reparse(info):
+    # Windows reparse points include more than POSIX-style symbolic links.
+    reparse = getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0)
+    return (stat.S_ISREG(info.st_mode)
+            and not getattr(info, 'st_file_attributes', 0) & reparse)
+
+
 def _job_fingerprints(job):
     # Validate built-in JSON values before serialization: no user-defined hooks,
     # cycles, floating-point values, or unbounded nesting/strings/containers.
@@ -189,12 +196,27 @@ class RunReceipt:
         self._size = 0
         self._state = 'new'
         self._poisoned = False
+        # Windows CRT O_CREAT|O_EXCL can follow a dangling final symlink and
+        # create its missing target. lstat rejects the existing directory entry,
+        # independent of whether that target exists. Only ENOENT permits create.
+        try:
+            os.lstat(path)
+        except FileNotFoundError:
+            pass
+        else:
+            raise FileExistsError('receipt output path already exists')
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_APPEND
         flags |= getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_BINARY', 0)
         fd = os.open(path, flags, 0o600)
         try:
-            if not stat.S_ISREG(os.fstat(fd).st_mode):
-                raise ValueError('receipt output must be a regular file')
+            opened = os.fstat(fd)
+            current = os.lstat(path)
+            if (not _regular_without_reparse(opened)
+                    or not _regular_without_reparse(current)
+                    or (opened.st_dev, opened.st_ino) != (current.st_dev, current.st_ino)):
+                # Close below, but never unlink a path another process may own.
+                # No receipt bytes have been written yet.
+                raise OSError('receipt output changed or is not a regular file')
             self._file = os.fdopen(fd, 'ab', buffering=0)
         except BaseException:
             os.close(fd)

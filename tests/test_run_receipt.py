@@ -248,19 +248,28 @@ class RunReceiptTests(unittest.TestCase):
 
     def test_final_symlinks_and_fifos_are_rejected(self):
         target = self.root / 'real.jsonl'
-        target.write_bytes(b'')
+        target.write_bytes(b'existing target content')
         try:
             self.path.symlink_to(target)
         except (NotImplementedError, OSError):
             self.skipTest('symlinks unavailable')
-        with self.assertRaises(OSError):
-            rr.RunReceipt(self.path, mode='preview', job=job())
+        with patch.object(rr.os, 'open', wraps=os.open) as opening:
+            with self.assertRaises(FileExistsError):
+                rr.RunReceipt(self.path, mode='preview', job=job())
+            opening.assert_not_called()
+        self.assertEqual(target.read_bytes(), b'existing target content')
+        self.assertTrue(self.path.is_symlink())
         with self.assertRaises(ValueError):
             rr.summarize_run_receipt(self.path)
         self.path.unlink()
-        self.path.symlink_to(self.root / 'does-not-exist')
-        with self.assertRaises(OSError):
-            rr.RunReceipt(self.path, mode='preview', job=job())
+        missing_target = self.root / 'does-not-exist'
+        self.path.symlink_to(missing_target)
+        with patch.object(rr.os, 'open', wraps=os.open) as opening:
+            with self.assertRaises(FileExistsError):
+                rr.RunReceipt(self.path, mode='preview', job=job())
+            opening.assert_not_called()
+        self.assertFalse(missing_target.exists())
+        self.assertTrue(self.path.is_symlink())
         with self.assertRaises(ValueError):
             rr.summarize_run_receipt(self.path)
         self.path.unlink()
@@ -270,6 +279,73 @@ class RunReceiptTests(unittest.TestCase):
                 rr.RunReceipt(self.path, mode='preview', job=job())
             with self.assertRaises(ValueError):
                 rr.summarize_run_receipt(self.path)
+
+    def test_creation_still_exclusive_when_regular_file_appears_after_precheck(self):
+        real_open = os.open
+
+        def create_then_open(path, flags, mode):
+            Path(path).write_bytes(b'created by another writer')
+            return real_open(path, flags, mode)
+
+        with patch.object(rr.os, 'open', side_effect=create_then_open):
+            with self.assertRaises(FileExistsError):
+                rr.RunReceipt(self.path, mode='preview', job=job())
+        self.assertEqual(self.path.read_bytes(), b'created by another writer')
+
+    def test_precheck_access_error_does_not_attempt_creation(self):
+        with patch.object(rr.os, 'lstat', side_effect=PermissionError('synthetic denial')):
+            with patch.object(rr.os, 'open') as opening:
+                with self.assertRaises(PermissionError):
+                    rr.RunReceipt(self.path, mode='preview', job=job())
+                opening.assert_not_called()
+
+    def test_post_open_identity_change_closes_descriptor_without_writing_or_unlinking(self):
+        real_open = os.open
+        opened_path = self.root / 'original-open-file'
+        descriptors = []
+
+        def changed_entry(path, flags, mode):
+            # Inject the state of an opened inode whose pathname now identifies
+            # another file. No platform-specific live rename race is assumed.
+            fd = real_open(opened_path, flags, mode)
+            descriptors.append(fd)
+            Path(path).write_bytes(b'another writer owns this path')
+            return fd
+
+        with patch.object(rr.os, 'open', side_effect=changed_entry):
+            with self.assertRaises(OSError):
+                rr.RunReceipt(self.path, mode='preview', job=job())
+        self.assertEqual(opened_path.read_bytes(), b'')
+        self.assertEqual(self.path.read_bytes(), b'another writer owns this path')
+        with self.assertRaises(OSError):
+            os.fstat(descriptors[0])
+
+    def test_post_open_dangling_link_follow_is_detected_before_receipt_bytes(self):
+        target = self.root / 'missing-target'
+        permission_probe = self.root / 'symlink-probe'
+        try:
+            permission_probe.symlink_to(target)
+        except (NotImplementedError, OSError):
+            self.skipTest('symlinks unavailable')
+        permission_probe.unlink()
+        real_open = os.open
+        descriptors = []
+
+        def emulate_windows_link_race(path, flags, mode):
+            # Emulate a dangling link inserted between lstat and a Windows CRT
+            # open that follows it. The pre-existing-link case above is real.
+            Path(path).symlink_to(target)
+            fd = real_open(target, flags, mode)
+            descriptors.append(fd)
+            return fd
+
+        with patch.object(rr.os, 'open', side_effect=emulate_windows_link_race):
+            with self.assertRaises(OSError):
+                rr.RunReceipt(self.path, mode='preview', job=job())
+        self.assertTrue(self.path.is_symlink())
+        self.assertEqual(target.read_bytes(), b'')
+        with self.assertRaises(OSError):
+            os.fstat(descriptors[0])
 
     @unittest.skipIf(os.name == 'nt', 'POSIX permission bits')
     def test_new_file_is_private(self):

@@ -3,7 +3,7 @@ import ctypes
 from datetime import datetime, timezone
 import io
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import stat
 import subprocess
 import sys
@@ -60,6 +60,17 @@ def reader(files):
 
 
 class LinuxResourceTests(unittest.TestCase):
+    def setUp(self):
+        # Changing sys.platform does not change pathlib's host path flavor.
+        # Synthetic cgroups always use POSIX paths and a mocked symlink probe,
+        # so these Linux branches run on Windows without touching its disk.
+        root_patch = patch.object(lr, '_CGROUP_ROOT', PurePosixPath('/sys/fs/cgroup'))
+        symlink_patch = patch.object(PurePosixPath, 'is_symlink', return_value=False, create=True)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+        symlink_patch.start()
+        self.addCleanup(symlink_patch.stop)
+
     def collect(self, files):
         with patch.object(lr.sys, 'platform', 'linux'), patch.object(lr, '_read_text', side_effect=reader(files)):
             return lr.observe_local_resources()['ram']

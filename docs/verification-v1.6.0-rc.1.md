@@ -4,7 +4,7 @@
 
 This continues the merged [1.5 candidate, PR 12](https://github.com/yuvion19/gideon-open-lab/pull/12), main commit `a7599272dba412ba56519ea4cbd59314f2055add` and tree `09e7e0e9350c108f2cc51a2397e44aa6cd570700`. The previous [six core jobs](https://github.com/yuvion19/gideon-open-lab/actions/runs/50542790392) and [two SDK jobs](https://github.com/yuvion19/gideon-open-lab/actions/runs/50542790348) all passed after merge. Existing skill content and the hosted 0.8.0 baseline are preserved.
 
-The full local suite passed **318 tests**, with no skips, on Linux/Python 3.12.16: 246 retained tests, 33 resource tests, 25 receipt tests and 14 adapter integration tests. The reported suite duration was 16.367 seconds. These are engineering correctness checks, not model quality or throughput measurements.
+The full local suite passed **322 tests**, with no skips, on Linux/Python 3.12.16: 246 retained tests, 33 resource tests, 29 receipt tests and 14 adapter integration tests. The reported suite duration was 18.551 seconds. These are engineering correctness checks, not model quality or throughput measurements.
 
 Two offline wheel builds using the existing setuptools 84.2.1 backend were byte-identical. The wheel was installed without index or dependencies in a clean virtual environment and exercised outside the checkout with isolated Python. Checks covered the public API, installed CLIs, six pure workflow operations, real stdio MCP subprocesses, native resource collection, pure budget evaluation, receipt creation/inspection and the installed inspection CLI against an actual loopback fake provider. Attempting to reuse its receipt path made no second HTTP request sequence.
 
@@ -25,6 +25,12 @@ The sample describes the client environment, not the separate inference server's
 Tests exercise exclusive creation, no overwrite, POSIX permissions, symlink/FIFO refusal, strict bounded JSON, UTF-8 fingerprints without plaintext, identity/sequence/schema validation, invalid flag combinations, incomplete tails, partial writes and failed syncs. A newline-terminated malformed record is rejected; an unterminated tail remains incomplete even if it is valid JSON.
 
 The adapter is tested for failed prepared/started syncs before all HTTP, a failed terminal sync after exactly one generation attempt, resource-blocked/preflight/postflight summaries, and preservation of known generation uncertainty when writing a failure record also fails. No retry is performed. A terminal record written before fsync fails can later look structurally complete: the verifier does not claim successful synchronization, authenticity or actual model execution. Parent-directory fsync and protection against external edits are not provided. Fingerprints can expose equality or guesses of known inputs. See [the receipt contract](run-receipts.md).
+
+## First candidate CI findings and correction
+
+The [first 1.6 core run](https://github.com/yuvion19/gideon-open-lab/actions/runs/50546645523) passed Linux and macOS but found seven failure/subtest results on each Windows configuration. The synthetic Linux tests had retained the host's Windows `Path` flavor despite patching the platform name; the fixture now uses explicit POSIX paths and a mocked symlink probe, without skipping Linux branches. A separate real Windows test showed that exclusive CRT creation can follow a pre-existing dangling symbolic link. The writer now rejects existing entries with `lstat` before opening, retains exclusive creation and verifies the open descriptor against the final regular/non-reparse path before any bytes are written. Four additional path/race regressions preserve the target and file-descriptor boundaries. The [first installed SDK run](https://github.com/yuvion19/gideon-open-lab/actions/runs/50546645529) passed both configurations.
+
+This correction still requires a trusted output directory. On Windows, concurrent insertion of a dangling link can create an empty redirected target before the post-open check rejects it. The implementation documents that limit, closes the handle on detected replacement, never unlinks another process's path and never starts HTTP after the failure. The corrected candidate must pass the full remote matrix before merge; earlier successful jobs do not substitute for its exact-commit results.
 
 ## Browser and remote gates
 

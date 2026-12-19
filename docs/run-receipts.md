@@ -127,7 +127,12 @@ versions, and illegal transition order. Input is never evaluated as code.
 
 The writer exclusively creates the file, requests owner-only POSIX permissions,
 appends records, and flushes and calls `os.fsync` after every transition. It never
-opens an existing receipt for append. On Windows, access also depends on the
+opens an existing receipt for append. A non-following `lstat` first rejects any
+existing final directory entry, including a dangling symbolic link. Exclusive
+creation remains enabled. Before writing any receipt bytes, the opened handle
+and final path must identify the same regular file without a reparse point.
+Detected replacement closes the handle without deleting either path.
+On Windows, access also depends on the
 directory's inherited ACL. Use a private, trusted directory on every platform.
 
 Flush and fsync errors propagate. In particular, a terminal write or sync failure
@@ -144,9 +149,17 @@ bound to its original inode when a path is replaced. Filesystem, device, power
 loss and network-storage behavior can weaken persistence guarantees. This is
 not a signed, tamper-proof, transactional, or independently verified audit log.
 
+The path checks do not make creation race-proof in a directory controlled by
+another process. On Windows, a dangling link inserted between the checks can
+still cause the CRT open call to create an empty target before the post-open
+check rejects it. Pre-existing dangling links are rejected before opening.
+Neither a receipt record nor a model request is allowed after a detected change.
+
 Fingerprints and lengths are metadata, not encryption. A person who knows or
 guesses the content can compare its fingerprint. Treat receipts as potentially
 sensitive even though plaintext prompt and response content are omitted.
 
 Implementation references: Python's [file opening modes](https://docs.python.org/3/library/functions.html#open)
-and [fsync documentation](https://docs.python.org/3/library/os.html#os.fsync).
+[lstat behavior](https://docs.python.org/3.13/library/os.html#os.lstat),
+[fsync documentation](https://docs.python.org/3/library/os.html#os.fsync), and
+Microsoft's [symbolic-link file behavior](https://learn.microsoft.com/en-us/windows/win32/fileio/symbolic-link-effects-on-file-systems-functions).
