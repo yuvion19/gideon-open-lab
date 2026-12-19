@@ -1,0 +1,5 @@
+[
+  {"id":"syntax","title":"Check synthetic Python source","operation":"diagnose_python","arguments":{"source":"print(1)\n"}},
+  {"id":"context","title":"Select bounded context","operation":"optimize_context","arguments":{"blocks":[{"id":"goal","text":"Synthetic local demo","required":true}],"budget":1200}},
+  {"id":"evaluate","title":"Compare supplied synthetic answers","depends_on":["syntax","context"],"operation":"compare_answers","arguments":{"cases":[{"id":"test-1","expected":"1","baseline":"0","candidate":"1"}]}}
+]

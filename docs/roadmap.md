@@ -33,3 +33,7 @@ The release candidate combines CLI and browser chat export, bilingual skill filt
 ## 0.7.0
 
 Consolidate the tested chat and archive tools; synchronize documentation, generated index and download archive. Next: independent routing evaluation, real agent-client trials and source-license/runtime verification. Final commit CI status is tracked in Actions.
+
+## 1.0.0-rc.1
+
+Consolidated local tools and 100 skills. Gates before stable 1.0: exact-commit CI, actual client loading trials, independent task evaluation, release publication and verified hosted deployment. Do not describe the candidate as production complete.

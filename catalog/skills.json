@@ -65,6 +65,28 @@
     ]
   },
   {
+    "name": "agent-approval-gate",
+    "title": "Agent approval gate",
+    "title_ru": "Шлюз согласования агента",
+    "category": "agents",
+    "summary_ru": "Запись согласования и сценарии отказа.",
+    "keywords": [
+      "agent approval gate",
+      "шлюз согласования агента"
+    ]
+  },
+  {
+    "name": "agent-conflict-resolution",
+    "title": "Agent conflict resolution",
+    "title_ru": "Разрешение конфликтов агентов",
+    "category": "agents",
+    "summary_ru": "Проверенное слияние и решения конфликтов.",
+    "keywords": [
+      "agent conflict resolution",
+      "разрешение конфликтов агентов"
+    ]
+  },
+  {
     "name": "agent-coordination",
     "title": "Agent coordination",
     "title_ru": "Координация агентов",
@@ -84,6 +106,105 @@
     ]
   },
   {
+    "name": "agent-evidence-ledger",
+    "title": "Agent evidence ledger",
+    "title_ru": "Журнал доказательств агента",
+    "category": "agents",
+    "summary_ru": "Дополняемый журнал доказательств с областью проверки.",
+    "keywords": [
+      "agent evidence ledger",
+      "журнал доказательств агента"
+    ]
+  },
+  {
+    "name": "agent-handoff-summary",
+    "title": "Agent handoff summary",
+    "title_ru": "Сводка передачи агенту",
+    "category": "agents",
+    "summary_ru": "Компактная сводка для возобновления с критериями приёмки.",
+    "keywords": [
+      "agent handoff summary",
+      "сводка передачи агенту"
+    ]
+  },
+  {
+    "name": "agent-job-lease",
+    "title": "Agent job lease",
+    "title_ru": "Аренда задачи агента",
+    "category": "agents",
+    "summary_ru": "Переходы состояний аренды и тесты гонок.",
+    "keywords": [
+      "agent job lease",
+      "аренда задачи агента"
+    ]
+  },
+  {
+    "name": "agent-model-selection",
+    "title": "Agent model selection",
+    "title_ru": "Выбор модели для агента",
+    "category": "agents",
+    "summary_ru": "Решение о выборе модели с доказательствами и резервным вариантом.",
+    "keywords": [
+      "agent model selection",
+      "выбор модели для агента"
+    ]
+  },
+  {
+    "name": "agent-permission-matrix",
+    "title": "Agent permission matrix",
+    "title_ru": "Матрица прав агентов",
+    "category": "agents",
+    "summary_ru": "Матрица ролей и прав с негативными тестами.",
+    "keywords": [
+      "agent permission matrix",
+      "матрица прав агентов"
+    ]
+  },
+  {
+    "name": "agent-result-contract",
+    "title": "Agent result contract",
+    "title_ru": "Контракт результатов агента",
+    "category": "agents",
+    "summary_ru": "Проверенная запись передачи и журнал отклонённых результатов.",
+    "keywords": [
+      "agent result contract",
+      "контракт результатов агента"
+    ]
+  },
+  {
+    "name": "agent-retry-policy",
+    "title": "Agent retry policy",
+    "title_ru": "Политика повторов агента",
+    "category": "agents",
+    "summary_ru": "Матрица повторов, журнал попыток и причина остановки.",
+    "keywords": [
+      "agent retry policy",
+      "политика повторов агента"
+    ]
+  },
+  {
+    "name": "agent-task-dag",
+    "title": "Agent task DAG",
+    "title_ru": "Граф задач агентов",
+    "category": "agents",
+    "summary_ru": "Граф зависимостей, готовые пакеты и заблокированные задачи.",
+    "keywords": [
+      "agent task dag",
+      "граф задач агентов"
+    ]
+  },
+  {
+    "name": "animation-retarget-review",
+    "title": "Animation retarget review",
+    "title_ru": "Проверка ретаргетинга анимации",
+    "category": "3d",
+    "summary_ru": "Карта костей и проверочные фрагменты движений.",
+    "keywords": [
+      "animation retarget review",
+      "проверка ретаргетинга анимации"
+    ]
+  },
+  {
     "name": "api-contract",
     "title": "API contract validation",
     "title_ru": "Проверка API-контрактов",
@@ -98,6 +219,28 @@
     ]
   },
   {
+    "name": "api-migration-plan",
+    "title": "API migration plan",
+    "title_ru": "План миграции API",
+    "category": "engineering",
+    "summary_ru": "Карта миграции, контрактные тесты и откат.",
+    "keywords": [
+      "api migration plan",
+      "план миграции api"
+    ]
+  },
+  {
+    "name": "archive-size-limits",
+    "title": "Archive size limits",
+    "title_ru": "Ограничения размера архива",
+    "category": "security",
+    "summary_ru": "Отчёт валидации архива и примеры отказов.",
+    "keywords": [
+      "archive size limits",
+      "ограничения размера архива"
+    ]
+  },
+  {
     "name": "asset-license-audit",
     "title": "Asset license audit",
     "title_ru": "Аудит лицензий ассетов",
@@ -108,6 +251,17 @@
       "texture license",
       "лицензия ассетов",
       "атрибуция"
+    ]
+  },
+  {
+    "name": "asset-lod-validation",
+    "title": "Asset LOD validation",
+    "title_ru": "Проверка уровней LOD",
+    "category": "3d",
+    "summary_ru": "Таблица LOD и доказательства переходов.",
+    "keywords": [
+      "asset lod validation",
+      "проверка уровней lod"
     ]
   },
   {
@@ -140,6 +294,39 @@
       "скорость",
       "замеры",
       "производительность"
+    ]
+  },
+  {
+    "name": "benchmark-paired-comparison",
+    "title": "Paired benchmark comparison",
+    "title_ru": "Парное сравнение бенчмарков",
+    "category": "research",
+    "summary_ru": "Парное сравнение с знаменателями.",
+    "keywords": [
+      "paired benchmark comparison",
+      "парное сравнение бенчмарков"
+    ]
+  },
+  {
+    "name": "benchmark-sample-design",
+    "title": "Benchmark sample design",
+    "title_ru": "Проектирование выборки бенчмарка",
+    "category": "research",
+    "summary_ru": "Зафиксированный манифест бенчмарка и критерии оценки.",
+    "keywords": [
+      "benchmark sample design",
+      "проектирование выборки бенчмарка"
+    ]
+  },
+  {
+    "name": "blender-scene-inventory",
+    "title": "Blender scene inventory",
+    "title_ru": "Инвентаризация сцены Blender",
+    "category": "3d",
+    "summary_ru": "Инвентаризация сцены и приоритеты проблем.",
+    "keywords": [
+      "blender scene inventory",
+      "инвентаризация сцены blender"
     ]
   },
   {
@@ -180,6 +367,17 @@
     ]
   },
   {
+    "name": "ci-failure-classification",
+    "title": "CI failure classification",
+    "title_ru": "Классификация ошибок CI",
+    "category": "engineering",
+    "summary_ru": "Диагностика по задачам и результат повторной проверки.",
+    "keywords": [
+      "ci failure classification",
+      "классификация ошибок ci"
+    ]
+  },
+  {
     "name": "code-review",
     "title": "Code review",
     "title_ru": "Ревью кода",
@@ -192,6 +390,39 @@
       "ревью",
       "код",
       "аудит"
+    ]
+  },
+  {
+    "name": "configuration-drift",
+    "title": "Configuration drift",
+    "title_ru": "Расхождение конфигураций",
+    "category": "engineering",
+    "summary_ru": "Обезличенный отчёт расхождений и согласованный план.",
+    "keywords": [
+      "configuration drift",
+      "расхождение конфигураций"
+    ]
+  },
+  {
+    "name": "context-budget-allocation",
+    "title": "Context budget allocation",
+    "title_ru": "Распределение бюджета контекста",
+    "category": "ai",
+    "summary_ru": "Ограниченный промпт и запись исключений.",
+    "keywords": [
+      "context budget allocation",
+      "распределение бюджета контекста"
+    ]
+  },
+  {
+    "name": "context-deduplication",
+    "title": "Context deduplication",
+    "title_ru": "Дедупликация контекста",
+    "category": "ai",
+    "summary_ru": "Контекст без дубликатов и журнал исключений.",
+    "keywords": [
+      "context deduplication",
+      "дедупликация контекста"
     ]
   },
   {
@@ -262,6 +493,17 @@
     ]
   },
   {
+    "name": "dependency-lock-review",
+    "title": "Dependency lock review",
+    "title_ru": "Проверка файла блокировок",
+    "category": "engineering",
+    "summary_ru": "Разница зависимостей и запись воспроизводимости.",
+    "keywords": [
+      "dependency lock review",
+      "проверка файла блокировок"
+    ]
+  },
+  {
     "name": "design-system",
     "title": "Design system audit",
     "title_ru": "Аудит дизайн-системы",
@@ -293,6 +535,28 @@
       "руководство",
       "документацию",
       "readme file"
+    ]
+  },
+  {
+    "name": "embedding-index-audit",
+    "title": "Embedding index audit",
+    "title_ru": "Аудит индекса эмбеддингов",
+    "category": "ai",
+    "summary_ru": "Метаданные индекса и результаты поиска.",
+    "keywords": [
+      "embedding index audit",
+      "аудит индекса эмбеддингов"
+    ]
+  },
+  {
+    "name": "free-tier-constraint-review",
+    "title": "Free tier constraint review",
+    "title_ru": "Проверка ограничений бесплатного тарифа",
+    "category": "research",
+    "summary_ru": "Датированная таблица ограничений и рисков расходов.",
+    "keywords": [
+      "free tier constraint review",
+      "проверка ограничений бесплатного тарифа"
     ]
   },
   {
@@ -332,6 +596,28 @@
     ]
   },
   {
+    "name": "gltf-accessor-audit",
+    "title": "glTF accessor audit",
+    "title_ru": "Аудит accessor glTF",
+    "category": "3d",
+    "summary_ru": "Список структурных ошибок и план проверки рендера.",
+    "keywords": [
+      "gltf accessor audit",
+      "аудит accessor gltf"
+    ]
+  },
+  {
+    "name": "godot-import-review",
+    "title": "Godot import review",
+    "title_ru": "Проверка импорта Godot",
+    "category": "3d",
+    "summary_ru": "Настройки импорта, предупреждения и результат запуска.",
+    "keywords": [
+      "godot import review",
+      "проверка импорта godot"
+    ]
+  },
+  {
     "name": "html-offline-app",
     "title": "HTML offline app",
     "title_ru": "Автономное HTML-приложение",
@@ -364,6 +650,17 @@
     ]
   },
   {
+    "name": "least-privilege-review",
+    "title": "Least privilege review",
+    "title_ru": "Проверка минимальных прав",
+    "category": "security",
+    "summary_ru": "Матрица полномочий и негативные проверки.",
+    "keywords": [
+      "least privilege review",
+      "проверка минимальных прав"
+    ]
+  },
+  {
     "name": "local-ai-fit",
     "title": "Local AI fit",
     "title_ru": "Подбор локального ИИ",
@@ -384,6 +681,28 @@
     ]
   },
   {
+    "name": "local-memory-schema",
+    "title": "Local memory schema",
+    "title_ru": "Схема локальной памяти",
+    "category": "ai",
+    "summary_ru": "Документированная схема с тестами изоляции и удаления.",
+    "keywords": [
+      "local memory schema",
+      "схема локальной памяти"
+    ]
+  },
+  {
+    "name": "local-model-resource-budget",
+    "title": "Local model resource budget",
+    "title_ru": "Ресурсный бюджет локальной модели",
+    "category": "ai",
+    "summary_ru": "Измеренный бюджет ресурсов и рабочий запасной вариант.",
+    "keywords": [
+      "local model resource budget",
+      "ресурсный бюджет локальной модели"
+    ]
+  },
+  {
     "name": "localization-rtl",
     "title": "Localization and RTL",
     "title_ru": "Локализация и RTL",
@@ -396,6 +715,28 @@
       "локализация rtl",
       "направление письма",
       "двунаправленный текст"
+    ]
+  },
+  {
+    "name": "log-structured-events",
+    "title": "Structured event logging",
+    "title_ru": "Структурированные события журнала",
+    "category": "engineering",
+    "summary_ru": "Схема и синтетические примеры событий.",
+    "keywords": [
+      "structured event logging",
+      "структурированные события журнала"
+    ]
+  },
+  {
+    "name": "mcp-capability-inventory",
+    "title": "MCP capability inventory",
+    "title_ru": "Инвентаризация возможностей MCP",
+    "category": "agents",
+    "summary_ru": "Датированная карта возможностей с ограничениями доступа.",
+    "keywords": [
+      "mcp capability inventory",
+      "инвентаризация возможностей mcp"
     ]
   },
   {
@@ -421,6 +762,72 @@
     ]
   },
   {
+    "name": "mcp-server-smoke",
+    "title": "MCP server smoke test",
+    "title_ru": "Дымовой тест сервера MCP",
+    "category": "agents",
+    "summary_ru": "Протокол обмена и код завершения.",
+    "keywords": [
+      "mcp server smoke test",
+      "дымовой тест сервера mcp"
+    ]
+  },
+  {
+    "name": "mcp-tool-contract",
+    "title": "MCP tool contract",
+    "title_ru": "Контракт инструмента MCP",
+    "category": "agents",
+    "summary_ru": "Проверенное описание инструмента и протокольные примеры.",
+    "keywords": [
+      "mcp tool contract",
+      "контракт инструмента mcp"
+    ]
+  },
+  {
+    "name": "memory-retrieval-review",
+    "title": "Memory retrieval review",
+    "title_ru": "Проверка поиска памяти",
+    "category": "ai",
+    "summary_ru": "Отчёт поиска с релевантностью и нерешёнными конфликтами.",
+    "keywords": [
+      "memory retrieval review",
+      "проверка поиска памяти"
+    ]
+  },
+  {
+    "name": "mesh-topology-review",
+    "title": "Mesh topology review",
+    "title_ru": "Проверка топологии сетки",
+    "category": "3d",
+    "summary_ru": "Метрики топологии и геометрия до и после.",
+    "keywords": [
+      "mesh topology review",
+      "проверка топологии сетки"
+    ]
+  },
+  {
+    "name": "minimal-repair-patch",
+    "title": "Minimal repair patch",
+    "title_ru": "Минимальный исправляющий патч",
+    "category": "engineering",
+    "summary_ru": "Проверяемый патч с доказательствами до и после.",
+    "keywords": [
+      "minimal repair patch",
+      "минимальный исправляющий патч"
+    ]
+  },
+  {
+    "name": "model-output-schema",
+    "title": "Model output schema",
+    "title_ru": "Схема вывода модели",
+    "category": "ai",
+    "summary_ru": "Проверенные структурированные результаты и примеры отказов.",
+    "keywords": [
+      "model output schema",
+      "схема вывода модели"
+    ]
+  },
+  {
     "name": "offline-data",
     "title": "Offline browser data",
     "title_ru": "Локальное хранение в браузере",
@@ -435,6 +842,17 @@
       "хранилище",
       "резервная",
       "браузер"
+    ]
+  },
+  {
+    "name": "pbr-material-review",
+    "title": "PBR material review",
+    "title_ru": "Проверка PBR-материалов",
+    "category": "3d",
+    "summary_ru": "Таблица материалов и доказательства контрольного рендера.",
+    "keywords": [
+      "pbr material review",
+      "проверка pbr-материалов"
     ]
   },
   {
@@ -487,6 +905,17 @@
     ]
   },
   {
+    "name": "project-decision-record",
+    "title": "Project decision record",
+    "title_ru": "Запись архитектурного решения",
+    "category": "engineering",
+    "summary_ru": "ADR с последствиями и условием пересмотра.",
+    "keywords": [
+      "project decision record",
+      "запись архитектурного решения"
+    ]
+  },
+  {
     "name": "project-handoff",
     "title": "Project handoff",
     "title_ru": "Передача проекта",
@@ -518,6 +947,50 @@
       "оценка",
       "качество",
       "сравнение"
+    ]
+  },
+  {
+    "name": "prompt-injection-review",
+    "title": "Prompt injection review",
+    "title_ru": "Проверка инъекций промпта",
+    "category": "security",
+    "summary_ru": "Карта границ доверия и тесты отсутствия выполнения.",
+    "keywords": [
+      "prompt injection review",
+      "проверка инъекций промпта"
+    ]
+  },
+  {
+    "name": "public-artifact-boundary",
+    "title": "Public artifact boundary",
+    "title_ru": "Граница публичного артефакта",
+    "category": "security",
+    "summary_ru": "Белый список публикации и исключения.",
+    "keywords": [
+      "public artifact boundary",
+      "граница публичного артефакта"
+    ]
+  },
+  {
+    "name": "rag-chunk-design",
+    "title": "RAG chunk design",
+    "title_ru": "Проектирование фрагментов RAG",
+    "category": "ai",
+    "summary_ru": "Манифест фрагментов и размеченные примеры поиска.",
+    "keywords": [
+      "rag chunk design",
+      "проектирование фрагментов rag"
+    ]
+  },
+  {
+    "name": "regression-bisection",
+    "title": "Regression bisection",
+    "title_ru": "Бисекция регрессии",
+    "category": "engineering",
+    "summary_ru": "Первый плохой коммит и команда воспроизведения.",
+    "keywords": [
+      "regression bisection",
+      "бисекция регрессии"
     ]
   },
   {
@@ -555,6 +1028,50 @@
     ]
   },
   {
+    "name": "repository-release-gate",
+    "title": "Repository release gate",
+    "title_ru": "Шлюз релиза репозитория",
+    "category": "engineering",
+    "summary_ru": "Доказательства релиза, версия и цель отката.",
+    "keywords": [
+      "repository release gate",
+      "шлюз релиза репозитория"
+    ]
+  },
+  {
+    "name": "research-claim-correction",
+    "title": "Research claim correction",
+    "title_ru": "Исправление исследовательского утверждения",
+    "category": "research",
+    "summary_ru": "Журнал исправления и обновлённые ссылки.",
+    "keywords": [
+      "research claim correction",
+      "исправление исследовательского утверждения"
+    ]
+  },
+  {
+    "name": "research-license-evidence",
+    "title": "Research license evidence",
+    "title_ru": "Доказательства лицензий исследований",
+    "category": "research",
+    "summary_ru": "Датированный журнал лицензий по компонентам.",
+    "keywords": [
+      "research license evidence",
+      "доказательства лицензий исследований"
+    ]
+  },
+  {
+    "name": "research-reproducibility",
+    "title": "Research reproducibility",
+    "title_ru": "Воспроизводимость исследования",
+    "category": "research",
+    "summary_ru": "Пакет воспроизведения и журнал запуска.",
+    "keywords": [
+      "research reproducibility",
+      "воспроизводимость исследования"
+    ]
+  },
+  {
     "name": "resumable-jobs",
     "title": "Resumable jobs",
     "title_ru": "Возобновляемые задачи",
@@ -567,6 +1084,17 @@
       "возобновление задач",
       "контрольная точка задачи",
       "идемпотентный повтор"
+    ]
+  },
+  {
+    "name": "secret-exposure-review",
+    "title": "Secret exposure review",
+    "title_ru": "Проверка утечки секретов",
+    "category": "security",
+    "summary_ru": "Замаскированные места, серьёзность и план исправления.",
+    "keywords": [
+      "secret exposure review",
+      "проверка утечки секретов"
     ]
   },
   {
@@ -585,6 +1113,17 @@
       "секреты",
       "утечка ключей",
       "credential scan"
+    ]
+  },
+  {
+    "name": "semantic-versioning-review",
+    "title": "Semantic versioning review",
+    "title_ru": "Проверка семантических версий",
+    "category": "engineering",
+    "summary_ru": "Решение о версии и заметки совместимости.",
+    "keywords": [
+      "semantic versioning review",
+      "проверка семантических версий"
     ]
   },
   {
@@ -619,6 +1158,17 @@
     ]
   },
   {
+    "name": "supply-chain-inventory",
+    "title": "Supply chain inventory",
+    "title_ru": "Инвентаризация цепочки поставки",
+    "category": "security",
+    "summary_ru": "Инвентаризация компонентов с пробелами доказательств.",
+    "keywords": [
+      "supply chain inventory",
+      "инвентаризация цепочки поставки"
+    ]
+  },
+  {
     "name": "task-brief-design",
     "title": "Task brief design",
     "title_ru": "Конструктор задания для ИИ",
@@ -649,6 +1199,83 @@
     ]
   },
   {
+    "name": "texture-memory-budget",
+    "title": "Texture memory budget",
+    "title_ru": "Бюджет памяти текстур",
+    "category": "3d",
+    "summary_ru": "Бюджет текстур и измеренные компромиссы качества.",
+    "keywords": [
+      "texture memory budget",
+      "бюджет памяти текстур"
+    ]
+  },
+  {
+    "name": "token-cost-accounting",
+    "title": "Token cost accounting",
+    "title_ru": "Учёт стоимости токенов",
+    "category": "ai",
+    "summary_ru": "Воспроизводимый расчёт стоимости или отметка неизвестного.",
+    "keywords": [
+      "token cost accounting",
+      "учет стоимости токенов"
+    ]
+  },
+  {
+    "name": "web-cache-strategy",
+    "title": "Web cache strategy",
+    "title_ru": "Стратегия веб-кэширования",
+    "category": "web",
+    "summary_ru": "Политика кэша и доказательства обновления.",
+    "keywords": [
+      "web cache strategy",
+      "стратегия веб-кэширования"
+    ]
+  },
+  {
+    "name": "web-content-security-policy",
+    "title": "Content security policy review",
+    "title_ru": "Проверка Content Security Policy",
+    "category": "security",
+    "summary_ru": "Проект политики и проверенные нарушения.",
+    "keywords": [
+      "content security policy review",
+      "проверка content security policy"
+    ]
+  },
+  {
+    "name": "web-deployment-smoke",
+    "title": "Web deployment smoke test",
+    "title_ru": "Дымовой тест веб-публикации",
+    "category": "web",
+    "summary_ru": "Доказательства онлайн-проверки и известные отклонения.",
+    "keywords": [
+      "web deployment smoke test",
+      "дымовой тест веб-публикации"
+    ]
+  },
+  {
+    "name": "web-form-validation",
+    "title": "Web form validation",
+    "title_ru": "Валидация веб-форм",
+    "category": "web",
+    "summary_ru": "Контракт формы и тесты некорректного ввода.",
+    "keywords": [
+      "web form validation",
+      "валидация веб-форм"
+    ]
+  },
+  {
+    "name": "web-metadata-review",
+    "title": "Web metadata review",
+    "title_ru": "Проверка метаданных сайта",
+    "category": "web",
+    "summary_ru": "Аудит метаданных с затронутыми URL.",
+    "keywords": [
+      "web metadata review",
+      "проверка метаданных сайта"
+    ]
+  },
+  {
     "name": "web-performance",
     "title": "Web performance",
     "title_ru": "Производительность сайта",
@@ -668,6 +1295,39 @@
       "загрузку",
       "сайта",
       "медленно грузится"
+    ]
+  },
+  {
+    "name": "web-responsive-layout",
+    "title": "Responsive layout checks",
+    "title_ru": "Проверка адаптивной вёрстки",
+    "category": "web",
+    "summary_ru": "Матрица размеров и снимки или измеренные дефекты.",
+    "keywords": [
+      "responsive layout checks",
+      "проверка адаптивной верстки"
+    ]
+  },
+  {
+    "name": "web-service-worker-update",
+    "title": "Service worker update",
+    "title_ru": "Обновление service worker",
+    "category": "web",
+    "summary_ru": "Матрица обновления и политика очистки.",
+    "keywords": [
+      "service worker update",
+      "обновление service worker"
+    ]
+  },
+  {
+    "name": "web-static-starter",
+    "title": "Static web starter",
+    "title_ru": "Стартовый статический сайт",
+    "category": "web",
+    "summary_ru": "Рабочий шаблон и команды локальной проверки.",
+    "keywords": [
+      "static web starter",
+      "стартовый статический сайт"
     ]
   }
 ]

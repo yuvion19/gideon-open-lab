@@ -1,0 +1,86 @@
+name: Publish reviewed release
+on:
+  workflow_dispatch:
+    inputs:
+      ci_run_id:
+        description: Successful Validate Open Lab run for this exact main commit
+        required: true
+        type: string
+      confirm:
+        description: I reviewed the public files and authorize publication of this exact commit
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: openlab-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Require exact successful main CI and unused tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,re,json,subprocess,pathlib
+          rid=os.environ['CI_RUN_ID']; repo=os.environ['GITHUB_REPOSITORY']; sha=os.environ['GITHUB_SHA']
+          if not re.fullmatch(r'[0-9]{1,20}',rid): raise SystemExit('invalid run id')
+          def get(path): return json.loads(subprocess.check_output(['gh','api',path],text=True))
+          prefix=f'repos/{repo}/actions'; run=get(f'{prefix}/runs/{rid}')
+          wf=get(f'{prefix}/workflows/check.yml')
+          if (run['workflow_id']!=wf['id'] or run['head_sha']!=sha or run['head_branch']!='main' or run['event']!='push' or run['status']!='completed' or run['conclusion']!='success'):
+              raise SystemExit('CI does not match exact main commit')
+          jobs=get(f'{prefix}/runs/{rid}/jobs?per_page=100&filter=latest')['jobs']
+          want={f'validate ({os_name}, {v})' for os_name in ['ubuntu-latest','windows-latest','macos-latest'] for v in ['3.10','3.13']}
+          if len(jobs)!=len(want) or {j['name'] for j in jobs if j['status']=='completed' and j['conclusion']=='success'}!=want: raise SystemExit('incomplete CI matrix')
+          version=pathlib.Path('VERSION').read_text(encoding='utf-8').strip()
+          if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-rc\.[0-9]+)?',version): raise SystemExit('invalid version')
+          # Fail closed on network errors. Never overwrite an existing release or tag.
+          tag='v'+version
+          refs=get(f'repos/{repo}/git/matching-refs/tags/{tag}')
+          if any(x['ref']=='refs/tags/'+tag for x in refs): raise SystemExit('tag already exists')
+          with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as f: f.write('RELEASE_VERSION='+version+'\n')
+          PY
+      - name: Rebuild and verify archive
+        run: |
+          set -euo pipefail
+          python tools/check.py
+          python tools/build_site.py --check
+          python tools/link_audit.py docs
+          python -m unittest discover -s tests -v
+          mkdir -p "$RUNNER_TEMP/openlab-release"
+          archive="$RUNNER_TEMP/openlab-release/GIDEON-Open-Lab-v$RELEASE_VERSION.zip"
+          python tools/release.py build "$archive"
+          python tools/release.py verify "$archive"
+          (cd "$RUNNER_TEMP/openlab-release"; sha256sum ./*.zip > SHA256SUMS.txt)
+      - name: Create reviewed release (never overwrite)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Verify the branch still points at this exact commit. No force or existing asset replacement.
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$GITHUB_SHA"
+          tag="v$RELEASE_VERSION"
+          # Create the exact tag atomically; an existing ref is an error. If asset upload fails,
+          # retain the tag for maintainer review rather than rewriting it.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" >/dev/null
+          args=(--verify-tag --title "GIDEON Open Lab $RELEASE_VERSION" --notes "Reviewed source commit $GITHUB_SHA. See Actions and SHA256SUMS.txt. Model/client runtime verification limitations are documented in the repository.")
+          if [[ "$RELEASE_VERSION" == *-rc.* ]]; then args+=(--prerelease --latest=false); fi
+          gh release create "$tag" "$RUNNER_TEMP/openlab-release/GIDEON-Open-Lab-v$RELEASE_VERSION.zip" "$RUNNER_TEMP/openlab-release/SHA256SUMS.txt" "${args[@]}"

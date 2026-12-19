@@ -1,0 +1,6 @@
+[
+  {"id":"goal","text":"Build a small offline demo.","required":true},
+  {"id":"constraint","text":"No external services or paid APIs.","required":true},
+  {"id":"duplicate","text":"Build a small offline demo."},
+  {"id":"evidence","text":"Synthetic evidence: unit test passes.","priority":10}
+]

@@ -1,0 +1,4 @@
+[
+  {"id":"sample-1","expected":"4","baseline":"3","candidate":"4"},
+  {"id":"sample-2","expected":"yes","baseline":"yes","candidate":"yes"}
+]

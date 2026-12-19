@@ -1,8 +1,10 @@
 # GIDEON Open Lab
 
+Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecosystem.md) · [Web starter](docs/starter.html) · [Releases](https://github.com/yuvion19/gideon-open-lab/releases).
+
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Version 0.8.0. See the linked CI results for the current commit.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Release candidate 1.0.0-rc.1. Stable hosted library: 0.8.0 until the candidate is verified.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -25,8 +27,8 @@ The first installation command is a dry run; `--apply` copies the selected skill
 
 ## What's included
 
-- 40 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 12 standard-library Python tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator.
+- 100 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
+- 21 core Python tools. Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -63,10 +65,14 @@ See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link c
 
 ## Community
 
-[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Seven skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
+[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Fourteen skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
 
 Browser exporter: search by bilingual name or keyword, select skills or one pack, then copy or save the generated text. Filtering never removes your selections. See [the guide](docs/chat-export.md).
 
 ## Practical workflow expansion / Новые практические навыки
 
 Six new bilingual skills cover browser compatibility, localization/RTL, performance regression, source verification, resumable jobs and 3D scene validation. Two new packs — `cross-browser-web` and `reliable-workflows` — reuse existing installation and chat export tools. [Choose a workflow and see its evidence contract](docs/practical-skills.md). [0.8.0 verification scope](docs/verification-v0.8.0.md).
+
+## 1.0 release candidate
+
+100 bilingual workflows, 14 packs and nine new executable local tools. See the [module guide](docs/ecosystem.md) for precise limitations and examples. No actual model execution or agent-client discovery is claimed. The stable website remains 0.8.0.

@@ -52,3 +52,10 @@ Candidate local checks: 125 unit tests passed (123 retained, 2 new); 78 exact Ch
 ## 0.7.0 consolidation
 
 [RC1 branch CI](https://github.com/yuvion19/gideon-open-lab/actions/runs/50172169012) and [release-page PR CI](https://github.com/yuvion19/gideon-open-lab/actions/runs/50175831228) each passed all six configurations. [PR 3](https://github.com/yuvion19/gideon-open-lab/pull/3) and [PR 4](https://github.com/yuvion19/gideon-open-lab/pull/4) were merged through the normal GitHub merge operation. The RC1 duplicate PR run still had one queued job when merged; its branch run had passed all six. This version consolidates the checked implementations, version labels and documentation. See [Actions](https://github.com/yuvion19/gideon-open-lab/actions) for the exact final commit result. Secure-context Chromium navigation was also blocked by the local environment when testing an intercepted HTTPS origin. No physical iPhone or Safari test is claimed.
+
+
+## 1.0.0-rc.1
+
+The baseline 0.8.0 archive was verified against Git tree `73b0631391ca9435bed1dedf97830e4a657f856a`. The local ecosystem tests exercise deterministic inputs and a real stdio subprocess, not external AI clients or model calls. See the candidate CI and final verification notes for actual results.
+
+Candidate local validation: 160 unit tests passed (including all 100 skills installed in both languages and 14 packs exported within the default budget). The previous 200 routing cases produced identical full recommendations; 120 new exact-title cases are development regressions, not an independent holdout. Chromium/Playwright verified 228 exact export comparisons, offline catalog at 390×844 and 1440×900, literal input in the starter, no JS errors or network requests during those local tests. No physical iPhone/Safari tests or live model inference. Codex was present on a Windows machine, but launching its PowerShell shim was blocked by the local execution policy; no policy was changed. Claude Code was unavailable. The new manually dispatched release workflow has not been run.
