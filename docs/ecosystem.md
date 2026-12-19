@@ -12,7 +12,7 @@ Version 1.0.0-rc.1: candidate for the consolidated distribution. All components 
 | AutoFix | `tools/python_diagnostics.py` | Python syntax diagnosis and conservative comment-whitespace patch preview, not autonomous bug repair. Never executes or writes user source. |
 | Benchmark | `tools/paired_benchmark.py`, `tools/evaluate_router.py` | Exact-answer comparison on supplied results; router evaluation. No claimed model performance. |
 | Security | `tools/check.py`, security and MCP packs | Repository validation, limited redacted secret-pattern screening, review workflows. Not a full vulnerability scanner. |
-| MCP Hub | `tools/mcp_local.py`, bundled MCP skills | Four pure local tools over stdio. No arbitrary shell, filesystem, network or memory access. |
+| MCP Hub | `tools/mcp_local.py`, bundled MCP skills | Five pure local tools over stdio (including explicit document retrieval). No arbitrary shell, filesystem, network or memory access. |
 | 3D Toolkit | `tools/gltf_audit.py`, 3D packs | Subset of JSON glTF structural checks; not Khronos conformance, GLB support or visual validation. |
 | Web Starter | [Static starter](starter.html), web packs | Accessible offline HTML example. |
 | Free AI / Research Library | `catalog/tools.json`, research packs | External references only, source-license evidence where recorded. No assumption of ongoing free availability. |
@@ -63,7 +63,7 @@ Protocol references:
 4. Храните разрешённые записи памяти в отдельной локальной базе. Удаление логическое, шифрования нет. Запрещено помещать в неё пароли и API-ключи.
 5. Для диагностики Python используйте `python_diagnostics.py`: проверка синтаксиса и предварительный diff очистки пробелов в комментариях. Для glTF — `gltf_audit.py` с явным путём к локальному `.gltf`, без открытия URI и бинарных ресурсов. Эти проверки не заменяют запуск программы или рендер.
 6. Для сравнения ИИ самостоятельно получите реальные ответы на одинаковые задания и заполните `examples/paired-results.json` в копии. Инструмент сравнит точное совпадение, не вызывает модели.
-7. Сервер MCP предоставляет только четыре вычислительных инструмента. Установка в клиент и реальные вызовы модели проверяются отдельно.
+7. Сервер MCP предоставляет пять вычислительных инструментов. Установка в клиент и реальные вызовы модели проверяются отдельно.
 
 ## Publication / Публикация
 

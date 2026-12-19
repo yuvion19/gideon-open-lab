@@ -14,6 +14,7 @@ import gideon_open_lab as g
 r=g.doctor(); assert r['ok'] and r['resources']['skills']==100 and r['resources']['packs']==14
 assert g.get_skill('hyperflow','ru').startswith('---\n')
 assert 'Моя задача' in g.make_prompt(['hyperflow'],lang='ru')
+assert g.retrieve_context([{'id':'demo','text':'Москва'}], 'москва')['hits'][0]['source_id']=='demo'
 assert g.plan_tasks([{'id':'a','title':'Example'}])['ready']==['a']
 folder=Path(sys.executable).parent
 suffix='.exe' if sys.platform=='win32' else ''
@@ -21,7 +22,7 @@ p=subprocess.run([str(folder/('gideon'+suffix)), 'doctor'],capture_output=True,c
 assert json.loads(p.stdout)['ok']
 messages=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'sdk-smoke','version':'1'}}},{'jsonrpc':'2.0','method':'notifications/initialized'},{'jsonrpc':'2.0','id':2,'method':'tools/list'},{'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'plan_tasks','arguments':{'tasks':[{'id':'a','title':'Test'}]}}}]
 p=subprocess.run([str(folder/('gideon-mcp'+suffix))],input=('\n'.join(map(json.dumps,messages))+'\n').encode(),capture_output=True,timeout=20,check=True)
-a=list(map(json.loads,p.stdout.splitlines())); assert len(a)==3 and len(a[1]['result']['tools'])==4 and not a[2]['result']['isError']
+a=list(map(json.loads,p.stdout.splitlines())); assert len(a)==3 and {t['name'] for t in a[1]['result']['tools']}=={'suggest_skills','plan_tasks','optimize_context','compare_answers','retrieve_context'} and not a[2]['result']['isError']
 print('PASS: installed wheel API, CLI and subprocess MCP; no model calls')
 '''
 

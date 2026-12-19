@@ -50,3 +50,7 @@ SDK предоставляет существующие навыки и лока
 ## Reproducible checks
 
 `python tests/sdk_wheel_smoke.py ../wheelhouse` installs the exact wheel in a temporary environment and tests the installed entry points outside the source tree. Separate read-only SDK CI pins the build backend by wheel SHA-256, then builds and installs without network dependencies. Local source/wheel checks and remote workflow outcomes must be recorded separately. No source distribution is produced; the builder uses an explicit ASCII path allowlist and stages only public source bytes.
+
+## Explicit lexical retrieval
+
+`retrieve_context(documents, query, limit=5, budget=16000)` accepts only explicitly supplied document IDs and UTF-8 text. It returns BM25-ranked excerpts with normalized line ranges, an exact JSON context string and omission counts. It does not retrieve files, verify factual claims, execute retrieved instructions or generate answers. See [the Studio and retrieval guide](studio-retrieval.md). The MCP server now offers the same function with required arguments `documents`, `query`, `limit`, `budget`.
