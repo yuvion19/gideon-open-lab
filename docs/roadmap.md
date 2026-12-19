@@ -41,3 +41,7 @@ Consolidated local tools and 100 skills. Gates before stable 1.0: exact-commit C
 ## SDK foundation (1.1.0-rc.1)
 
 First step towards 1.5: installable offline SDK, public API, diagnostics, extension metadata and integrity verification. Keep the 1.0 stabilization and external client evidence gates separate. Next: independent client tests, signed registry, packaging CI, model adapters, local retrieval and isolated runtime.
+
+## 1.2.0-rc.1 — Studio and retrieval preview
+
+Add the offline, bilingual Studio graph editor with validated JSON export, and a bounded BM25 retrieval API exposed in Python and MCP. Preserve all earlier skills and workflows. Next: independent client tests, semantic retrieval and explicitly authorized model adapters. A retrieval result is not a generated answer; the planner does not execute tasks or verify evidence.

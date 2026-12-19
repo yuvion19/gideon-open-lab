@@ -14,6 +14,7 @@ if __package__:
     from .context_optimizer import optimize as optimize_context
     from .paired_benchmark import compare as compare_answers
     from .extension_registry import validate_extension, verify_extension
+    from .retrieval import retrieve as retrieve_context
 else:
     from skill_router import recommend, validate_rules
     from chat_export import export_prompt
@@ -22,6 +23,7 @@ else:
     from context_optimizer import optimize as optimize_context
     from paired_benchmark import compare as compare_answers
     from extension_registry import validate_extension, verify_extension
+    from retrieval import retrieve as retrieve_context
 
 ROOT=Path(__file__).resolve().parents[1]
 NAME=re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
