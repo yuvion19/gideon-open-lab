@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0-rc.1 — Studio and retrieval preview
+
+- Add local bilingual task graph editor with approvals, evidence fields, dependency validation and JSON import/export.
+- Add bounded, deterministic BM25 retrieval over explicit text with source ranges and exact serialized context budget.
+- Expose retrieval through the installed SDK, unified CLI and read-only MCP. No generation, task execution, external file discovery or model calls.
+- Verify planner parity, archive compatibility and installed-wheel retrieval.
+
 ## 1.1.0-rc.1 — SDK foundation preview
 
 - Add a reusable offline Python API and verified local wheel builder.

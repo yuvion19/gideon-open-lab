@@ -1,0 +1,4 @@
+[
+  {"id":"architecture","text":"GIDEON uses local dependency planning.\nApproval gates block publication."},
+  {"id":"release","text":"Проверка SHA-256 подтверждает совпадение байтов.\nОна не доказывает авторство."}
+]
