@@ -17,6 +17,7 @@ if __package__:
     from .retrieval import retrieve as retrieve_context
     from .model_router import route_model, load_input as load_model_input
     from .workflow_runner import run as run_workflow
+    from .local_inference import plan_local, generate_local
 else:
     from skill_router import recommend, validate_rules
     from chat_export import export_prompt
@@ -28,6 +29,7 @@ else:
     from retrieval import retrieve as retrieve_context
     from model_router import route_model, load_input as load_model_input
     from workflow_runner import run as run_workflow
+    from local_inference import plan_local, generate_local
 
 ROOT=Path(__file__).resolve().parents[1]
 NAME=re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')

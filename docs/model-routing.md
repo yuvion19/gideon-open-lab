@@ -107,7 +107,7 @@ Selection does not verify availability, capability quality, tokenizer accuracy, 
 
 Future provider adapters must keep discovery, authorization and execution separate from this function. LiteLLM already provides dispatch and routing strategies; its documentation informed this separation. Ollama lists installed models through `/api/tags`, details through `/api/show`, and loaded models through `/api/ps`. A local Ollama endpoint can represent remote models: localhost alone does not establish local execution. Architecture metadata and allocated context must remain distinct.
 
-Ограничения обязательны и для будущих адаптеров: неизвестные данные нельзя заменять нулевыми, а локальный адрес сервера нельзя считать доказательством локального исполнения. Провайдеры пока не подключены этим модулем.
+Ограничения обязательны и для будущих адаптеров: неизвестные данные нельзя заменять нулевыми, а локальный адрес сервера нельзя считать доказательством локального исполнения. Сам маршрутизатор не подключает провайдеров. Отдельный [адаптер локального исполнения](local-inference.md) требует явного запуска и проверки метаданных сервера.
 
 Primary references / Первичные источники:
 

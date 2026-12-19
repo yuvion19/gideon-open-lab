@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0-rc.1 — explicit local Ollama adapter
+
+- Add pure local inference preflight and a separately authorized loopback HTTP adapter for already installed, digest-pinned GGUF text models.
+- Require independent operator confirmation of trusted cloud-disabled Ollama; reject known cloud names/metadata, paid or remote policy and redirects. Bound context, output, input and response size. Never pull, install, retry, execute model output or read unrelated files.
+- Export the adapter through the SDK and CLI. Keep MCP and the pure workflow runner unchanged.
+- Exercise real loopback transport with deterministic synthetic responses; actual Ollama/model runtime is unverified.
+
 ## 1.3.0-rc.1 — model routing and local workflow preview
 
 - Add strict, deterministic model selection from explicit capabilities, context/output limits, memory budgets and integer microUSD prices. Separate remote access and paid-use policy; return every rejection reason without model calls.

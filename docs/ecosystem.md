@@ -1,6 +1,6 @@
 # GIDEON local ecosystem / Локальная экосистема
 
-Version 1.3.0-rc.1: development preview of the consolidated distribution. All components run locally with Python 3.10+ and its standard library. The skills are instructions, not autonomous processes. No installation of external software, network account, model inference or paid API is required for these tools. Release 0.8.0 remains the stable published baseline until review and CI of this candidate.
+Version 1.4.0-rc.1: development preview of the consolidated distribution. All components run locally with Python 3.10+ and its standard library. The skills are instructions, not autonomous processes. No installation of external software, network account, model inference or paid API is required for these tools. Release 0.8.0 remains the stable published baseline until review and CI of this candidate.
 
 ## Modules / Модули
 
@@ -83,4 +83,4 @@ The dispatcher invokes only bundled scripts, not arbitrary shell commands. The l
 
 ## Model policy / Политика выбора модели
 
-The pure `route_model` operation and [model routing guide](model-routing.md) use explicit metadata, reserved output context, local memory and integer API cost estimates. A `no_eligible_model` result fails the step and blocks descendants. The pure `retrieve_context` operation keeps the existing bounded lexical retrieval contract; `no_match` is a valid empty result. The SDK now exposes `run_workflow`; no model invocation, implicit result binding, retry loop or remote executor is included.
+The pure `route_model` operation and [model routing guide](model-routing.md) use explicit metadata, reserved output context, local memory and integer API cost estimates. A `no_eligible_model` result fails the step and blocks descendants. The pure `retrieve_context` operation keeps the existing bounded lexical retrieval contract; `no_match` is a valid empty result. The SDK exposes `run_workflow`; this pure runner does not invoke models, bind results implicitly, retry or execute remotely. A separate opt-in adapter is described in [local inference](local-inference.md).

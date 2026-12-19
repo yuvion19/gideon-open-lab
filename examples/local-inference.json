@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "id": "local-demo",
+      "location": "local",
+      "availability": "available",
+      "capabilities": [
+        "text"
+      ],
+      "context_tokens": 4096,
+      "max_output_tokens": 128,
+      "ram_mib": 512,
+      "vram_mib": 0,
+      "input_microusd_per_million": 0,
+      "output_microusd_per_million": 0,
+      "priority": 0
+    }
+  ],
+  "request": {
+    "capabilities": [
+      "text"
+    ],
+    "input_tokens": 128,
+    "max_output_tokens": 16,
+    "available_ram_mib": 1024,
+    "available_vram_mib": 0,
+    "max_cost_microusd": 0,
+    "allow_remote": false,
+    "allow_paid": false,
+    "policy": "local_first"
+  },
+  "bindings": [
+    {
+      "id": "local-demo",
+      "name": "test-model:latest",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "prompt": "Reply with a short example sentence.",
+  "context_tokens": 512
+}
