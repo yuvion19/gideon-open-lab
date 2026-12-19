@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -165,5 +166,64 @@ class LocalInferenceTests(unittest.TestCase):
                 self.assertEqual(json.loads(r.stdout)['response'],'Тест OK');self.assertEqual(len(s.calls),3)
             p.write_text('{"a":1,"a":2}',encoding='utf-8')
             with self.assertRaises(ValueError):li.load_job(p)
+
+    def test_execution_uses_one_snapshot_despite_caller_mutation(self):
+        original=job();expected=copy.deepcopy(original);sent=[]
+        with Server() as server:
+            responses=copy.deepcopy(server.responses)
+        def transport(port,path,body,timeout):
+            sent.append((path,copy.deepcopy(body)))
+            if path=='/api/tags':
+                original['prompt']='CHANGED PROMPT'
+                original['request']['input_tokens']=9999
+                original['request']['max_output_tokens']=2048
+                original['bindings'][0]['name']='changed:latest'
+                original['context_tokens']=32768
+            return responses[path]
+        with patch.object(li,'_json_request',side_effect=transport):
+            result=li.generate_local(original,confirm_local_only=True)
+        self.assertEqual(sent[-1][1]['prompt'],expected['prompt'])
+        self.assertEqual(sent[-1][1]['model'],NAME)
+        self.assertEqual(sent[-1][1]['options'],{'num_ctx':512,'num_predict':16})
+        self.assertEqual(result['prompt_sha256'],hashlib.sha256(expected['prompt'].encode()).hexdigest())
+        self.assertEqual(result['context_tokens'],expected['context_tokens'])
+
+    def test_mutated_input_limit_cannot_relax_postflight(self):
+        original=job()
+        with Server() as server:
+            responses=copy.deepcopy(server.responses)
+        def transport(port,path,body,timeout):
+            original['request']['input_tokens']=400
+            return dict(responses[path],prompt_eval_count=300) if path=='/api/generate' else responses[path]
+        with patch.object(li,'_json_request',side_effect=transport),self.assertRaises(li.LocalInferenceError) as caught:
+            li.generate_local(original,confirm_local_only=True)
+        self.assertEqual(caught.exception.stage,'postflight')
+        self.assertTrue(caught.exception.generation_may_have_started)
+
+    def test_failure_stage_does_not_claim_unsent_generation(self):
+        for endpoint,stage,maybe in [('/api/tags','preflight',False),('/api/show','preflight',False),
+                                      ('/api/generate','generation',True)]:
+            with self.subTest(endpoint=endpoint),Server() as server:
+                server.status[endpoint]=503
+                with self.assertRaises(li.LocalInferenceError) as caught:server.run()
+                error=caught.exception.as_dict()
+                self.assertEqual(error['stage'],stage)
+                self.assertIs(error['generation_may_have_started'],maybe)
+                self.assertFalse(error['retry_performed'])
+                self.assertNotIn(job()['prompt'],json.dumps(error,ensure_ascii=False))
+                self.assertEqual(sum(p==endpoint for _,p,_ in server.calls),1)
+
+    def test_cli_reports_sanitized_postflight_failure(self):
+        with tempfile.TemporaryDirectory() as d,Server() as server:
+            path=Path(d)/'job.json';path.write_text(json.dumps(job()),encoding='utf-8')
+            server.responses['/api/generate']['done']=False
+            result=subprocess.run([sys.executable,str(ROOT/'tools/local_inference.py'),str(path),
+                '--execute','--confirm-local-only','--port',str(server.server.server_port)],
+                capture_output=True,timeout=10)
+            self.assertEqual(result.returncode,2);self.assertEqual(result.stdout,b'')
+            error=json.loads(result.stderr)
+            self.assertEqual(error['status'],'error');self.assertEqual(error['stage'],'postflight')
+            self.assertTrue(error['generation_may_have_started']);self.assertFalse(error['retry_performed'])
+            self.assertNotIn(job()['prompt'],result.stderr.decode())
 
 if __name__=='__main__':unittest.main()

@@ -1,6 +1,6 @@
 # GIDEON local ecosystem / Локальная экосистема
 
-Version 1.4.0-rc.1: development preview of the consolidated distribution. All components run locally with Python 3.10+ and its standard library. The skills are instructions, not autonomous processes. No installation of external software, network account, model inference or paid API is required for these tools. Release 0.8.0 remains the stable published baseline until review and CI of this candidate.
+Version 1.5.0-rc.1: development preview of the consolidated distribution. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
 
 ## Modules / Модули
 
@@ -15,6 +15,8 @@ Version 1.4.0-rc.1: development preview of the consolidated distribution. All co
 | MCP Hub | `tools/mcp_local.py`, bundled MCP skills | Six pure local tools over stdio (including explicit document retrieval and model selection). No arbitrary shell, filesystem, network or memory access. |
 | 3D Toolkit | `tools/gltf_audit.py`, 3D packs | Subset of JSON glTF structural checks; not Khronos conformance, GLB support or visual validation. |
 | Web Starter | [Static starter](starter.html), web packs | Accessible offline HTML example. |
+| Studio | [Offline editor](studio.html), [local job guide](studio-local.md) | Task graph and single-model job preparation, validated JSON export, no browser network or execution. |
+| Local adapter | `tools/local_inference.py`, [contract](local-inference.md) | Pure preview, separately authorized metadata inspection or generation on loopback. Server observations do not verify free memory or local-only configuration. |
 | Free AI / Research Library | `catalog/tools.json`, research packs | External references only, source-license evidence where recorded. No assumption of ongoing free availability. |
 | Installer | `tools/install_skill.py`, `tools/install_pack.py` | Preview-first, explicit apply, no overwrite. |
 
