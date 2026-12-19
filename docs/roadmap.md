@@ -45,3 +45,7 @@ First step towards 1.5: installable offline SDK, public API, diagnostics, extens
 ## 1.2.0-rc.1 — Studio and retrieval preview
 
 Add the offline, bilingual Studio graph editor with validated JSON export, and a bounded BM25 retrieval API exposed in Python and MCP. Preserve all earlier skills and workflows. Next: independent client tests, semantic retrieval and explicitly authorized model adapters. A retrieval result is not a generated answer; the planner does not execute tasks or verify evidence.
+
+## 1.3.0-rc.1 — explicit model policy and workflow API
+
+Implement deterministic, data-only model selection with independent remote/paid policy, capacity checks and exact integer price arithmetic. Connect it and retrieval to the pure local runner and expose the runner through the SDK. Next: independently verified provider metadata and separately reviewed execution adapters, real client trials and semantic retrieval. Metadata selection does not execute a model, reserve money or prove model quality.

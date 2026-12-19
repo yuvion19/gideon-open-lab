@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "id": "demo-local-too-large",
+      "location": "local",
+      "availability": "available",
+      "capabilities": ["text"],
+      "context_tokens": 8192,
+      "max_output_tokens": 2048,
+      "ram_mib": 16384,
+      "vram_mib": 8192,
+      "input_microusd_per_million": 0,
+      "output_microusd_per_million": 0,
+      "priority": 10
+    },
+    {
+      "id": "demo-remote-free",
+      "location": "remote",
+      "availability": "available",
+      "capabilities": ["text"],
+      "context_tokens": 8192,
+      "max_output_tokens": 2048,
+      "ram_mib": null,
+      "vram_mib": null,
+      "input_microusd_per_million": 0,
+      "output_microusd_per_million": 0,
+      "priority": 0
+    }
+  ],
+  "request": {
+    "capabilities": ["text"],
+    "input_tokens": 2000,
+    "max_output_tokens": 1000,
+    "available_ram_mib": 8192,
+    "available_vram_mib": 0,
+    "max_cost_microusd": 0,
+    "allow_remote": false,
+    "allow_paid": false,
+    "policy": "local_first"
+  }
+}

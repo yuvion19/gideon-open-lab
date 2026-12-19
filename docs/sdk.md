@@ -54,3 +54,20 @@ SDK предоставляет существующие навыки и лока
 ## Explicit lexical retrieval
 
 `retrieve_context(documents, query, limit=5, budget=16000)` accepts only explicitly supplied document IDs and UTF-8 text. It returns BM25-ranked excerpts with normalized line ranges, an exact JSON context string and omission counts. It does not retrieve files, verify factual claims, execute retrieved instructions or generate answers. See [the Studio and retrieval guide](studio-retrieval.md). The MCP server now offers the same function with required arguments `documents`, `query`, `limit`, `budget`.
+
+## Model selection and workflow API (1.3 preview)
+
+`route_model(models, request)` checks explicit capabilities, context including reserved output, local RAM/VRAM, remote/paid permissions and integer API price estimates. `run_workflow(jobs)` executes six allowlisted pure local operations and blocks dependent steps after an unsuccessful model selection. [Contracts, examples and limitations](model-routing.md).
+
+```python
+import json
+from pathlib import Path
+from gideon_open_lab import route_model, run_workflow
+
+payload = json.loads(Path("examples/model-routing.json").read_text(encoding="utf-8"))
+print(route_model(**payload))
+jobs = json.loads(Path("examples/model-routing-workflow.json").read_text(encoding="utf-8"))
+print(run_workflow(jobs))
+```
+
+Run these examples from the extracted source kit after installing the wheel; examples are not bundled inside the wheel. The installed command `gideon model-route PATH_TO_JSON` reads one explicit bounded input and exits 0 for selection, 1 for no eligible model, or 2 for invalid input. MCP's sixth tool is `route_model` with required `models` and `request` arguments. It remains read-only. No model is executed and no spending balance is enforced.

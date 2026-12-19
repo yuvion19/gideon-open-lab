@@ -9,18 +9,24 @@ if __package__:
     from .python_diagnostics import diagnose
     from .gltf_audit import audit
     from .project_plan import plan
+    from .model_router import route_model
+    from .retrieval import retrieve
 else:
     from context_optimizer import optimize
     from paired_benchmark import compare
     from python_diagnostics import diagnose
     from gltf_audit import audit
     from project_plan import plan
+    from model_router import route_model
+    from retrieval import retrieve
 
 OPERATIONS={
     'optimize_context':(optimize,{'blocks','budget'}),
     'compare_answers':(compare,{'cases'}),
     'diagnose_python':(diagnose,{'source'}),
     'audit_gltf':(audit,{'doc'}),
+    'route_model':(route_model,{'models','request'}),
+    'retrieve_context':(retrieve,{'documents','query','limit','budget'}),
 }
 
 
@@ -43,8 +49,9 @@ def run(jobs):
             fn=OPERATIONS[j['operation']][0]
             try:
                 r=fn(**j['arguments'])
-                # Failed diagnostics and structural checks block dependent jobs.
-                passed=r.get('syntax_ok',True) and r.get('subset_passed',True)
+                # An unmet model policy blocks descendants just like a failed diagnostic.
+                passed=(r.get('syntax_ok',True) and r.get('subset_passed',True)
+                        and not (j['operation']=='route_model' and r['status']!='selected'))
                 results[n]={'status':'passed' if passed else 'failed','result':r}
             except (ValueError,TypeError,KeyError,UnicodeError,RecursionError):results[n]={'status':'failed','error':'invalid or unsupported tool input'}
     return {'input_sha256':hashlib.sha256(canonical.encode()).hexdigest(),'batches':graph['topological_batches'],'jobs':results,'all_passed':all(x['status']=='passed' for x in results.values()),'external_actions':False,'parallel_execution':False}

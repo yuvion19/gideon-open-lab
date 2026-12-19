@@ -1,18 +1,18 @@
 # GIDEON local ecosystem / Локальная экосистема
 
-Version 1.0.0-rc.1: candidate for the consolidated distribution. All components run locally with Python 3.10+ and its standard library. The skills are instructions, not autonomous processes. No installation of external software, network account, model inference or paid API is required for these tools. Release 0.8.0 remains the stable published baseline until review and CI of this candidate.
+Version 1.3.0-rc.1: development preview of the consolidated distribution. All components run locally with Python 3.10+ and its standard library. The skills are instructions, not autonomous processes. No installation of external software, network account, model inference or paid API is required for these tools. Release 0.8.0 remains the stable published baseline until review and CI of this candidate.
 
 ## Modules / Модули
 
 | Module | Local implementation | Scope |
 |---|---|---|
-| Agent OS / Project Manager / HyperFlow | `tools/project_plan.py`, `tools/workflow_runner.py`, skill packs | Dependency validation, ready batches, approval gates. The pure runner executes four local operations in dependency order, sequentially; no model/agent launches or verification of supplied evidence contents. |
+| Agent OS / Project Manager / HyperFlow | `tools/project_plan.py`, `tools/workflow_runner.py`, skill packs | Dependency validation, ready batches, approval gates. The pure runner executes six local operations in dependency order, sequentially; no model/agent launches or verification of supplied evidence contents. |
 | Token Optimizer | `tools/context_optimizer.py`, `tools/context_budget.py` | Exact deduplication, mandatory blocks, priorities, character budget; optional arithmetic using measured token counts. Not a tokenizer. |
 | Memory | `tools/local_memory.py` | Explicit project-scoped SQLite notes, source and creation time, search and confirmed deletion. No encryption or automatic recall; project scoping is logical, not OS-level access control. |
 | AutoFix | `tools/python_diagnostics.py` | Python syntax diagnosis and conservative comment-whitespace patch preview, not autonomous bug repair. Never executes or writes user source. |
 | Benchmark | `tools/paired_benchmark.py`, `tools/evaluate_router.py` | Exact-answer comparison on supplied results; router evaluation. No claimed model performance. |
 | Security | `tools/check.py`, security and MCP packs | Repository validation, limited redacted secret-pattern screening, review workflows. Not a full vulnerability scanner. |
-| MCP Hub | `tools/mcp_local.py`, bundled MCP skills | Five pure local tools over stdio (including explicit document retrieval). No arbitrary shell, filesystem, network or memory access. |
+| MCP Hub | `tools/mcp_local.py`, bundled MCP skills | Six pure local tools over stdio (including explicit document retrieval and model selection). No arbitrary shell, filesystem, network or memory access. |
 | 3D Toolkit | `tools/gltf_audit.py`, 3D packs | Subset of JSON glTF structural checks; not Khronos conformance, GLB support or visual validation. |
 | Web Starter | [Static starter](starter.html), web packs | Accessible offline HTML example. |
 | Free AI / Research Library | `catalog/tools.json`, research packs | External references only, source-license evidence where recorded. No assumption of ongoing free availability. |
@@ -63,7 +63,7 @@ Protocol references:
 4. Храните разрешённые записи памяти в отдельной локальной базе. Удаление логическое, шифрования нет. Запрещено помещать в неё пароли и API-ключи.
 5. Для диагностики Python используйте `python_diagnostics.py`: проверка синтаксиса и предварительный diff очистки пробелов в комментариях. Для glTF — `gltf_audit.py` с явным путём к локальному `.gltf`, без открытия URI и бинарных ресурсов. Эти проверки не заменяют запуск программы или рендер.
 6. Для сравнения ИИ самостоятельно получите реальные ответы на одинаковые задания и заполните `examples/paired-results.json` в копии. Инструмент сравнит точное совпадение, не вызывает модели.
-7. Сервер MCP предоставляет пять вычислительных инструментов. Установка в клиент и реальные вызовы модели проверяются отдельно.
+7. Сервер MCP предоставляет шесть вычислительных инструментов. Установка в клиент и реальные вызовы модели проверяются отдельно.
 
 ## Publication / Публикация
 
@@ -77,6 +77,10 @@ python tools/lab.py workflow examples/local-workflow.json
 python tools/lab.py plan examples/project-plan.json
 ```
 
-The dispatcher invokes only bundled scripts, not arbitrary shell commands. The local workflow runner prevalidates the DAG, executes only four bounded pure functions, records input SHA-256, result status and blocked descendants, and can write an explicitly chosen new report with `--report`. Tasks run sequentially in deterministic dependency order, not as autonomous agents; there is no remote execution, retry loop or persistence of external effects. Reports contain supplied inputs/results and must be reviewed before sharing.
+The dispatcher invokes only bundled scripts, not arbitrary shell commands. The local workflow runner prevalidates the DAG, executes only six bounded pure functions, records input SHA-256, result status and blocked descendants, and can write an explicitly chosen new report with `--report`. Tasks run sequentially in deterministic dependency order, not as autonomous agents; there is no remote execution, retry loop or persistence of external effects. Reports contain supplied inputs/results and must be reviewed before sharing.
 
-Локальный конвейер проверяет зависимости и выполняет четыре безопасные вычислительные операции последовательно. Ошибка блокирует зависимые задачи; отчёт содержит хэш входа и результаты. Произвольные команды, сетевые вызовы и запуск моделей отсутствуют.
+Локальный конвейер проверяет зависимости и выполняет шесть ограниченных вычислительных операций последовательно. Ошибка блокирует зависимые задачи; отчёт содержит хэш входа и результаты. Произвольные команды, сетевые вызовы и запуск моделей отсутствуют.
+
+## Model policy / Политика выбора модели
+
+The pure `route_model` operation and [model routing guide](model-routing.md) use explicit metadata, reserved output context, local memory and integer API cost estimates. A `no_eligible_model` result fails the step and blocks descendants. The pure `retrieve_context` operation keeps the existing bounded lexical retrieval contract; `no_match` is a valid empty result. The SDK now exposes `run_workflow`; no model invocation, implicit result binding, retry loop or remote executor is included.

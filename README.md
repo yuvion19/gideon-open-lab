@@ -4,7 +4,7 @@ Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecos
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Studio and retrieval development preview 1.2.0-rc.1; the hosted library is independently versioned.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Model routing and local workflow development preview 1.3.0-rc.1; the hosted library is independently versioned.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -28,7 +28,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 ## What's included
 
 - 100 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 25 core Python tools (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
+- 26 core Python tools (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -83,4 +83,15 @@ Six new bilingual skills cover browser compatibility, localization/RTL, performa
 
 ## Studio and document retrieval
 
-[Open the offline Studio planner](docs/studio.html) · [Studio and retrieval guide](docs/studio-retrieval.md). Edit task dependencies, evidence references and approvals, export a compatible JSON plan, and retrieve bounded local excerpts by lexical BM25 ranking. The SDK exposes `retrieve_context`; MCP exposes the same read-only function as its fifth tool. No model is run, no documents are automatically discovered and no task is executed.
+[Open the offline Studio planner](docs/studio.html) · [Studio and retrieval guide](docs/studio-retrieval.md). Edit task dependencies, evidence references and approvals, export a compatible JSON plan, and retrieve bounded local excerpts by lexical BM25 ranking. The SDK exposes `retrieve_context`; MCP exposes the same read-only function as one of its six tools. No model is run, no documents are automatically discovered and no task is executed.
+
+## Model selection and local execution
+
+[Model routing guide](docs/model-routing.md) — select from explicit model metadata by capabilities, input plus reserved output tokens, available RAM/VRAM, declared API prices and separate remote/paid permissions. Every exclusion has a reason; missing prices or resource limits are not treated as zero.
+
+```sh
+python tools/lab.py model-route examples/model-routing.json
+python tools/lab.py workflow examples/model-routing-workflow.json
+```
+
+The SDK exposes `route_model` and `run_workflow`; installed CLI offers `gideon model-route PATH`. The workflow runs six allowlisted pure operations. A model selection with no eligible candidate fails the step and blocks descendants. The Studio browser editor remains a planner. Model routing makes no model calls and does not reserve funds or verify supplied model metadata.

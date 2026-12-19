@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0-rc.1 — model routing and local workflow preview
+
+- Add strict, deterministic model selection from explicit capabilities, context/output limits, memory budgets and integer microUSD prices. Separate remote access and paid-use policy; return every rejection reason without model calls.
+- Expose the selector through the installed SDK, source/installed CLI and the sixth read-only MCP tool.
+- Extend the pure local runner to model selection and lexical retrieval, expose it through the SDK, and block descendants when no model meets policy.
+- Exercise installed-wheel routing/retrieval through real stdio MCP subprocesses and provide synthetic success/blocked workflow examples.
+- Retain explicit scope: supplied metadata is unverified, estimates do not reserve funds, and Studio does not execute models.
+
 ## 1.2.0-rc.1 — Studio and retrieval preview
 
 - Add local bilingual task graph editor with approvals, evidence fields, dependency validation and JSON import/export.
