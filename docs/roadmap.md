@@ -53,3 +53,7 @@ Implement deterministic, data-only model selection with independent remote/paid 
 ## 1.4.0-rc.1 — local inference transport
 
 Add an opt-in, digest-pinned Ollama adapter with a pure preview and fail-closed preflight; verify actual HTTP exchanges against a synthetic loopback server and package the adapter in the SDK. Actual local model generation, independently verified hardware fit, external clients, formal releases and hosted deployment remain open.
+
+## 1.5.0-rc.1 — offline job preparation and local observation
+
+Prepare single-model jobs in the existing bilingual Studio, export reviewed JSON and inspect installed/loaded model metadata without sending prompts. Freeze execution input and report uncertain generation failures explicitly. Keep unknown measurements distinct from zero and server assertions distinct from hardware verification. Next: actual local model trials, measured resource admission, external client loading, signed distribution and separately verified hosted publication. The 1.5 milestone remains a development candidate; its browser editor is not an inference server.

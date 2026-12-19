@@ -4,7 +4,7 @@ Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecos
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Explicit local inference development preview 1.4.0-rc.1; the hosted library is independently versioned.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Local job Studio and server inspection development preview 1.5.0-rc.1; the hosted library is independently versioned.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -99,3 +99,14 @@ The SDK exposes `route_model` and `run_workflow`; installed CLI offers `gideon m
 ## Explicit local inference (preview)
 
 [Local Ollama adapter](docs/local-inference.md): preview a digest-pinned local model job without network access; explicitly opt into one loopback generation request only on a trusted cloud-disabled server. No model downloads, paid/remote dispatch or output execution. Actual model runtime has not been verified.
+
+## Prepare and inspect a local job
+
+[Open Studio](docs/studio.html) to prepare a single-model job and save `local-job.json`. Enter the installed model's name/digest and reviewed memory/context figures; the builder never fills unknown memory with zero. [Builder guide](docs/studio-local.md).
+
+```sh
+python tools/lab.py local-infer local-job.json
+python tools/lab.py local-infer local-job.json --inspect --confirm-local-only
+```
+
+The first command is offline. The second explicitly reads metadata from a trusted cloud-disabled loopback server and never sends the prompt. Loaded-model measurements are dated server assertions, not free-memory measurements or a guarantee of fit. Generation requires a separate `--execute --confirm-local-only` call. The SDK freezes each job before checking it; provider failures identify their stage and whether generation may have started. [Verification scope](docs/verification-v1.5.0-rc.1.md).

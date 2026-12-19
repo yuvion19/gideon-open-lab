@@ -8,7 +8,8 @@ import tempfile
 import venv
 
 SMOKE = r'''
-import json, subprocess, sys
+import json, subprocess, sys, threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import gideon_open_lab as g
 r=g.doctor(); assert r['ok'] and r['resources']['skills']==100 and r['resources']['packs']==14
@@ -59,16 +60,52 @@ assert p.returncode==1 and json.loads(p.stdout)['status']=='no_eligible_model'
 payload['models'][0]['context_tokens']=1000
 local_job=dict(payload, bindings=[{'id':'demo-installed','name':'demo:latest','digest':'a'*64}], prompt='Hello',context_tokens=512)
 assert g.plan_local(local_job)['status']=='ready'
-try:
-    g.generate_local(local_job)
-except ValueError:
-    pass
-else:
-    raise AssertionError('missing confirmation accepted')
+for operation in (g.inspect_local, g.generate_local):
+    try:
+        operation(local_job)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('missing confirmation accepted')
 source.write_text(json.dumps(local_job),encoding='utf-8')
 p=subprocess.run([str(folder/('gideon-local-infer'+suffix)),str(source)],capture_output=True,check=True,timeout=30)
 assert json.loads(p.stdout)==g.plan_local(local_job)
-print('PASS: installed wheel API, model-route CLI, six-operation workflow, subprocess MCP retrieval/routing and local inference dry-run; no model calls')
+# Exercise the installed CLI's HTTP boundary, with synthetic metadata only.
+calls=[]
+replies={
+    '/api/tags': {'models':[{'name':'demo:latest','model':'demo:latest','digest':'a'*64,'size':2048}]},
+    '/api/show': {'details':{'format':'gguf'},'capabilities':['completion'],
+                  'model_info':{'general.architecture':'demo','demo.context_length':1000}},
+    '/api/ps': {'models':[{'name':'demo:latest','model':'demo:latest','digest':'a'*64,
+                          'size':4096,'size_vram':0,'context_length':512}]},
+}
+class MetadataHandler(BaseHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def dispatch(self):
+        raw=self.rfile.read(int(self.headers.get('Content-Length','0')))
+        calls.append((self.command,self.path,json.loads(raw) if raw else None))
+        response=json.dumps(replies.get(self.path,{'error':'unexpected endpoint'})).encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type','application/json')
+        self.send_header('Content-Length',str(len(response)))
+        self.end_headers(); self.wfile.write(response)
+    do_GET=do_POST=dispatch
+server=ThreadingHTTPServer(('127.0.0.1',0),MetadataHandler)
+thread=threading.Thread(target=server.serve_forever,kwargs={'poll_interval':0.01},daemon=True)
+thread.start()
+try:
+    p=subprocess.run([str(folder/('gideon-local-infer'+suffix)),str(source),'--inspect',
+        '--confirm-local-only','--port',str(server.server_port)],capture_output=True,check=True,timeout=30)
+    observed=json.loads(p.stdout)
+    assert observed['status']=='inspected' and observed['model_executed'] is False
+    assert observed['memory_verified'] is False and observed['server_local_only_verified'] is False
+    assert observed['observation']=={'installed_size_bytes':2048,'architecture_context_tokens':1000,
+        'loaded':True,'loaded_context_tokens':512,'loaded_size_bytes':4096,'loaded_vram_bytes':0}
+    assert calls==[('GET','/api/tags',None),('POST','/api/show',{'model':'demo:latest','verbose':False}),('GET','/api/ps',None)]
+    assert local_job['prompt'] not in json.dumps(calls)
+finally:
+    server.shutdown(); server.server_close(); thread.join(2)
+print('PASS: installed wheel API, CLI, six-operation workflow, subprocess MCP and actual loopback metadata inspection against a fake provider; no model inference')
 '''
 
 def main():

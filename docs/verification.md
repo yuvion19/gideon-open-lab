@@ -1,6 +1,6 @@
 # Verification history
 
-Hosted stable baseline: [0.8.0 verification report](verification-v0.8.0.md). Current repository preview: [1.3.0-rc.1 local verification](verification-v1.3.0-rc.1.md). Repository integration and hosted deployment are recorded separately. The sections below preserve evidence and limitations as recorded for earlier versions.
+Hosted stable baseline: [0.8.0 verification report](verification-v0.8.0.md). Current repository preview: [1.5.0-rc.1 local verification](verification-v1.5.0-rc.1.md). Previous adapter baseline: [1.4.0-rc.1](verification-v1.4.0-rc.1.md). Repository integration and hosted deployment are recorded separately. The sections below preserve evidence and limitations as recorded for earlier versions.
 
 ## Local verification — 2026-12-17, version 0.6.0
 

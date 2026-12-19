@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0-rc.1 — local job Studio and server inspection
+
+- Extend the existing offline bilingual Studio with a single-model job builder, strict validation, UTF-8 input reserve, JSON download and explicit CLI steps. Memory figures remain caller declarations; the page makes no requests or model calls.
+- Add `inspect_local` and `--inspect`: check the selected installed model and observe loaded-model context/size/VRAM metadata without sending the prompt, loading a model or generating text. Record observation time and preserve unknown measurements.
+- Fix execution using mutable caller input after preflight. One copied job now supplies validation, request text, limits and result fingerprint.
+- Report sanitized provider error stages and whether generation may already have started. Keep explicit authorization, no retries and the documented socket-inactivity timeout limitation.
+- Preserve the 100 skills, 14 packs, six pure workflow operations and six read-only MCP tools. Actual model execution and hosted deployment are separate verification gates.
+
 ## 1.4.0-rc.1 — explicit local Ollama adapter
 
 - Add pure local inference preflight and a separately authorized loopback HTTP adapter for already installed, digest-pinned GGUF text models.
