@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0-rc.1 — SDK foundation preview
+
+- Add a reusable offline Python API and verified local wheel builder.
+- Add resource diagnostics and a data-only extension descriptor with local SHA-256 verification.
+- Preserve the existing 100 skills, 14 packs and deterministic core workflows. No model execution or PyPI publication claimed.
+
 ## 1.0.0-rc.1 — consolidated local ecosystem candidate
 
 - Add 60 bilingual workflows and seven packs; retain the 40 existing skills and seven existing pack memberships.
