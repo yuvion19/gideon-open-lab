@@ -21,6 +21,8 @@ gideon-mcp
 
 `gideon-mcp` is a stdio server; configure a supported client to launch it instead of typing arbitrary text into its stdin. The SDK's client compatibility is not inferred from a successful package install.
 
+Version 1.7 adds complete nested input schemas and successful structured MCP results alongside the existing JSON text. Known-tool argument errors are recoverable `isError` results; unknown tools and malformed protocol messages remain JSON-RPC errors. See the [launch/contract guide](mcp.md) and [optional official-client exchange](mcp-sdk-client.md). The server itself still uses only the standard library, and the six pure tools do not expose inference, resource observation or receipt I/O.
+
 ```python
 from gideon_open_lab import doctor, suggest_skills, make_prompt, plan_tasks
 print(doctor())

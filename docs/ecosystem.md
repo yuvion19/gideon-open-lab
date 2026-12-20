@@ -51,7 +51,7 @@ Search uses SQLite LIKE (literal `%` and `_`, ASCII case-insensitive behavior, n
 
 ## MCP stdio / Локальный MCP
 
-This experimental implementation targets a small tools-only subset of the dated 2025-11-25 MCP protocol and accepts 2025-06-18 negotiation. It is not a full SDK or a conformance claim. The actual tests use subprocess JSON-RPC messages, not a live Codex or Claude Code account. The server has no HTTP listener and reads only its bundled version and registry files. It does not expose memory or source file paths. Configure a compatible client only after reviewing its current documentation and the absolute executable/script paths. Example launch command: `python tools/mcp_local.py`. Use a disposable project first; never paste secret values into tool arguments.
+This experimental implementation targets a small tools-only subset of the dated 2025-11-25 MCP protocol and accepts 2025-06-18 negotiation. It is not a complete SDK or a conformance claim. Alongside the dependency-free subprocess checks, a separate [official Python client trial](mcp-sdk-client.md) exercises the actual stdio exchange without a model call. No live Codex or Claude Code account is exercised. The server has no HTTP listener and reads only its bundled version and registry files. It does not expose memory or source file paths. The [MCP guide](mcp.md) documents complete nested schemas, structured results, error recovery and launch paths. Example launch command: `python tools/mcp_local.py`.
 
 Protocol references:
 

@@ -61,3 +61,7 @@ Prepare single-model jobs in the existing bilingual Studio, export reviewed JSON
 ## 1.6.0-rc.1 — resource admission and run receipts
 
 Add native client resource samples, conservative handling of containment and GPU ambiguity, and an opt-in gate before generation. Add explicit durable redacted JSONL receipts with exclusive creation, structural inspection and no automatic replay. Retain the single private job snapshot and the default adapter contract. Next gates: an actual already-installed model trial on an authorized available device, independent client loading, server-process/device-specific resource evidence, and separately reviewed distribution/publication. A sufficient client sample is not a reservation or model-fit proof; a structurally completed receipt is not independent execution evidence.
+
+## 1.7.0-rc.1 — discoverable MCP contracts and external SDK exchange
+
+Expose nested tool schemas and structured results, fix the distinction between protocol and known-tool input errors, and harden complete-message parsing and lifecycle boundaries. Exercise all six pure tools through an existing official Python MCP SDK independently of the server implementation. Preserve the stdlib-only server and unchanged model-execution permissions. Remaining gates include real Codex/Claude Code application discovery, independently evaluated tasks, an actual model on an available authorized machine, server-specific resource evidence and separately reviewed distribution/hosted publication. Passing one SDK/version exchange does not establish full MCP conformance.

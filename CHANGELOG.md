@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0-rc.1 — discoverable MCP contracts and independent client exchange
+
+- Describe all six pure tools with nested JSON Schemas, required fields, integer bounds, enums and explicit unknown-value semantics. Preserve existing function validation and the six-tool allowlist.
+- Return successful machine-readable `structuredContent` alongside equivalent legacy JSON text. Distinguish invalid arguments of a known tool from malformed protocol requests and unknown tools.
+- Reject duplicate JSON keys, nonfinite values, invalid Unicode and truncated stdio frames. Validate initialization and cursors, sanitize invalid IDs and internal errors, and preserve recovery after rejected complete messages.
+- Add a standalone interoperability harness for an already installed official Python MCP client, including source and installed-server modes. Keep Python core and regular CI tests dependency-free; no model, paid API or global client configuration changes.
+- This preview does not implement the complete MCP protocol or establish Codex/Claude Code discovery, actual model execution, new hosted deployment or package-registry publication.
+
 ## 1.6.0-rc.1 — resource admission and durable run receipts
 
 - Add native, read-only client RAM observation with conservative Linux cgroup and Windows Job Object handling. Optional NVIDIA observations use a fixed local executable, bounded output and a timeout; unknown remains unknown.

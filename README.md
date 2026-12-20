@@ -4,7 +4,7 @@ Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecos
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Resource admission and durable run receipts development preview 1.6.0-rc.1; the hosted library is independently versioned.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. MCP client interoperability development preview 1.7.0-rc.1; the hosted library is independently versioned.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -120,3 +120,9 @@ python tools/lab.py receipt inspect-run.jsonl
 ```
 
 The optional [resource gate](docs/local-resources.md) samples client memory after server metadata checks and blocks an insufficient or unknown budget before prompt submission. It does not reserve memory or prove fit in the server process. Explicit [JSONL receipts](docs/run-receipts.md) record prepared, started and terminal states without prompt or response text. A new receipt must be writable and synced before HTTP begins; uncertain generation is never retried automatically. Installed CLI equivalents: `gideon-resources`, `gideon-local-infer`, `gideon-receipt`. Studio now displays these guarded command examples.
+
+## MCP client interoperability (1.7 preview)
+
+The six pure MCP tools now describe their nested input fields, required properties, ranges and unknown values in discoverable JSON Schemas. Successful results include `structuredContent` and the equivalent legacy JSON text. A known tool's invalid arguments produce a recoverable tool error; unknown tools and malformed protocol requests remain protocol errors. The transport rejects ambiguous JSON and invalid identifiers without echoing arbitrary error details.
+
+[MCP launch and contract guide](docs/mcp.md) · [Optional official-client trial](docs/mcp-sdk-client.md). The standalone trial uses an already available official Python MCP client to launch the source or installed GIDEON server and exercise all six tools. It is separate from the dependency-free core tests and does not invoke models. Its evidence establishes the tested SDK/version exchange, not Codex/Claude Code skill discovery, full MCP conformance or model quality.
