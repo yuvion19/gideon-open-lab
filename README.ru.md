@@ -4,7 +4,7 @@
 
 Открытая библиотека практик разработки, ИИ-навыков и небольших инструментов. Приоритет — бесплатные решения, проверяемые результаты, безопасность, повторное использование знаний. Предварительная версия 1.7.0-rc.1: совместимость MCP-клиента, структурированные результаты, Studio и локальный SDK. Версия опубликованного сайта проверяется отдельно.
 
-[English](README.md) · [Каталог навыков](docs/index.html) · [Инструменты](catalog/tools.json) · [Правила участия](CONTRIBUTING.md)
+[English](README.md) · [Каталог навыков](docs/index.html) · [Инструменты](catalog/tools.json) · [Правила участия](CONTRIBUTING.md) · [Дорожная карта](ROADMAP.md) · [Аудит запусков](docs/receipt-audit.md)
 
 [Репозиторий GitHub](https://github.com/yuvion19/gideon-open-lab) · [Результаты CI](https://github.com/yuvion19/gideon-open-lab/actions) · [Публичная библиотека](https://drevniy-rusalka-qy3.pusk.io/) · [Проверяемый архив сайта](https://drevniy-rusalka-qy3.pusk.io/download.html)
 
