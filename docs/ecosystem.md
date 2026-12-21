@@ -1,6 +1,6 @@
 # GIDEON local ecosystem / Локальная экосистема
 
-Version 1.6.0-rc.1: development preview of the consolidated distribution. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
+Version 1.7.0-rc.1: development preview of the consolidated distribution. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
 
 ## Modules / Модули
 
@@ -10,7 +10,7 @@ Version 1.6.0-rc.1: development preview of the consolidated distribution. Core t
 | Token Optimizer | `tools/context_optimizer.py`, `tools/context_budget.py` | Exact deduplication, mandatory blocks, priorities, character budget; optional arithmetic using measured token counts. Not a tokenizer. |
 | Memory | `tools/local_memory.py` | Explicit project-scoped SQLite notes, source and creation time, search and confirmed deletion. No encryption or automatic recall; project scoping is logical, not OS-level access control. |
 | AutoFix | `tools/python_diagnostics.py` | Python syntax diagnosis and conservative comment-whitespace patch preview, not autonomous bug repair. Never executes or writes user source. |
-| Benchmark | `tools/paired_benchmark.py`, `tools/evaluate_router.py` | Exact-answer comparison on supplied results; router evaluation. No claimed model performance. |
+| Benchmark | `tools/paired_benchmark.py`, `tools/evaluate_router.py`, `tools/benchmark_suite.py` | Exact-answer comparison, router evaluation and [frozen suites](benchmark-suite.md) with independent pins and missing-result counts. No claimed model performance. |
 | Security | `tools/check.py`, security and MCP packs | Repository validation, limited redacted secret-pattern screening, review workflows. Not a full vulnerability scanner. |
 | MCP Hub | `tools/mcp_local.py`, bundled MCP skills | Six pure local tools over stdio (including explicit document retrieval and model selection). No arbitrary shell, filesystem, network or memory access. |
 | 3D Toolkit | `tools/gltf_audit.py`, 3D packs | Subset of JSON glTF structural checks; not Khronos conformance, GLB support or visual validation. |
