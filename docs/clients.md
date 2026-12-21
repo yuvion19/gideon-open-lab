@@ -39,6 +39,8 @@ Open `docs/index.html`, choose EN/RU, open a relevant skill and copy its instruc
 
 Project-local file placement and installer output are tested locally. Real Codex/Claude Code skill discovery, execution, model quality and client version differences are not tested. No paid API was called.
 
+MCP tool loading is separate from these skill folders. See the [MCP launch guide](mcp.md) and [standalone official Python client trial](mcp-sdk-client.md) for the six-tool stdio server. An SDK protocol exchange does not demonstrate that a particular agent application loads or follows a `SKILL.md` file.
+
 ## macOS paths (0.6.2)
 
 The installer accepts the standard direct `/var` → `/private/var` and `/tmp` → `/private/tmp` aliases on macOS, showing the canonical destination in its preview. Unexpected alias targets, arbitrary symlinks and symlinks below the canonical path are still rejected. If using another symlinked workspace, choose the actual directory deliberately; the installer does not resolve arbitrary links for you. This is not a defense against concurrent filesystem changes.

@@ -179,7 +179,7 @@ class ModelRoutingIntegrationTests(unittest.TestCase):
         malformed['request']['allow_remote'] = 'true'
         self.assertTrue(call(server, malformed)['result']['isError'])
         unknown = dict(arguments, command='not permitted')
-        self.assertEqual(call(server, unknown)['error']['code'], -32602)
+        self.assertTrue(call(server, unknown)['result']['isError'])
         self.assertFalse(call(server, arguments)['result']['isError'])
 
     def test_actual_mcp_subprocess_routes_and_does_not_execute(self):
