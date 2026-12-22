@@ -1,0 +1,24 @@
+name: Request reviewed Open Lab 2.0.0-rc.1 release
+on:
+  push:
+    branches: ['release-request/v2.0.0-rc.1-ddcadc5113']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  dispatch:
+    if: github.repository == 'yuvion19/gideon-open-lab' && github.actor == 'yuvion19' && github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request the approved main release once for the verified revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "ddcadc5113fc7bf26f2551b1907060add4a74764"
+          test "$(gh api "$repo/git/matching-refs/tags/v2.0.0-rc.1" --jq length)" = 0
+          gh api --method POST "$repo/actions/workflows/release.yml/dispatches" --input - <<'JSON'
+          {"ref":"main","inputs":{"ci_run_id":"51012055211","sdk_run_id":"51012055251","confirm":true}}
+          JSON
