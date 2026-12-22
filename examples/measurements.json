@@ -1,0 +1,12 @@
+[
+  {
+    "id": "synthetic-1", "expected": "7",
+    "baseline": {"answer":"6","input":1100,"cached":100,"output":200,"ms":950,"rates_usd_million":["2","0.25","8"]},
+    "candidate": {"answer":"7","input":700,"cached":100,"output":150,"ms":810,"rates_usd_million":["2","0.25","8"]}
+  },
+  {
+    "id": "synthetic-2", "expected": "B",
+    "baseline": {"answer":"B","input":null,"cached":null,"output":80,"ms":750,"rates_usd_million":null},
+    "candidate": {"answer":"B","input":500,"cached":0,"output":90,"ms":900,"rates_usd_million":null}
+  }
+]

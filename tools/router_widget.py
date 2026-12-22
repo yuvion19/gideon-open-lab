@@ -1,9 +1,9 @@
 """Offline browser implementation of the Python router with shared rule data."""
 import json
 if __package__:
-    from .skill_router import BROAD, validate_rules
+    from .skill_router import BROAD, validate_rules, LEXICON
 else:
-    from skill_router import BROAD, validate_rules
+    from skill_router import BROAD, validate_rules, LEXICON
 
 HTML = '''<div id="router-panel" class="router-panel" hidden>
 <button type="button" id="router-recommend"><span data-en>Suggest skills from goal</span><span data-ru hidden>Подобрать навыки по цели</span></button>
@@ -14,7 +14,7 @@ CSS = '''.router-panel{padding:12px;border:1px solid var(--line);border-radius:8
 
 def script(entries, rules):
     validate_rules(rules,entries)
-    payload=json.dumps({'entries':entries,'rules':rules,'broad':sorted(BROAD)},ensure_ascii=True,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+    payload=json.dumps({'entries':entries,'rules':rules,'broad':sorted(BROAD),'lexicon':LEXICON},ensure_ascii=True,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     return 'const routerData='+payload+';\n'+JS
 
 JS=r'''
@@ -24,7 +24,34 @@ const routerSubset=(a,b)=>a.size>0&&[...a].every(x=>b.has(x));
 function routerMatch(p,words){return p.replace(/ё/g,'е').split(' ').every(t=>t.endsWith('*')?[...words].some(w=>w.startsWith(t.slice(0,-1))):words.has(t));}
 function rankSkills(query,limit=5){
  if(typeof query!=='string'||Array.from(query).length>4000||!Number.isInteger(limit)||limit<1||limit>25)throw Error('invalid query or limit');
- const words=routerTokens(query), ranked=[];
+ const words=routerTokens(query), first=rankWords(words,limit);
+ if(!['weak','no-match'].includes(first.status)||words.size<2||words.size>48)return first;
+ const revised=new Set(), changes=[];
+ for(let word of [...words].sort()){
+  if(word.length>=6&&word.length<=24&&!routerData.lexicon.includes(word)){
+   const options=routerData.lexicon.filter(c=>nearTerm(word,c));
+   if(options.length===1){word=options[0];changes.push(word);}
+  }
+  revised.add(word);
+ }
+ if(!changes.length||changes.length>2)return first;
+ const second=rankWords(revised,limit);
+ if(!second.ranked.length||second.ranked[0].score<4)return first;
+ for(const row of second.ranked)row.cues.push(...changes.map(w=>'≈ '+w));
+ return second;
+}
+function nearTerm(a,b){
+ if(Math.abs(a.length-b.length)>1)return false;
+ if(a.length<b.length)[a,b]=[b,a];
+ for(let i=0;i<b.length;i++){
+  if(a[i]===b[i])continue;
+  if(a.length!==b.length)return a.slice(i+1)===b.slice(i);
+  return a.slice(i+1)===b.slice(i+1)||(i+1<b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+ }
+ return a.length!==b.length;
+}
+function rankWords(words,limit){
+ const ranked=[];
  for(const e of routerData.entries){
   const matched=[...new Set(e.keywords.filter(k=>routerSubset(routerTokens(k),words)))].sort();
   const cues=(routerData.rules[e.name]||[]).filter(p=>routerMatch(p,words)).sort();

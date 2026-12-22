@@ -17,7 +17,8 @@ else:
 MODULES=('sdk','extension_registry','skill_router','chat_export','install_pack','install_skill',
          'project_plan','context_optimizer','paired_benchmark','mcp_local','mcp_schemas','retrieval',
          'model_router','workflow_runner','python_diagnostics','gltf_audit','local_inference',
-         'local_resources','run_receipt')
+         'local_resources','run_receipt','local_memory','memory_transfer','agent_team','benchmark_suite',
+         'measure_runs','model_hub','project_doctor','asset_3d','install_selected','receipt_audit','token_plan')
 CATALOG=('skills.json','packs.json','router-rules.json','extension-schema.json')
 EXPORTS=('API_VERSION','version','list_skills','list_packs','get_skill','suggest_skills','make_prompt',
          'plan_tasks','optimize_context','compare_answers','doctor','validate_extension','verify_extension','retrieve_context',

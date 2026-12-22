@@ -1,0 +1,10 @@
+{
+  "window": 1024, "response": 400, "overhead": 24,
+  "messages": [
+    {"id":"goal","text":"Synthetic goal","required":true,"tokens":100,"value":10},
+    {"id":"long","text":"Long example","required":false,"tokens":480,"value":7},
+    {"id":"api","text":"API contract","required":false,"tokens":250,"value":5},
+    {"id":"tests","text":"Observed failures","required":false,"tokens":250,"value":5},
+    {"id":"repeat","text":"API contract","required":false,"tokens":250,"value":4}
+  ]
+}

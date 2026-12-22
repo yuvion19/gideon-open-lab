@@ -1,6 +1,6 @@
 # Verification history
 
-Hosted stable baseline: [0.8.0 verification report](verification-v0.8.0.md). Current repository preview: [1.7.0-rc.1 local and external MCP client verification](verification-v1.7.0-rc.1.md). Previous resource/receipt baseline: [1.6.0-rc.1](verification-v1.6.0-rc.1.md). Repository integration and hosted deployment are recorded separately. The sections below preserve evidence and limitations as recorded for earlier versions.
+Hosted stable baseline: [0.8.0 verification report](verification-v0.8.0.md). The [2.0.0-rc.1 candidate](verification-v2.md) has its own local record. Earlier repository preview: [1.7.0-rc.1 local and external MCP client verification](verification-v1.7.0-rc.1.md). Previous resource/receipt baseline: [1.6.0-rc.1](verification-v1.6.0-rc.1.md). Repository integration and hosted deployment are recorded separately. The sections below preserve evidence and limitations as recorded for earlier versions.
 
 ## Local verification — 2026-12-17, version 0.6.0
 

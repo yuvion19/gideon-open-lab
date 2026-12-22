@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0-rc.1 — offline workbench
+
+- Add a bilingual guided start, ten lessons, cached-input calculator and typo-aware recommendations.
+- Enable a multi-skill installer, token allocation, paired timing and cost reports, a constrained model shortlist, local task scheduling, memory transfers, project checks and GLB compaction.
+- Include receipt aggregation and frozen benchmark suites. Preserve the six-tool MCP boundary.
+- Test the generated catalog in Chromium and require successful core and SDK jobs for a manually confirmed release. See [scope](docs/verification-v2.md).
+
 ## 1.7.0-rc.1 — discoverable MCP contracts and independent client exchange
 
 - Describe all six pure tools with nested JSON Schemas, required fields, integer bounds, enums and explicit unknown-value semantics. Preserve existing function validation and the six-tool allowlist.

@@ -27,7 +27,7 @@ def run(executable):
         'source-'+name+suffix:(ROOT/'skills'/name/filename).read_text(encoding='utf-8')
         for name in names for suffix,filename in [('', 'SKILL.md'),('-ru', 'SKILL.ru.md')]
     }
-    case_files=['router-cases','router-unseen-cases','router-v05-cases','router-v05-holdout-cases','router-v08-cases','router-v10-cases']
+    case_files=['router-cases','router-unseen-cases','router-v05-cases','router-v05-holdout-cases','router-v08-cases','router-v10-cases','router-workflows']
     queries=[case['query'] for name in case_files for case in json.loads((ROOT/f'examples/{name}.json').read_text(encoding='utf-8'))]
     expected=[recommend(query,entries,3) for query in queries]
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:

@@ -6,7 +6,9 @@
 4. Before work, capture a baseline and agree on a rollback boundary. Prefer small changes. Run real verification when tools exist; otherwise produce reproducible commands and label execution unverified.
 5. Review the result with a different method or independent reviewer for consequential changes. Store only non-sensitive evidence in a public contribution.
 
-For context sizing, use `python tools/context_budget.py README.md docs/quickstart.md --max-chars 12000`. The tool reports characters and bytes, not a model's actual token count. Avoid feeding an entire repository into a model if targeted files suffice.
+For context sizing, use `python tools/context_budget.py docs/quickstart.md docs/recipes.md --max-chars 12000`. The tool reports characters and bytes, not a model's actual token count. Expect exit code 0 for this example. Exit code 2 with “Character budget exceeded” means the selected files exceed the limit. Choose a smaller set.
+
+Для оценки объёма выполните команду выше. Она считает символы и байты. При превышении лимита утилита вернёт код 2. Сократите список файлов и повторите проверку.
 
 
 ## Start without coding / Начало без программирования

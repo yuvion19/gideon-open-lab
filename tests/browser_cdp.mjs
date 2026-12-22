@@ -167,6 +167,18 @@ function inspectUI(f) {
   const detail=get('skill-hyperflow').querySelector('details');detail.querySelector('summary').click();
   assert(visible(get('source-hyperflow'))&&!visible(get('source-hyperflow-ru')),'English source visibility');
   uiLang('ru');assert(visible(get('source-hyperflow-ru'))&&!visible(get('source-hyperflow')),'Russian source visibility');uiLang('en');
+  if(document.getElementById('launch')){
+    assert(visible(get('launch')) && visible(get('academy')),'Workbench hidden');
+    change('intent','Review the repositroy','input');get('ask').requestSubmit();
+    const proposal=get('suggestions').querySelector('[data-pick="repository-onboarding"]');
+    assert(proposal&&!visible(get('prompt-area')),'Check explicit selection');
+    proposal.click();assert(get('quick-text').value.includes('Review the repositroy'),'Missing goal');
+    change('intent','','input');assert(!get('quick-text').value,'Stale quick prompt');
+    click('demo-price');assert(get('price-total').textContent==='$0.003625','Cost sample');
+    click('clear-price');assert(!get('cost-0').value,'Cost reset');
+    get('quiz').children[1].click();assert(get('learn-progress').value===1,'Academy progress');
+    click('next-lesson');assert(get('lesson').selectedIndex===1,'Lesson navigation');
+  }
   const routes=f.routes.map(row=>rankSkills(row.query,3));
   const exports=[];
   for(const row of f.exports){
@@ -200,7 +212,7 @@ function inspectUI(f) {
   assert(get('brief-skill').value===example.expected.ranked[0].name,'Manual router selection');
   change('brief-goal','zzq-no-known-route-98172','input');assert(!get('router-results').children.length,'Stale route results');click('brief-reset');
   assert(document.documentElement.scrollWidth<=innerWidth,'Final horizontal overflow');
-  return {sources,routes,exports,retained,boundary,viewport:{width:innerWidth,height:innerHeight},version_label:document.querySelector('.eyebrow').textContent,
+  return {sources,routes,exports,retained,boundary,viewport:{width:innerWidth,height:innerHeight},version_label:document.querySelector('.eyebrow,.stamp').innerText,
     checks:['exact catalog controls','EN/RU source visibility and counters','search/filter/reset','selection retained through filter','default and exact Unicode budgets','no partial export','manual router selection','no horizontal overflow']};
 }
 

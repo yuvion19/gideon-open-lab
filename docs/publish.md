@@ -23,3 +23,7 @@ The local 0.6.1 Git bundle reconstructs six older ZIP snapshots and contains sev
 ## Candidate release workflow
 
 The new manually dispatched `Publish reviewed release` workflow requires an explicit confirmation, a successful push CI run for the exact `main` commit with all six jobs, and a previously unused tag. It rebuilds and verifies the ZIP, attaches SHA-256 sums, and marks release candidates as prereleases. It does not publish on push or on PR. The workflow itself has not yet been executed; review it before dispatch. Reference: https://cli.github.com/manual/gh_release_create. GitHub Releases and tags are not created merely by adding this file. The maintainer must dispatch the workflow using the exact reviewed run ID; if unavailable, keep the prior stable release.
+
+## 2.0 manual release review
+
+Supply both ci_run_id and sdk_run_id for completed push runs on the same reviewed main commit. The workflow requires six core checks plus Windows and Ubuntu wheel checks. Job identifiers, attempts, conclusions, branch and SHA must match. A partially retried matrix can require a clean rerun of all jobs. The workflow retains explicit confirmation and never automatically publishes on push.

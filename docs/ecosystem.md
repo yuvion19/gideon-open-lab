@@ -1,19 +1,19 @@
 # GIDEON local ecosystem / Локальная экосистема
 
-Version 1.6.0-rc.1: development preview of the consolidated distribution. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
+The [2.0.0-rc.1 workbench](workbench.md) adds an offline start screen, an Academy and 38 launcher commands. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
 
 ## Modules / Модули
 
 | Module | Local implementation | Scope |
 |---|---|---|
-| Agent OS / Project Manager / HyperFlow | `tools/project_plan.py`, `tools/workflow_runner.py`, skill packs | Dependency validation, ready batches, approval gates. The pure runner executes six local operations in dependency order, sequentially; no model/agent launches or verification of supplied evidence contents. |
+| Agent OS / Project Manager / HyperFlow | `tools/project_plan.py`, `tools/workflow_runner.py`, skill packs | Dependency validation, ready batches, approval gates. The existing workflow runner is sequential. The team command uses up to four local workers for six pure operations. No model is started. |
 | Token Optimizer | `tools/context_optimizer.py`, `tools/context_budget.py` | Exact deduplication, mandatory blocks, priorities, character budget; optional arithmetic using measured token counts. Not a tokenizer. |
 | Memory | `tools/local_memory.py` | Explicit project-scoped SQLite notes, source and creation time, search and confirmed deletion. No encryption or automatic recall; project scoping is logical, not OS-level access control. |
 | AutoFix | `tools/python_diagnostics.py` | Python syntax diagnosis and conservative comment-whitespace patch preview, not autonomous bug repair. Never executes or writes user source. |
-| Benchmark | `tools/paired_benchmark.py`, `tools/evaluate_router.py` | Exact-answer comparison on supplied results; router evaluation. No claimed model performance. |
+| Benchmark | `tools/paired_benchmark.py`, `tools/evaluate_router.py`, `tools/benchmark_suite.py` | Exact-answer comparison, router evaluation and [frozen suites](benchmark-suite.md) with independent pins and missing-result counts. No claimed model performance. |
 | Security | `tools/check.py`, security and MCP packs | Repository validation, limited redacted secret-pattern screening, review workflows. Not a full vulnerability scanner. |
 | MCP Hub | `tools/mcp_local.py`, bundled MCP skills | Six pure local tools over stdio (including explicit document retrieval and model selection). No arbitrary shell, filesystem, network or memory access. |
-| 3D Toolkit | `tools/gltf_audit.py`, 3D packs | Subset of JSON glTF structural checks; not Khronos conformance, GLB support or visual validation. |
+| 3D Toolkit | `tools/gltf_audit.py`, 3D packs | JSON glTF checks and a separate GLB 2.0 inspector with lossless embedded texture deduplication. No visual validation. |
 | Web Starter | [Static starter](starter.html), web packs | Accessible offline HTML example. |
 | Studio | [Offline editor](studio.html), [local job guide](studio-local.md) | Task graph and single-model job preparation, validated JSON export, no browser network or execution. |
 | Local adapter | `tools/local_inference.py`, [contract](local-inference.md) | Pure preview, separately authorized metadata inspection or generation on loopback. Server observations do not verify free memory or local-only configuration. |
@@ -47,7 +47,7 @@ python tools/local_memory.py --db ../demo-notes.sqlite --project demo search off
 python tools/local_memory.py --db ../demo-notes.sqlite --project demo delete decision-1 --confirm
 ```
 
-Search uses SQLite LIKE (literal `%` and `_`, ASCII case-insensitive behavior, not linguistic Russian stemming). Deletion removes the logical row; backups or SQLite pages may retain copies. Export a bounded result via search and review it before sharing. No automatic synchronization.
+Search uses Unicode case folding and literal substring matching, including % and _. Deletion removes the logical row; backups or SQLite pages may retain copies. Export a bounded result via search and review it before sharing. No automatic synchronization.
 
 ## MCP stdio / Локальный MCP
 

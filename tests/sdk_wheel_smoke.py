@@ -39,6 +39,11 @@ jobs.extend([
 assert g.run_workflow(jobs)['all_passed']
 folder=Path(sys.executable).parent
 suffix='.exe' if sys.platform=='win32' else ''
+for command in ['install','team','token-plan','measure','hub','doctor','suite','memory','memory-transfer','glb','receipt-audit']:
+    binary=folder/('gideon-'+command+suffix)
+    subprocess.run([str(binary),'--help'],check=True,capture_output=True,timeout=10)
+sample=subprocess.run([str(folder/('gideon-install'+suffix)),'code-review','hyperflow','--target','local-skills'],capture_output=True,check=True,timeout=10)
+assert json.loads(sample.stdout)['count']==2 and not Path('local-skills').exists()
 p=subprocess.run([str(folder/('gideon'+suffix)), 'doctor'],capture_output=True,check=True,timeout=30)
 assert json.loads(p.stdout)['ok']
 source=Path.cwd()/'model-input.json';source.write_text(json.dumps(payload),encoding='utf-8')

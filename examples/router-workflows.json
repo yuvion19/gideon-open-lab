@@ -1,0 +1,142 @@
+[
+  {
+    "lang": "ru",
+    "query": "Проверь репозиторий и предложи улучшения",
+    "expected": "repository-onboarding"
+  },
+  {
+    "lang": "en",
+    "query": "Review this repository and suggest improvements",
+    "expected": "repository-onboarding"
+  },
+  {
+    "lang": "ru",
+    "query": "Сделай аудит репозитория",
+    "expected": "repository-onboarding"
+  },
+  {
+    "lang": "en",
+    "query": "Audit my repo",
+    "expected": "repository-onboarding"
+  },
+  {
+    "lang": "ru",
+    "query": "Изучи структуру в репозитории",
+    "expected": "repository-onboarding"
+  },
+  {
+    "lang": "en",
+    "query": "Inspect the repository before editing",
+    "expected": "repository-onboarding"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверь готовность к релизу",
+    "expected": "repository-release-gate"
+  },
+  {
+    "lang": "en",
+    "query": "Are we ready for release?",
+    "expected": "repository-release-gate"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверь код на ошибки",
+    "expected": "code-review"
+  },
+  {
+    "lang": "en",
+    "query": "Check this code for mistakes",
+    "expected": "code-review"
+  },
+  {
+    "lang": "ru",
+    "query": "Рассчитай стоимость токенов API",
+    "expected": "token-cost-accounting"
+  },
+  {
+    "lang": "en",
+    "query": "How much will the API tokens cost?",
+    "expected": "token-cost-accounting"
+  },
+  {
+    "lang": "ru",
+    "query": "Как уложиться в лимит контекста?",
+    "expected": "context-budget-allocation"
+  },
+  {
+    "lang": "en",
+    "query": "Fit these files in the context window",
+    "expected": "context-budget-allocation"
+  },
+  {
+    "lang": "ru",
+    "query": "Как сэкономить токены при работе над проектом?",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "en",
+    "query": "Save tokens on repeated tasks",
+    "expected": "hyperflow"
+  },
+  {
+    "lang": "ru",
+    "query": "Улучши README",
+    "expected": "documentation"
+  },
+  {
+    "lang": "en",
+    "query": "Improve the README for beginners",
+    "expected": "documentation"
+  },
+  {
+    "lang": "ru",
+    "query": "Как ускорить сайт?",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "en",
+    "query": "Speed up the website on mobile",
+    "expected": "web-performance"
+  },
+  {
+    "lang": "ru",
+    "query": "Проверь код из СМС",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Check the door code",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Сколько стоит доставка?",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Estimate the cost of delivery",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Проверь расписание автобусов",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "Check the bus timetable",
+    "expected": null
+  },
+  {
+    "lang": "ru",
+    "query": "Как приготовить ужин?",
+    "expected": null
+  },
+  {
+    "lang": "en",
+    "query": "How do I make dinner?",
+    "expected": null
+  }
+]
