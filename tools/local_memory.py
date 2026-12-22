@@ -35,10 +35,10 @@ class Memory:
     def search(self,project,query='',limit=20):
         valid_name(project)
         if not isinstance(query,str) or len(query)>500 or type(limit) is not int or not 1<=limit<=100: raise ValueError('invalid query or limit')
-        # Escape LIKE metacharacters, parameterize all values, no cross-project retrieval.
-        q=query.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')
+        # Unicode case folding keeps Cyrillic search literal, including % and _.
         with closing(self.connect()) as db:
-            rows=db.execute("SELECT id,text,source,created_at FROM notes WHERE project=? AND text LIKE ? ESCAPE '\\' ORDER BY created_at DESC,id LIMIT ?",(project,'%'+q+'%',limit)).fetchall()
+            db.create_function('note_fold',1,lambda text:text.casefold())
+            rows=db.execute("SELECT id,text,source,created_at FROM notes WHERE project=? AND instr(note_fold(text),?)>0 ORDER BY created_at DESC,id LIMIT ?",(project,query.casefold(),limit)).fetchall()
         return [dict(zip(('id','text','source','created_at'),r)) for r in rows]
 
     def delete(self,project,n):

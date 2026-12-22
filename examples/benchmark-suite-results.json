@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "suite_sha256": "cd7b4b44d7ebe14af25261e133db820ff269a72d9fe85caaa68c4b364f176d67",
+  "cases": [
+    {
+      "id": "arithmetic",
+      "prompt_sha256": "459ee6d6c0e53410b429e48c76842a369a46d9a88d9ecb310201389765e91243",
+      "baseline": "4",
+      "candidate": "4"
+    },
+    {
+      "id": "cyrillic",
+      "prompt_sha256": "7839194b7a344d25547e3310b2840e23c10607cf075239e3285fa790635745c6",
+      "baseline": "yes",
+      "candidate": "\u0434\u0430"
+    },
+    {
+      "id": "empty",
+      "prompt_sha256": "e0adef2fe1165e3dec825ce1e9e10f1c51551f0bf6c774b7e176791132323c6d",
+      "baseline": "",
+      "candidate": null
+    },
+    {
+      "id": "literal",
+      "prompt_sha256": "5ce07ebcaebc1fbfdb7109de64b3ce601ea5d5b7803dbc458c495c91f19f3c92",
+      "baseline": "A+B",
+      "candidate": "A+B\n"
+    }
+  ]
+}

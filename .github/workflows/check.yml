@@ -27,7 +27,7 @@ jobs:
       - run: python tools/build_site.py --check
       - run: python tools/link_audit.py docs
       - run: python -m unittest discover -s tests -v
-      - name: Verify offline Studio in Chromium
+      - name: Verify offline Studio and skill catalog in Chromium
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
         shell: bash
         run: |
@@ -35,5 +35,7 @@ jobs:
           node --version
           google-chrome --version
           node tests/browser_studio_local_cdp.mjs --browser "$(command -v google-chrome)" --html docs/studio.html --fixtures "$RUNNER_TEMP/studio-local-fixtures.json"
+          python tests/catalog_fixtures.py "$RUNNER_TEMP/catalog-fixtures.json"
+          node tests/browser_cdp.mjs --browser "$(command -v google-chrome)" --html docs/index.html --fixtures "$RUNNER_TEMP/catalog-fixtures.json"
       - run: python tools/release.py build ../GIDEON-Open-Lab-ci.zip
       - run: python tools/release.py verify ../GIDEON-Open-Lab-ci.zip

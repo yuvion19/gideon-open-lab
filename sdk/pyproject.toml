@@ -23,6 +23,18 @@ gideon-local-infer = "gideon_open_lab.tools.local_inference:main"
 gideon-resources = "gideon_open_lab.tools.local_resources:main"
 gideon-receipt = "gideon_open_lab.tools.run_receipt:main"
 
+gideon-install = "gideon_open_lab.tools.install_selected:main"
+gideon-hub = "gideon_open_lab.tools.model_hub:main"
+gideon-team = "gideon_open_lab.tools.agent_team:main"
+gideon-token-plan = "gideon_open_lab.tools.token_plan:main"
+gideon-measure = "gideon_open_lab.tools.measure_runs:main"
+gideon-suite = "gideon_open_lab.tools.benchmark_suite:main"
+gideon-doctor = "gideon_open_lab.tools.project_doctor:main"
+gideon-glb = "gideon_open_lab.tools.asset_3d:main"
+gideon-memory = "gideon_open_lab.tools.local_memory:main"
+gideon-memory-transfer = "gideon_open_lab.tools.memory_transfer:main"
+gideon-receipt-audit = "gideon_open_lab.tools.receipt_audit:main"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 packages = ["gideon_open_lab", "gideon_open_lab.tools"]

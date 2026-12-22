@@ -130,7 +130,17 @@
     "pull request review*",
     "ревью код*",
     "проверк* исходник*",
-    "static analysis code"
+    "static analysis code",
+    "провер* код ошибк*",
+    "провер* исходник*",
+    "провер* код python",
+    "check code mistake*",
+    "check code bug*",
+    "check source code",
+    "inspect source code",
+    "ошибк* исходн* код*",
+    "ошибк* коде",
+    "bug* source code"
   ],
   "context-pack": [
     "context pack",
@@ -179,7 +189,11 @@
     "readme file",
     "user manual",
     "документаци* руководств*",
-    "напис* документаци*"
+    "напис* документаци*",
+    "улучш* readme",
+    "обнов* readme",
+    "improve readme",
+    "update readme"
   ],
   "free-tool-research": [
     "free open source",
@@ -212,7 +226,14 @@
     "context token*",
     "контекст* токен*",
     "hyperflow",
-    "повторн* контекст*"
+    "повторн* контекст*",
+    "сэконом* токен*",
+    "эконом* токен* контекст*",
+    "save tokens model",
+    "save tokens task*",
+    "reduce token usage",
+    "fewer tokens task*",
+    "fewer tokens work"
   ],
   "local-ai-fit": [
     "vram",
@@ -311,7 +332,18 @@
     "repository architecture",
     "repo onboarding",
     "архитектур* репозитор*",
-    "onboard* repository"
+    "onboard* repository",
+    "провер* репозитор*",
+    "аудит репозитор*",
+    "изуч* репозитор*",
+    "ревью репозитор*",
+    "оцен* репозитор*",
+    "review* repo",
+    "review* repository",
+    "audit repo",
+    "audit repository",
+    "inspect repository",
+    "inspect repo"
   ],
   "resumable-jobs": [
     "resumable job*",
@@ -388,7 +420,13 @@
     "core web vitals",
     "загрузк* сайт*",
     "сайт* медлен*",
-    "web site speed"
+    "web site speed",
+    "ускор* сайт*",
+    "speed up website",
+    "speed up site",
+    "homepage load",
+    "slow website",
+    "медлен* страниц*"
   ],
   "agent-task-dag": [
     "agent task dag",
@@ -436,11 +474,26 @@
   ],
   "context-budget-allocation": [
     "context budget allocation",
-    "распределение бюджета контекста"
+    "распределение бюджета контекста",
+    "лимит* контекст*",
+    "окно контекст*",
+    "context window",
+    "context budget",
+    "окна контекст*",
+    "окне контекст*",
+    "окну контекст*"
   ],
   "token-cost-accounting": [
     "token cost accounting",
-    "учет стоимости токенов"
+    "учет стоимости токенов",
+    "стоимост* токен* api",
+    "посчита* затрат* токен*",
+    "token* cost* api",
+    "token* cost* llm",
+    "token* spend* api",
+    "обошл* токен*",
+    "цена токен*",
+    "стоимост* входн* токен*"
   ],
   "prompt-injection-review": [
     "prompt injection review",
@@ -472,7 +525,17 @@
   ],
   "repository-release-gate": [
     "repository release gate",
-    "шлюз релиза репозитория"
+    "шлюз релиза репозитория",
+    "готовност* релиз*",
+    "готов* релизу",
+    "готов* выпуску",
+    "release readiness",
+    "ready release",
+    "ready ship repository",
+    "выпуска* верси*",
+    "верси* релизу",
+    "version ready ship",
+    "ready ship build"
   ],
   "semantic-versioning-review": [
     "semantic versioning review",

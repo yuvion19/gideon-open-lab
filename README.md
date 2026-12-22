@@ -4,13 +4,19 @@ Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecos
 
 **Free-first engineering knowledge, reusable AI skills and practical tools.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. MCP client interoperability development preview 1.7.0-rc.1; the hosted library is independently versioned.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Development candidate 2.0.0-rc.1; the hosted library is independently versioned.
 
-[Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Receipt audit](docs/receipt-audit.md)
 
 [GitHub repository](https://github.com/yuvion19/gideon-open-lab) · [CI results](https://github.com/yuvion19/gideon-open-lab/actions) · [Live library](https://drevniy-rusalka-qy3.pusk.io/) · [Verified site archive](https://drevniy-rusalka-qy3.pusk.io/download.html)
 
 **New to AI skills?** [Open the online chat exporter](https://drevniy-rusalka-qy3.pusk.io/#chat-export) or [start without installing anything](docs/quickstart.md). Download the current repository snapshot from GitHub using Code → Download ZIP; that snapshot is not the separately manifest-verified site archive.
+
+## Start in a browser
+
+Extract the archive, open `docs/index.html` and describe a task. Choose a suggested skill, check the instructions and download a prompt. Try ten interactive lessons and the local token calculator. The hosted library has a separate release cycle.
+
+[2.0 guide and limits](docs/workbench.md) · [Verification](docs/verification.md) · [Benchmark suites](docs/benchmark-suite.md)
 
 ## Start here
 
@@ -28,7 +34,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 ## What's included
 
 - 100 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 29 core Python tools (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
+- 38 commands in the local Python launcher (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -73,9 +79,9 @@ Browser exporter: search by bilingual name or keyword, select skills or one pack
 
 Six new bilingual skills cover browser compatibility, localization/RTL, performance regression, source verification, resumable jobs and 3D scene validation. Two new packs — `cross-browser-web` and `reliable-workflows` — reuse existing installation and chat export tools. [Choose a workflow and see its evidence contract](docs/practical-skills.md). [0.8.0 verification scope](docs/verification-v0.8.0.md).
 
-## 1.0 release candidate
+## Previous 1.0 milestone
 
-100 bilingual workflows, 14 packs and nine new executable local tools. See the [module guide](docs/ecosystem.md) for precise limitations and examples. No actual model execution or agent-client discovery is claimed. The stable website remains 0.8.0.
+100 bilingual workflows, 14 packs and nine new executable local tools. See the [module guide](docs/ecosystem.md) for precise limitations and examples. No actual model execution or agent-client discovery is claimed. The 0.8.0 verification record describes the historical hosted baseline.
 
 ## Developer SDK preview
 

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id": "arithmetic", "prompt": "Return the integer result of 2+2, without explanation.", "expected": "4"},
+    {"id": "cyrillic", "prompt": "Напиши только слово да.", "expected": "да"},
+    {"id": "empty", "prompt": "Return an empty string.", "expected": ""},
+    {"id": "literal", "prompt": "Return exactly: A+B", "expected": "A+B"}
+  ]
+}

@@ -1,482 +1,602 @@
 [
   {
     "query": "Agent approval gate",
+    "lang": "en",
     "expected": "agent-approval-gate"
   },
   {
     "query": "Шлюз согласования агента",
+    "lang": "ru",
     "expected": "agent-approval-gate"
   },
   {
     "query": "Agent conflict resolution",
+    "lang": "en",
     "expected": "agent-conflict-resolution"
   },
   {
     "query": "Разрешение конфликтов агентов",
+    "lang": "ru",
     "expected": "agent-conflict-resolution"
   },
   {
     "query": "Agent evidence ledger",
+    "lang": "en",
     "expected": "agent-evidence-ledger"
   },
   {
     "query": "Журнал доказательств агента",
+    "lang": "ru",
     "expected": "agent-evidence-ledger"
   },
   {
     "query": "Agent handoff summary",
+    "lang": "en",
     "expected": "agent-handoff-summary"
   },
   {
     "query": "Сводка передачи агенту",
+    "lang": "ru",
     "expected": "agent-handoff-summary"
   },
   {
     "query": "Agent job lease",
+    "lang": "en",
     "expected": "agent-job-lease"
   },
   {
     "query": "Аренда задачи агента",
+    "lang": "ru",
     "expected": "agent-job-lease"
   },
   {
     "query": "Agent model selection",
+    "lang": "en",
     "expected": "agent-model-selection"
   },
   {
     "query": "Выбор модели для агента",
+    "lang": "ru",
     "expected": "agent-model-selection"
   },
   {
     "query": "Agent permission matrix",
+    "lang": "en",
     "expected": "agent-permission-matrix"
   },
   {
     "query": "Матрица прав агентов",
+    "lang": "ru",
     "expected": "agent-permission-matrix"
   },
   {
     "query": "Agent result contract",
+    "lang": "en",
     "expected": "agent-result-contract"
   },
   {
     "query": "Контракт результатов агента",
+    "lang": "ru",
     "expected": "agent-result-contract"
   },
   {
     "query": "Agent retry policy",
+    "lang": "en",
     "expected": "agent-retry-policy"
   },
   {
     "query": "Политика повторов агента",
+    "lang": "ru",
     "expected": "agent-retry-policy"
   },
   {
     "query": "Agent task DAG",
+    "lang": "en",
     "expected": "agent-task-dag"
   },
   {
     "query": "Граф задач агентов",
+    "lang": "ru",
     "expected": "agent-task-dag"
   },
   {
     "query": "Animation retarget review",
+    "lang": "en",
     "expected": "animation-retarget-review"
   },
   {
     "query": "Проверка ретаргетинга анимации",
+    "lang": "ru",
     "expected": "animation-retarget-review"
   },
   {
     "query": "API migration plan",
+    "lang": "en",
     "expected": "api-migration-plan"
   },
   {
     "query": "План миграции API",
+    "lang": "ru",
     "expected": "api-migration-plan"
   },
   {
     "query": "Archive size limits",
+    "lang": "en",
     "expected": "archive-size-limits"
   },
   {
     "query": "Ограничения размера архива",
+    "lang": "ru",
     "expected": "archive-size-limits"
   },
   {
     "query": "Asset LOD validation",
+    "lang": "en",
     "expected": "asset-lod-validation"
   },
   {
     "query": "Проверка уровней LOD",
+    "lang": "ru",
     "expected": "asset-lod-validation"
   },
   {
     "query": "Paired benchmark comparison",
+    "lang": "en",
     "expected": "benchmark-paired-comparison"
   },
   {
     "query": "Парное сравнение бенчмарков",
+    "lang": "ru",
     "expected": "benchmark-paired-comparison"
   },
   {
     "query": "Benchmark sample design",
+    "lang": "en",
     "expected": "benchmark-sample-design"
   },
   {
     "query": "Проектирование выборки бенчмарка",
+    "lang": "ru",
     "expected": "benchmark-sample-design"
   },
   {
     "query": "Blender scene inventory",
+    "lang": "en",
     "expected": "blender-scene-inventory"
   },
   {
     "query": "Инвентаризация сцены Blender",
+    "lang": "ru",
     "expected": "blender-scene-inventory"
   },
   {
     "query": "CI failure classification",
+    "lang": "en",
     "expected": "ci-failure-classification"
   },
   {
     "query": "Классификация ошибок CI",
+    "lang": "ru",
     "expected": "ci-failure-classification"
   },
   {
     "query": "Configuration drift",
+    "lang": "en",
     "expected": "configuration-drift"
   },
   {
     "query": "Расхождение конфигураций",
+    "lang": "ru",
     "expected": "configuration-drift"
   },
   {
     "query": "Context budget allocation",
+    "lang": "en",
     "expected": "context-budget-allocation"
   },
   {
     "query": "Распределение бюджета контекста",
+    "lang": "ru",
     "expected": "context-budget-allocation"
   },
   {
     "query": "Context deduplication",
+    "lang": "en",
     "expected": "context-deduplication"
   },
   {
     "query": "Дедупликация контекста",
+    "lang": "ru",
     "expected": "context-deduplication"
   },
   {
     "query": "Dependency lock review",
+    "lang": "en",
     "expected": "dependency-lock-review"
   },
   {
     "query": "Проверка файла блокировок",
+    "lang": "ru",
     "expected": "dependency-lock-review"
   },
   {
     "query": "Embedding index audit",
+    "lang": "en",
     "expected": "embedding-index-audit"
   },
   {
     "query": "Аудит индекса эмбеддингов",
+    "lang": "ru",
     "expected": "embedding-index-audit"
   },
   {
     "query": "Free tier constraint review",
+    "lang": "en",
     "expected": "free-tier-constraint-review"
   },
   {
     "query": "Проверка ограничений бесплатного тарифа",
+    "lang": "ru",
     "expected": "free-tier-constraint-review"
   },
   {
     "query": "glTF accessor audit",
+    "lang": "en",
     "expected": "gltf-accessor-audit"
   },
   {
     "query": "Аудит accessor glTF",
+    "lang": "ru",
     "expected": "gltf-accessor-audit"
   },
   {
     "query": "Godot import review",
+    "lang": "en",
     "expected": "godot-import-review"
   },
   {
     "query": "Проверка импорта Godot",
+    "lang": "ru",
     "expected": "godot-import-review"
   },
   {
     "query": "Least privilege review",
+    "lang": "en",
     "expected": "least-privilege-review"
   },
   {
     "query": "Проверка минимальных прав",
+    "lang": "ru",
     "expected": "least-privilege-review"
   },
   {
     "query": "Local memory schema",
+    "lang": "en",
     "expected": "local-memory-schema"
   },
   {
     "query": "Схема локальной памяти",
+    "lang": "ru",
     "expected": "local-memory-schema"
   },
   {
     "query": "Local model resource budget",
+    "lang": "en",
     "expected": "local-model-resource-budget"
   },
   {
     "query": "Ресурсный бюджет локальной модели",
+    "lang": "ru",
     "expected": "local-model-resource-budget"
   },
   {
     "query": "Structured event logging",
+    "lang": "en",
     "expected": "log-structured-events"
   },
   {
     "query": "Структурированные события журнала",
+    "lang": "ru",
     "expected": "log-structured-events"
   },
   {
     "query": "MCP capability inventory",
+    "lang": "en",
     "expected": "mcp-capability-inventory"
   },
   {
     "query": "Инвентаризация возможностей MCP",
+    "lang": "ru",
     "expected": "mcp-capability-inventory"
   },
   {
     "query": "MCP server smoke test",
+    "lang": "en",
     "expected": "mcp-server-smoke"
   },
   {
     "query": "Дымовой тест сервера MCP",
+    "lang": "ru",
     "expected": "mcp-server-smoke"
   },
   {
     "query": "MCP tool contract",
+    "lang": "en",
     "expected": "mcp-tool-contract"
   },
   {
     "query": "Контракт инструмента MCP",
+    "lang": "ru",
     "expected": "mcp-tool-contract"
   },
   {
     "query": "Memory retrieval review",
+    "lang": "en",
     "expected": "memory-retrieval-review"
   },
   {
     "query": "Проверка поиска памяти",
+    "lang": "ru",
     "expected": "memory-retrieval-review"
   },
   {
     "query": "Mesh topology review",
+    "lang": "en",
     "expected": "mesh-topology-review"
   },
   {
     "query": "Проверка топологии сетки",
+    "lang": "ru",
     "expected": "mesh-topology-review"
   },
   {
     "query": "Minimal repair patch",
+    "lang": "en",
     "expected": "minimal-repair-patch"
   },
   {
     "query": "Минимальный исправляющий патч",
+    "lang": "ru",
     "expected": "minimal-repair-patch"
   },
   {
     "query": "Model output schema",
+    "lang": "en",
     "expected": "model-output-schema"
   },
   {
     "query": "Схема вывода модели",
+    "lang": "ru",
     "expected": "model-output-schema"
   },
   {
     "query": "PBR material review",
+    "lang": "en",
     "expected": "pbr-material-review"
   },
   {
     "query": "Проверка PBR-материалов",
+    "lang": "ru",
     "expected": "pbr-material-review"
   },
   {
     "query": "Project decision record",
+    "lang": "en",
     "expected": "project-decision-record"
   },
   {
     "query": "Запись архитектурного решения",
+    "lang": "ru",
     "expected": "project-decision-record"
   },
   {
     "query": "Prompt injection review",
+    "lang": "en",
     "expected": "prompt-injection-review"
   },
   {
     "query": "Проверка инъекций промпта",
+    "lang": "ru",
     "expected": "prompt-injection-review"
   },
   {
     "query": "Public artifact boundary",
+    "lang": "en",
     "expected": "public-artifact-boundary"
   },
   {
     "query": "Граница публичного артефакта",
+    "lang": "ru",
     "expected": "public-artifact-boundary"
   },
   {
     "query": "RAG chunk design",
+    "lang": "en",
     "expected": "rag-chunk-design"
   },
   {
     "query": "Проектирование фрагментов RAG",
+    "lang": "ru",
     "expected": "rag-chunk-design"
   },
   {
     "query": "Regression bisection",
+    "lang": "en",
     "expected": "regression-bisection"
   },
   {
     "query": "Бисекция регрессии",
+    "lang": "ru",
     "expected": "regression-bisection"
   },
   {
     "query": "Repository release gate",
+    "lang": "en",
     "expected": "repository-release-gate"
   },
   {
     "query": "Шлюз релиза репозитория",
+    "lang": "ru",
     "expected": "repository-release-gate"
   },
   {
     "query": "Research claim correction",
+    "lang": "en",
     "expected": "research-claim-correction"
   },
   {
     "query": "Исправление исследовательского утверждения",
+    "lang": "ru",
     "expected": "research-claim-correction"
   },
   {
     "query": "Research license evidence",
+    "lang": "en",
     "expected": "research-license-evidence"
   },
   {
     "query": "Доказательства лицензий исследований",
+    "lang": "ru",
     "expected": "research-license-evidence"
   },
   {
     "query": "Research reproducibility",
+    "lang": "en",
     "expected": "research-reproducibility"
   },
   {
     "query": "Воспроизводимость исследования",
+    "lang": "ru",
     "expected": "research-reproducibility"
   },
   {
     "query": "Secret exposure review",
+    "lang": "en",
     "expected": "secret-exposure-review"
   },
   {
     "query": "Проверка утечки секретов",
+    "lang": "ru",
     "expected": "secret-exposure-review"
   },
   {
     "query": "Semantic versioning review",
+    "lang": "en",
     "expected": "semantic-versioning-review"
   },
   {
     "query": "Проверка семантических версий",
+    "lang": "ru",
     "expected": "semantic-versioning-review"
   },
   {
     "query": "Supply chain inventory",
+    "lang": "en",
     "expected": "supply-chain-inventory"
   },
   {
     "query": "Инвентаризация цепочки поставки",
+    "lang": "ru",
     "expected": "supply-chain-inventory"
   },
   {
     "query": "Texture memory budget",
+    "lang": "en",
     "expected": "texture-memory-budget"
   },
   {
     "query": "Бюджет памяти текстур",
+    "lang": "ru",
     "expected": "texture-memory-budget"
   },
   {
     "query": "Token cost accounting",
+    "lang": "en",
     "expected": "token-cost-accounting"
   },
   {
     "query": "Учёт стоимости токенов",
+    "lang": "ru",
     "expected": "token-cost-accounting"
   },
   {
     "query": "Web cache strategy",
+    "lang": "en",
     "expected": "web-cache-strategy"
   },
   {
     "query": "Стратегия веб-кэширования",
+    "lang": "ru",
     "expected": "web-cache-strategy"
   },
   {
     "query": "Content security policy review",
+    "lang": "en",
     "expected": "web-content-security-policy"
   },
   {
     "query": "Проверка Content Security Policy",
+    "lang": "ru",
     "expected": "web-content-security-policy"
   },
   {
     "query": "Web deployment smoke test",
+    "lang": "en",
     "expected": "web-deployment-smoke"
   },
   {
     "query": "Дымовой тест веб-публикации",
+    "lang": "ru",
     "expected": "web-deployment-smoke"
   },
   {
     "query": "Web form validation",
+    "lang": "en",
     "expected": "web-form-validation"
   },
   {
     "query": "Валидация веб-форм",
+    "lang": "ru",
     "expected": "web-form-validation"
   },
   {
     "query": "Web metadata review",
+    "lang": "en",
     "expected": "web-metadata-review"
   },
   {
     "query": "Проверка метаданных сайта",
+    "lang": "ru",
     "expected": "web-metadata-review"
   },
   {
     "query": "Responsive layout checks",
+    "lang": "en",
     "expected": "web-responsive-layout"
   },
   {
     "query": "Проверка адаптивной вёрстки",
+    "lang": "ru",
     "expected": "web-responsive-layout"
   },
   {
     "query": "Service worker update",
+    "lang": "en",
     "expected": "web-service-worker-update"
   },
   {
     "query": "Обновление service worker",
+    "lang": "ru",
     "expected": "web-service-worker-update"
   },
   {
     "query": "Static web starter",
+    "lang": "en",
     "expected": "web-static-starter"
   },
   {
     "query": "Стартовый статический сайт",
+    "lang": "ru",
     "expected": "web-static-starter"
   }
 ]

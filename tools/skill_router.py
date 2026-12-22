@@ -56,12 +56,63 @@ def matches(pattern, words):
     return all(any(w.startswith(part[:-1]) for w in words) if part.endswith('*') else part in words for part in parts)
 
 
+# Only long, reviewed domain words. Do not repair short codes or identifiers.
+LEXICON = tuple("""repository repositories readiness dependencies documentation
+accessibility performance website browser context tokenization readme hyperflow
+репозиторий репозитория репозитории репозиториев зависимости документацию
+документации браузер браузера контекста контекст токены токенов релизу готовность
+проверь улучшить ускорить проверить нагрузку производительность""".split())
+
+
+def near(a, b):
+    """One insertion, deletion, substitution or neighbouring swap."""
+    if abs(len(a)-len(b)) > 1:
+        return False
+    if len(a) < len(b):
+        a,b = b,a
+    for i,c in enumerate(b):
+        if a[i] == c:
+            continue
+        if len(a) != len(b):
+            return a[i+1:] == b[i:]
+        return (a[i+1:] == b[i+1:] or
+                (i+1 < len(b) and a[i:i+2] == b[i:i+2][::-1] and a[i+2:] == b[i+2:]))
+    return len(a) != len(b)
+
+
+def repair(words):
+    revised, changes = set(), []
+    if not 2 <= len(words) <= 48:
+        return words, []
+    for word in sorted(words):
+        if 6 <= len(word) <= 24 and word not in LEXICON:
+            options = {c for c in LEXICON if near(word,c)}
+            if len(options) == 1:
+                word = options.pop()
+                changes.append(word)
+        revised.add(word)
+    return revised, changes
+
+
 def route(query: str, entries: list[dict], limit: int = 5, rules=None) -> list[dict]:
     """Rank keyword evidence and controlled domain cues; never auto-install a skill."""
     if not 1<=limit<=25: raise ValueError('limit must be between 1 and 25')
     if not isinstance(query,str) or len(query)>MAX_QUERY: raise ValueError('query must be text of at most 4000 characters')
     rules=load_rules() if rules is None else rules
     words=tokens(query)
+    result = ranked_words(words, entries, limit, rules)
+    if not result or result[0]['score'] < 4:
+        revised, changes = repair(words)
+        if 0 < len(changes) <= 2:
+            second = ranked_words(revised, entries, limit, rules)
+            if second and second[0]['score'] >= 4:
+                for row in second:
+                    row['cues'].extend('≈ '+w for w in changes)
+                return second
+    return result
+
+
+def ranked_words(words, entries, limit, rules):
     results=[]
     # Broad single terms are weak evidence. Strong exact keywords and domain rules retain useful specificity.
     broad=BROAD

@@ -37,7 +37,7 @@ Open `docs/index.html`, choose EN/RU, open a relevant skill and copy its instruc
 - OpenAI CLI documentation with both project-local paths: https://developers.openai.com/api/reference/cli
 - Claude Code skills documentation: https://code.claude.com/docs/en/skills
 
-Project-local file placement and installer output are tested locally. Real Codex/Claude Code skill discovery, execution, model quality and client version differences are not tested. No paid API was called.
+Project-local file placement and installer output are tested locally. See the [2.0 discovery record](verification-v2.md) for a single Codex CLI version. Claude Code discovery, skill execution and model quality remain unverified. No paid API was called.
 
 MCP tool loading is separate from these skill folders. See the [MCP launch guide](mcp.md) and [standalone official Python client trial](mcp-sdk-client.md) for the six-tool stdio server. An SDK protocol exchange does not demonstrate that a particular agent application loads or follows a `SKILL.md` file.
 
