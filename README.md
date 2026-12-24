@@ -75,7 +75,7 @@ See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link c
 
 ## Community
 
-[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Fourteen skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 55 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
+[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Fourteen skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 55 references, including 26 dated upstream license-source reviews; none are claimed to have passed runtime tests.
 
 Browser exporter: search by bilingual name or keyword, select skills or one pack, then copy or save the generated text. Filtering never removes your selections. See [the guide](docs/chat-export.md).
 

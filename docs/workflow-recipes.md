@@ -31,3 +31,9 @@ Use the existing [workbench](workbench.md) for allowlisted local operations. The
 ## Русский
 
 Команда без аргумента показывает идентификаторы; команда с идентификатором возвращает JSON-план. Внешние программы представлены ссылками. Проверяйте версии, лицензии, разрешения и среду перед применением. Установка, запись, удаленный доступ, сетевые операции, расходы и публикация требуют отдельного согласования. План не подтверждает запуск инструментов.
+
+## Source evidence / Лицензии
+
+The new upstream entries have twelve commit-pinned root-license observations in the repository catalog. Ten have an identified root-license source; Natron and Semgrep remain pending because the upstream API reported NOASSERTION. The recipe preview includes the applicable source evidence records, including the observed commit, file path and digests. These observations refer only to the retrieved root files, not to installed versions, dependencies, other source files, binary distribution, assets or hosted terms. Local validation checks metadata consistency, not upstream authenticity or legal compatibility.
+
+В каталоге зафиксированы точные коммиты и контрольные суммы 12 файлов лицензий. Для 10 определён корневой документ; Semgrep и Natron остаются на ручной проверке. Эти записи не подтверждают лицензию установленного пакета, всех его компонентов или безопасность запуска.

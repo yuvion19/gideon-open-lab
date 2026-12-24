@@ -3,6 +3,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+if __package__:
+    from .source_evidence import load as load_sources
+else:
+    from source_evidence import load as load_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -48,7 +52,8 @@ def main():
         result = sorted(rows)
     elif a.id in rows:
         row = rows[a.id]
-        result = dict(row, references=[tools[n] for n in row['tools']], mode='preview-only', approval_required=APPROVALS)
+        evidence = load_sources()
+        result = dict(row, references=[tools[n] for n in row['tools']], source_evidence=[evidence[n] for n in row['tools'] if n in evidence], mode='preview-only', approval_required=APPROVALS)
     else:
         parser.error('unknown recipe ID')
     print(json.dumps(result, ensure_ascii=True, indent=2))
