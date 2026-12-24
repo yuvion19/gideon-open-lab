@@ -9,6 +9,7 @@
 - Add offline MCP inventory, descriptor drift reports and explicit review pins to the source CLI. No external MCP connection or execution authority is added.
 - Add seven offline prompt output profiles, recipe suggestions over the existing skill router, and explicit budgeted prompt composition with SHA-256 evidence. No model execution or external client integration.
 - Add three original Creative Studio presets, two themes, bilingual previews, deterministic GLB generation and exclusive package creation with exact verification.
+- Include the resource planner in the SDK wheel; test import closure in an isolated staged package.
 - Extend the existing local team scheduler with declared resource capacities, conflict-aware waves and review fingerprints; retain legacy execution.
 - Integrate recipe validation and the source launcher command; no change to the SDK or MCP execution boundary.
 
