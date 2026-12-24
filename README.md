@@ -67,6 +67,10 @@ Open `docs/index.html` in a browser. It contains complete English and Russian sk
 
 [Resource-aware team scheduling](docs/team-resources.md) extends the existing team command with declared capacity limits, per-wave accounting and explicit review fingerprints.
 
+## Control Center
+
+[Open the offline Control Center](docs/control-center.html) for integrated recipe selection, prompt command previews, original creative previews, bundled MCP inventory and synthetic resource scheduling. See the [guide](docs/control-center.md).
+
 ## Workflow recipes
 
 Use the [12 workflow recipes](docs/workflow-recipes.md) to select existing skills, external tool references and evidence requirements. Preview with `python tools/lab.py recipe design`; no external tool is started.

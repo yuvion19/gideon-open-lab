@@ -11,6 +11,7 @@
 - Add three original Creative Studio presets, two themes, bilingual previews, deterministic GLB generation and exclusive package creation with exact verification.
 - Include the resource planner in the SDK wheel; test import closure in an isolated staged package.
 - Extend the existing local team scheduler with declared resource capacities, conflict-aware waves and review fingerprints; retain legacy execution.
+- Add the generated offline Control Center and its catalog navigation; require both generated pages to match sources.
 - Integrate recipe validation and the source launcher command; no change to the SDK or MCP execution boundary.
 
 ## 2.0.0-rc.1 — offline workbench

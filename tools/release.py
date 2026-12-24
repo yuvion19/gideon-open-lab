@@ -63,9 +63,13 @@ def allowed(name: str) -> bool:
 def gather(root: Path) -> dict[str, bytes]:
     from tools.check import check  # available when run as a module or from tests
     from tools.build_site import render
+    from tools.control_center import render as render_center
     errors = check(root)
     if not errors and (root/'docs/index.html').read_text(encoding='utf-8') != render(root):
         errors.append('generated site is stale')
+    center=root/"docs/control-center.html"
+    if not errors and (not center.is_file() or center.read_text(encoding="utf-8") != render_center(root)):
+        errors.append("generated control center is stale")
     if errors:
         raise ValueError('release checks failed: ' + '; '.join(errors))
     data = {}
