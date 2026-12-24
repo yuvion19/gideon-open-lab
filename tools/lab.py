@@ -30,6 +30,7 @@ COMMANDS = {
     'memory-transfer': 'memory_transfer.py',
     'model-route': 'model_router.py',
     'plan': 'project_plan.py',
+    'prompt-route': 'prompt_router.py',
     'receipt': 'run_receipt.py',
     'recipe': 'workflow_recipe.py',
     'receipt-audit': 'receipt_audit.py',

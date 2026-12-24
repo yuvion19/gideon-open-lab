@@ -34,7 +34,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 ## What's included
 
 - 100 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 40 commands in the local Python launcher (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
+- 41 commands in the local Python launcher (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -54,6 +54,10 @@ Open `docs/index.html` in a browser. It contains complete English and Russian sk
 ## MCP inventory
 
 [Offline MCP inventory](docs/mcp-inventory.md) fingerprints supplied tool descriptors, compares snapshots and checks explicit review pins. It does not connect to or call external tools.
+
+## Smart Prompt Router
+
+[Prompt Router](docs/prompt-router.md) connects seven output profiles to the existing skill ranking and twelve workflow recipes. Compose only explicitly selected public skills, within a character budget.
 
 ## Workflow recipes
 
