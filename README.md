@@ -2,7 +2,7 @@
 
 Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecosystem.md) · [Web starter](docs/starter.html) · [Releases](https://github.com/yuvion19/gideon-open-lab/releases).
 
-**Free-first engineering knowledge, reusable AI skills and practical tools.**
+**Open-source AI agent skills, offline Python engineering tools and MCP workflows.**
 
 An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Development candidate 2.0.0-rc.1; the hosted library is independently versioned.
 
@@ -34,7 +34,7 @@ The first installation command is a dry run; `--apply` copies the selected skill
 ## What's included
 
 - 100 original reusable skill instructions in Agent Skills-style directories. They are text workflows, not independently running agents.
-- 38 commands in the local Python launcher (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
+- 39 commands in the local Python launcher (including the SDK API, extension verifier and wheel builder). Original tools: repository validator, safe skill installer, context size estimator, hybrid rule-based skill router, static site generator, verified ZIP builder, router evaluator, CSV structure audit, static HTML link audit, skill-pack installer, chat-prompt exporter and verified download-page generator. New tools: project planning, context selection, local memory, paired benchmark, Python diagnostics, glTF audit, local MCP server, allowlisted workflow runner and unified CLI.
 - 9 practical example templates, worked examples and routing fixtures and a curated starter catalog of upstream projects; each catalog entry is a pointer, not a local installation or endorsement.
 - Offline HTML index, English/Russian onboarding, quality policy, tests, and CI configuration.
 
@@ -49,7 +49,11 @@ python tools/release.py build ../GIDEON-Open-Lab.zip
 python tools/release.py verify ../GIDEON-Open-Lab.zip
 ```
 
-Open `docs/index.html` in a browser. It contains complete English and Russian skill bodies, search, filters, manual skill recommendations, task brief builder and copy support (manual copy fallback). The 43 upstream references remain catalog-only. See [recipes](docs/recipes.md) and [publication steps](docs/publish.md). Rule-based routing is deterministic but not semantic; no skill is selected automatically. An archive manifest verifies integrity, not provenance or security.
+Open `docs/index.html` in a browser. It contains complete English and Russian skill bodies, search, filters, manual skill recommendations, task brief builder and copy support (manual copy fallback). The 55 upstream references remain catalog-only. See [recipes](docs/recipes.md) and [publication steps](docs/publish.md). Rule-based routing is deterministic but not semantic; no skill is selected automatically. An archive manifest verifies integrity, not provenance or security.
+
+## Workflow recipes
+
+Use the [12 workflow recipes](docs/workflow-recipes.md) to select existing skills, external tool references and evidence requirements. Preview with `python tools/lab.py recipe design`; no external tool is started.
 
 ## Principles
 
@@ -71,7 +75,7 @@ See [mini tools](docs/mini-tools.md) for CSV structure checks, local HTML link c
 
 ## Community
 
-[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Fourteen skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 43 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
+[Contribution guide](docs/community.md) · [Code of conduct](CODE_OF_CONDUCT.md). Fourteen skill packs can be previewed with `python tools/install_pack.py --list`. The catalog has 55 references, including 16 dated upstream license-source reviews; none are claimed to have passed runtime tests.
 
 Browser exporter: search by bilingual name or keyword, select skills or one pack, then copy or save the generated text. Filtering never removes your selections. See [the guide](docs/chat-export.md).
 

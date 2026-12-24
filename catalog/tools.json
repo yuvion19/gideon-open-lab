@@ -406,5 +406,101 @@
     "license_source": "https://github.com/pyodide/pyodide",
     "license_checked": "2026-12-17",
     "license_scope": "Repository licensing label; Python packages and bundled components are separate."
+  },
+  {
+    "name": "Playwright MCP",
+    "category": "agents",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Chrome DevTools MCP",
+    "category": "agents",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Semgrep",
+    "category": "security",
+    "url": "https://github.com/semgrep/semgrep",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Godot MCP",
+    "category": "agents",
+    "url": "https://github.com/Coding-Solo/godot-mcp",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Motion",
+    "category": "web",
+    "url": "https://github.com/motiondivision/motion",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Lenis",
+    "category": "web",
+    "url": "https://github.com/darkroomengineering/lenis",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Material Maker",
+    "category": "3d",
+    "url": "https://github.com/RodZill4/material-maker",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Friction",
+    "category": "design",
+    "url": "https://github.com/friction2d/friction",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Natron",
+    "category": "media",
+    "url": "https://github.com/NatronGitHub/Natron",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "rclone",
+    "category": "development",
+    "url": "https://github.com/rclone/rclone",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "restic",
+    "category": "development",
+    "url": "https://github.com/restic/restic",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "glTF Validator",
+    "category": "3d",
+    "url": "https://github.com/KhronosGroup/glTF-Validator",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
   }
 ]

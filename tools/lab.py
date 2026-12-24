@@ -30,6 +30,7 @@ COMMANDS = {
     'model-route': 'model_router.py',
     'plan': 'project_plan.py',
     'receipt': 'run_receipt.py',
+    'recipe': 'workflow_recipe.py',
     'receipt-audit': 'receipt_audit.py',
     'release': 'release.py',
     'release-page': 'release_page.py',

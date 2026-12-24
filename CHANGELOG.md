@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — ecosystem integration preview
+
+- Add SEO and social metadata to the generated catalog; refresh bilingual introductions.
+- Fix explicit UTF-8 test fixture I/O for Windows.
+- Add 12 catalog-only upstream references and 12 read-only workflow recipes; keep all existing skills and tools.
+- Integrate recipe validation and the source launcher command; no change to the SDK or MCP execution boundary.
+
 ## 2.0.0-rc.1 — offline workbench
 
 - Add a bilingual guided start, ten lessons, cached-input calculator and typo-aware recommendations.

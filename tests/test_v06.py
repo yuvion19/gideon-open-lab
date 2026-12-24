@@ -81,7 +81,7 @@ class V06Tests(unittest.TestCase):
             target=Path(t)/'new';subprocess.run(cmd+['3d-game','--target',str(target)],capture_output=True,check=True);self.assertFalse(target.exists())
     def test_catalog_review_count(self):
         rows=json.loads((ROOT/'catalog/tools.json').read_text())
-        self.assertEqual(len(rows),43);self.assertEqual(sum(r['license_review']=='source-reviewed' for r in rows),16)
+        self.assertEqual(len(rows),55);self.assertEqual(sum(r['license_review']=='source-reviewed' for r in rows),16)
         self.assertTrue(all(r['runtime_test']=='not-run' for r in rows))
     def test_catalog_evidence_validation(self):
         row=next(r for r in json.loads((ROOT/'catalog/tools.json').read_text()) if r['license_review']=='source-reviewed')
