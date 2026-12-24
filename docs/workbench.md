@@ -46,7 +46,7 @@ python tools/lab.py memory-transfer import ../demo-notes.json --db ../copy.sqlit
 
 Extract the source ZIP, then open `docs/index.html`. Enter a goal, inspect the suggested matches, choose one and edit the resulting prompt before copying or downloading it. The page runs offline. The ≈ symbol marks a possible correction. The ten Academy lessons keep progress in page memory. The calculator expects total input including cached input, output counts, and three user-supplied USD rates per million tokens.
 
-From the extracted root with Python 3.10+, run `python tools/lab.py --help` for the full list of 41 commands. Existing command names and the six-operation MCP interface are retained.
+From the extracted root with Python 3.10+, run `python tools/lab.py --help` for the full list of 42 commands. Existing command names and the six-operation MCP interface are retained.
 
 ```sh
 python tools/lab.py route "Review my repositroy" --json

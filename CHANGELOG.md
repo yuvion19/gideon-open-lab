@@ -8,6 +8,7 @@
 - Record 12 commit-pinned root-license observations, of which 10 are source-reviewed and two remain pending. Validate the evidence registry and include applicable records in recipe previews.
 - Add offline MCP inventory, descriptor drift reports and explicit review pins to the source CLI. No external MCP connection or execution authority is added.
 - Add seven offline prompt output profiles, recipe suggestions over the existing skill router, and explicit budgeted prompt composition with SHA-256 evidence. No model execution or external client integration.
+- Add three original Creative Studio presets, two themes, bilingual previews, deterministic GLB generation and exclusive package creation with exact verification.
 - Integrate recipe validation and the source launcher command; no change to the SDK or MCP execution boundary.
 
 ## 2.0.0-rc.1 — offline workbench

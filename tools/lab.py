@@ -11,6 +11,7 @@ COMMANDS = {
     'chat-export': 'chat_export.py',
     'check': 'check.py',
     'context': 'context_optimizer.py',
+    'creative': 'creative_studio.py',
     'csv': 'csv_audit.py',
     'diagnose': 'python_diagnostics.py',
     'doctor': 'project_doctor.py',
