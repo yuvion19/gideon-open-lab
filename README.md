@@ -63,6 +63,10 @@ Open `docs/index.html` in a browser. It contains complete English and Russian sk
 
 [Creative Studio](docs/creative-studio.md) builds original offline HTML design and motion examples and a material-bearing GLB cube, with exact manifests and reproducible verification.
 
+## Resource-aware scheduling
+
+[Resource-aware team scheduling](docs/team-resources.md) extends the existing team command with declared capacity limits, per-wave accounting and explicit review fingerprints.
+
 ## Workflow recipes
 
 Use the [12 workflow recipes](docs/workflow-recipes.md) to select existing skills, external tool references and evidence requirements. Preview with `python tools/lab.py recipe design`; no external tool is started.
