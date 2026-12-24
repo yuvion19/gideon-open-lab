@@ -4,6 +4,8 @@ GIDEON exposes six local computations through a small stdio MCP server. A client
 
 The supported handshake versions are **2025-11-25** and **2025-06-18**. This is a tools-only subset, not a complete MCP implementation or a claim about newer revisions. The [optional SDK trial](mcp-sdk-client.md) records the exact external client and exchange tested.
 
+See also [offline MCP inventory and drift review](mcp-inventory.md).
+
 ## Launch
 
 From a reviewed source checkout:

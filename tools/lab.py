@@ -24,6 +24,7 @@ COMMANDS = {
     'links': 'link_audit.py',
     'local-infer': 'local_inference.py',
     'mcp': 'mcp_local.py',
+    'mcp-inventory': 'mcp_inventory.py',
     'measure': 'measure_runs.py',
     'memory': 'local_memory.py',
     'memory-transfer': 'memory_transfer.py',

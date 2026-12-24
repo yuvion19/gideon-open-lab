@@ -1,6 +1,6 @@
 # GIDEON local ecosystem / Локальная экосистема
 
-The [2.0.0-rc.1 workbench](workbench.md) adds an offline start screen, an Academy and 39 launcher commands. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
+The [2.0.0-rc.1 workbench](workbench.md) adds an offline start screen, an Academy and 40 launcher commands. Core tools run locally with Python 3.10+ and its standard library; optional inference requires an already running Ollama server. The skills are instructions, not autonomous processes. No network account, model inference or paid API is required for the pure tools. Release 0.8.0 remains the separately published hosted baseline.
 
 ## Modules / Модули
 
