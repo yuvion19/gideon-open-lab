@@ -35,6 +35,13 @@ class SDKTests(unittest.TestCase):
             target=Path(d)/'stage';package=build_sdk.stage(ROOT,target)
             self.assertEqual(len(list((package/'skills').glob('*/*.md'))),200)
             self.assertTrue((package/'tools/mcp_local.py').is_file());self.assertFalse((package/'tools/release.py').exists());self.assertFalse((package/'docs').exists());self.assertTrue((package/'LICENSE').is_file());self.assertTrue((target/'pyproject.toml').is_file())
+    def test_stage_import_closure(self):
+        with tempfile.TemporaryDirectory() as d:
+            target=Path(d)/'stage'
+            build_sdk.stage(ROOT,target)
+            code="import sys,importlib; sys.path.insert(0,sys.argv[1]); [importlib.import_module('gideon_open_lab.tools.'+name) for name in sys.argv[2:]]"
+            result=subprocess.run([sys.executable,'-I','-c',code,str(target/'src'),*build_sdk.MODULES],cwd=d,capture_output=True,timeout=30)
+            self.assertEqual(result.returncode,0,result.stderr)
     def test_build_reject_existing(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(ValueError):build_sdk.build(ROOT,Path(d))

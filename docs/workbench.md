@@ -46,7 +46,7 @@ python tools/lab.py memory-transfer import ../demo-notes.json --db ../copy.sqlit
 
 Extract the source ZIP, then open `docs/index.html`. Enter a goal, inspect the suggested matches, choose one and edit the resulting prompt before copying or downloading it. The page runs offline. The ≈ symbol marks a possible correction. The ten Academy lessons keep progress in page memory. The calculator expects total input including cached input, output counts, and three user-supplied USD rates per million tokens.
 
-From the extracted root with Python 3.10+, run `python tools/lab.py --help` for the full list of 38 commands. Existing command names and the six-operation MCP interface are retained.
+From the extracted root with Python 3.10+, run `python tools/lab.py --help` for the full list of 42 commands. Existing command names and the six-operation MCP interface are retained.
 
 ```sh
 python tools/lab.py route "Review my repositroy" --json
@@ -72,3 +72,5 @@ python tools/lab.py suite freeze examples/benchmark-suite.json
 - **GLB** inspects a local file with `python tools/lab.py glb scene.glb`. Add --output with a new filename to compact compatible assets. Maximum size 64 MiB with a 5 MB JSON chunk. Only GLB 2.0 JSON and optional single BIN are supported. Compaction requires self-contained, extension-free, non-overlapping views. It shares identical aligned embedded image bytes, compares every view byte-for-byte, and keeps the original representation if no smaller output is available. It does not decode images, validate the entire glTF specification or measure visual quality. See [Khronos GLB layout](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specification).
 
 For any command, code 2 generally indicates invalid input or an unsupported operation. Tool-specific exceptions are documented separately. Review generated content before sharing.
+
+See [resource-aware team scheduling](team-resources.md) for the optional capacity policy and review fingerprint.

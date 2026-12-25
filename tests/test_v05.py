@@ -47,10 +47,10 @@ class RouterV05(unittest.TestCase):
         entries=[dict(e,title='</script><script>unexpected</script>') if e['name']=='hyperflow' else e for e in self.entries]
         self.assertNotIn('</script>',script(entries,self.rules))
     def test_results_reproducible(self):
-        records=json.loads((ROOT/'examples/router-v05-results.json').read_text())
+        records=json.loads((ROOT/'examples/router-v05-results.json').read_text(encoding='utf-8'))
         seen=set()
         for name,engines in records.items():
-            cases=json.loads((ROOT/f'examples/{name}.json').read_text())
+            cases=json.loads((ROOT/f'examples/{name}.json').read_text(encoding='utf-8'))
             queries={c['query'].casefold() for c in cases};self.assertFalse(seen&queries);seen|=queries
             for engine,expected in engines.items():
                 actual=evaluate(cases,self.entries,1,engine=engine)

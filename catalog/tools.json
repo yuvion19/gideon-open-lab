@@ -406,5 +406,141 @@
     "license_source": "https://github.com/pyodide/pyodide",
     "license_checked": "2026-12-17",
     "license_scope": "Repository licensing label; Python packages and bundled components are separate."
+  },
+  {
+    "name": "Playwright MCP",
+    "category": "agents",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "Apache-2.0",
+    "license_source": "https://github.com/microsoft/playwright-mcp/blob/5c51bcf7ed3e6125c0980dffa02faf5257677779/LICENSE",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "Chrome DevTools MCP",
+    "category": "agents",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "BSD-3-Clause",
+    "license_source": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/264c4c889c22aea63ea6f0b068f6f547ca756e43/LICENSE",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate. Older source files may carry Apache-2.0 notices."
+  },
+  {
+    "name": "Semgrep",
+    "category": "security",
+    "url": "https://github.com/semgrep/semgrep",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "Godot MCP",
+    "category": "agents",
+    "url": "https://github.com/Coding-Solo/godot-mcp",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/Coding-Solo/godot-mcp/blob/1209744fad78f3998f98c7394fd0f6ef50da5281/LICENSE",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "Motion",
+    "category": "web",
+    "url": "https://github.com/motiondivision/motion",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/LICENSE.md",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "Lenis",
+    "category": "web",
+    "url": "https://github.com/darkroomengineering/lenis",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/darkroomengineering/lenis/blob/49f9539f2974271aff4fff0acc03012150b52a1c/LICENSE",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "Material Maker",
+    "category": "3d",
+    "url": "https://github.com/RodZill4/material-maker",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/RodZill4/material-maker/blob/bc8ed144edba4229d50913ad485664b7bc40b6af/LICENSE.md",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "Friction",
+    "category": "design",
+    "url": "https://github.com/friction2d/friction",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "GPL-3.0",
+    "license_source": "https://github.com/friction2d/friction/blob/d91bdf40dda07b56979011ea22b84fdf8a2b7053/LICENSE.md",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "Natron",
+    "category": "media",
+    "url": "https://github.com/NatronGitHub/Natron",
+    "status": "catalog-only",
+    "license_review": "pending",
+    "runtime_test": "not-run"
+  },
+  {
+    "name": "rclone",
+    "category": "development",
+    "url": "https://github.com/rclone/rclone",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "MIT",
+    "license_source": "https://github.com/rclone/rclone/blob/8c7410122f23cd2f6e4681e5b5a3891a264b9b0a/COPYING",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "restic",
+    "category": "development",
+    "url": "https://github.com/restic/restic",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "BSD-2-Clause",
+    "license_source": "https://github.com/restic/restic/blob/c1812b9fb6f13c8ca8ba9edc47af12fb32da57ca/LICENSE",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
+  },
+  {
+    "name": "glTF Validator",
+    "category": "3d",
+    "url": "https://github.com/KhronosGroup/glTF-Validator",
+    "status": "catalog-only",
+    "license_review": "source-reviewed",
+    "runtime_test": "not-run",
+    "license_id": "Apache-2.0",
+    "license_source": "https://github.com/KhronosGroup/glTF-Validator/blob/40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200/LICENSE",
+    "license_checked": "2026-12-24",
+    "license_scope": "Root license file at this commit only; package versions, dependencies, other files, assets and hosted terms are separate."
   }
 ]

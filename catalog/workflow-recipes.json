@@ -1,0 +1,218 @@
+[
+  {
+    "id": "skills",
+    "skills": [
+      "source-verification",
+      "research-license-evidence",
+      "asset-license-audit"
+    ],
+    "tools": [
+      "Agent Skills"
+    ],
+    "evidence": [
+      "source",
+      "license",
+      "version",
+      "review"
+    ]
+  },
+  {
+    "id": "prompts",
+    "skills": [
+      "task-brief-design",
+      "prompt-evaluation",
+      "context-budget-allocation"
+    ],
+    "tools": [
+      "Agent Skills"
+    ],
+    "evidence": [
+      "prompt-version",
+      "paired-results",
+      "token-count"
+    ]
+  },
+  {
+    "id": "design",
+    "skills": [
+      "design-system",
+      "web-responsive-layout",
+      "accessibility-audit"
+    ],
+    "tools": [
+      "Penpot",
+      "Motion",
+      "Lenis"
+    ],
+    "evidence": [
+      "source",
+      "viewport-screenshots",
+      "accessibility-report"
+    ]
+  },
+  {
+    "id": "motion",
+    "skills": [
+      "performance-regression",
+      "web-performance",
+      "accessibility-audit"
+    ],
+    "tools": [
+      "Motion",
+      "Lenis",
+      "Friction",
+      "Natron"
+    ],
+    "evidence": [
+      "source",
+      "frame-time",
+      "reduced-motion-check"
+    ]
+  },
+  {
+    "id": "3d",
+    "skills": [
+      "blender-scene-inventory",
+      "pbr-material-review",
+      "asset-lod-validation",
+      "3d-scene-validation"
+    ],
+    "tools": [
+      "Blender",
+      "Material Maker",
+      "glTF Validator",
+      "Godot"
+    ],
+    "evidence": [
+      "asset-manifest",
+      "validation-report",
+      "render-review"
+    ]
+  },
+  {
+    "id": "mcp",
+    "skills": [
+      "mcp-capability-inventory",
+      "mcp-tool-contract",
+      "mcp-server-smoke",
+      "least-privilege-review"
+    ],
+    "tools": [
+      "Model Context Protocol",
+      "Playwright MCP",
+      "Chrome DevTools MCP",
+      "Godot MCP"
+    ],
+    "evidence": [
+      "tool-schemas",
+      "permission-review",
+      "smoke-log"
+    ]
+  },
+  {
+    "id": "orchestration",
+    "skills": [
+      "agent-task-dag",
+      "agent-job-lease",
+      "agent-retry-policy",
+      "agent-approval-gate"
+    ],
+    "tools": [
+      "SQLite",
+      "Model Context Protocol"
+    ],
+    "evidence": [
+      "dag",
+      "lease-evidence",
+      "cancel-and-recovery-tests"
+    ]
+  },
+  {
+    "id": "remote",
+    "skills": [
+      "agent-permission-matrix",
+      "resumable-jobs",
+      "agent-result-contract"
+    ],
+    "tools": [
+      "Model Context Protocol",
+      "SQLite"
+    ],
+    "evidence": [
+      "authorized-target",
+      "scoped-receipt",
+      "reconnect-test"
+    ]
+  },
+  {
+    "id": "memory",
+    "skills": [
+      "local-memory-schema",
+      "memory-retrieval-review",
+      "project-decision-record"
+    ],
+    "tools": [
+      "SQLite",
+      "MarkItDown"
+    ],
+    "evidence": [
+      "provenance",
+      "scope",
+      "export-restore-test"
+    ]
+  },
+  {
+    "id": "security",
+    "skills": [
+      "least-privilege-review",
+      "dependency-audit",
+      "secret-exposure-review",
+      "security-release"
+    ],
+    "tools": [
+      "Semgrep",
+      "Gitleaks",
+      "Trivy"
+    ],
+    "evidence": [
+      "scan-report",
+      "license-review",
+      "manual-triage"
+    ]
+  },
+  {
+    "id": "benchmark",
+    "skills": [
+      "benchmark-design",
+      "benchmark-paired-comparison",
+      "token-cost-accounting"
+    ],
+    "tools": [
+      "SQLite",
+      "pytest"
+    ],
+    "evidence": [
+      "frozen-inputs",
+      "raw-measurements",
+      "limits"
+    ]
+  },
+  {
+    "id": "integration",
+    "skills": [
+      "api-contract",
+      "backup-restore",
+      "public-artifact-boundary"
+    ],
+    "tools": [
+      "rclone",
+      "restic",
+      "Git"
+    ],
+    "evidence": [
+      "dry-run",
+      "restore-test",
+      "approval-record"
+    ]
+  }
+]

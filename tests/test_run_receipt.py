@@ -521,7 +521,7 @@ class RunReceiptTests(unittest.TestCase):
         self.path.write_bytes(b'')
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(rr.main([str(self.path)]), 1)
-        self.path.write_text(PROMPT + '\n')
+        self.path.write_text(PROMPT + '\n', encoding='utf-8')
         error = io.StringIO()
         with contextlib.redirect_stderr(error):
             self.assertEqual(rr.main([str(self.path)]), 2)

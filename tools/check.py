@@ -151,6 +151,22 @@ def check(root: Path) -> list[str]:
         validate_packs(read_json(root/'catalog/packs.json'),names)
     except (OSError,ValueError,TypeError,KeyError) as e:
         errors.append('packs: '+str(e))
+    try:
+        if __package__:
+            from .workflow_recipe import load as load_recipes
+        else:
+            from workflow_recipe import load as load_recipes
+        load_recipes(root)
+    except (OSError,ValueError,TypeError,KeyError) as e:
+        errors.append('workflow recipes: '+str(e))
+    try:
+        if __package__:
+            from .source_evidence import load as load_sources
+        else:
+            from source_evidence import load as load_sources
+        load_sources(root)
+    except (OSError,ValueError,TypeError,KeyError) as e:
+        errors.append('upstream source evidence: '+str(e))
     for f in root.rglob('*'):
         rel=f.relative_to(root)
         if any(p in SKIP for p in rel.parts):

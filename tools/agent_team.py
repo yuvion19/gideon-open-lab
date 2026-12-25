@@ -3,23 +3,32 @@ from concurrent.futures import ThreadPoolExecutor
 import argparse
 import json
 import hashlib
+from copy import deepcopy
 from pathlib import Path
 if __package__:
     from .project_plan import plan, ID
     from .workflow_runner import OPERATIONS, run
     from .benchmark_suite import load
+    from . import team_resources
 else:
     from project_plan import plan, ID
     from workflow_runner import OPERATIONS, run
     from benchmark_suite import load
+    import team_resources
 
 
-def coordinate(jobs, limit=2, approvals=(), cancel=(), preview=False):
+def coordinate(jobs, limit=2, approvals=(), cancel=(), preview=False, *,
+               resource_limits=None, expected_admission=None):
     if type(limit) is not int or not 1 <= limit <= 4 or type(jobs) is not list or not 1 <= len(jobs) <= 100:
         raise ValueError('1..100 jobs and 1..4 workers required')
+    resource_mode = resource_limits is not None
+    if not resource_mode and (expected_admission is not None or any(type(j) is dict and 'resources' in j for j in jobs)):
+        raise ValueError('resource policy required')
+    if resource_mode:
+        jobs,resource_limits=deepcopy(jobs),deepcopy(resource_limits)
     spec, owner, tasks, gated = {}, {}, [], set()
     for j in jobs:
-        if type(j) is not dict or set(j)-{'id','title','operation','arguments','depends_on','agent','approval_required'}:
+        if type(j) is not dict or set(j)-{'id','title','operation','arguments','depends_on','agent','approval_required','resources'}:
             raise ValueError('invalid assignment')
         agent = j.get('agent')
         if type(agent) is not str or not ID.fullmatch(agent):
@@ -45,7 +54,16 @@ def coordinate(jobs, limit=2, approvals=(), cancel=(), preview=False):
     approved, cancelled = set(approvals),set(cancel)
     if not approved<=gated or not cancelled<=set(spec) or approved & cancelled:
         raise ValueError('invalid approval or cancellation')
-    results, waves = {}, []
+    capacities,demands={},{}
+    admission_sha=None
+    if resource_mode:
+        capacities,demands=team_resources.validate(jobs,resource_limits)
+        admission_sha=team_resources.admission(jobs,limit,approved,cancelled,capacities)
+        if expected_admission is not None and (type(expected_admission) is not str or not team_resources.SHA.fullmatch(expected_admission) or expected_admission!=admission_sha):
+            raise ValueError('admission fingerprint mismatch')
+        if not preview and expected_admission is None:
+            raise ValueError('resource-aware execution requires reviewed admission fingerprint')
+    results, waves, wave_resources = {}, [], []
     deps = {j['id']:j.get('depends_on',[]) for j in jobs}
 
     def execute(key):
@@ -71,20 +89,22 @@ def coordinate(jobs, limit=2, approvals=(), cancel=(), preview=False):
                     state='planned'
                 results[key]={'agent':owner[key],'status':state,'blocked_by':blocked}
             while ready:
-                wave, busy = [],set()
-                for key in ready:
-                    if owner[key] not in busy and len(wave)<limit:
-                        busy.add(owner[key])
-                        wave.append(key)
+                wave, usage = team_resources.wave(ready,owner,demands,capacities,limit)
                 waves.append(wave)
+                wave_resources.append(usage)
                 if not preview:
                     for key,state in zip(wave,pool.map(execute,wave)):
                         results[key]['status']=state
                 ready=[n for n in ready if n not in wave]
-    return {'input_sha256':hashlib.sha256(encoded).hexdigest(),'jobs':results,
+    report = {'input_sha256':hashlib.sha256(encoded).hexdigest(),'jobs':results,
             'waves':waves,'workers_limit':limit,'preview':preview,
             'all_passed':not preview and all(x['status']=='passed' for x in results.values()),
             'external_actions':False,'model_executed':False}
+    if resource_mode:
+        report.update(admission_sha256=admission_sha,resource_limits=capacities,
+                      wave_resources=wave_resources,resource_reservations=False,
+                      capacity_source='declared')
+    return report
 
 
 def main():
@@ -94,9 +114,15 @@ def main():
     parser.add_argument('--approve',action='append',default=[])
     parser.add_argument('--cancel',action='append',default=[])
     parser.add_argument('--run',action='store_true')
+    parser.add_argument('--resource-policy',type=Path)
+    parser.add_argument('--expect-admission')
     a=parser.parse_args()
     try:
-        r=coordinate(load(a.jobs),a.workers,a.approve,a.cancel,not a.run)
+        limits=load(a.resource_policy) if a.resource_policy is not None else None
+        if a.resource_policy is not None and type(limits) is not dict:
+            raise ValueError('resource policy must be an object')
+        r=coordinate(load(a.jobs),a.workers,a.approve,a.cancel,not a.run,
+                     resource_limits=limits,expected_admission=a.expect_admission)
         print(json.dumps(r,indent=2))
         return int(a.run and not r['all_passed'])
     except (OSError,ValueError,TypeError,RecursionError):

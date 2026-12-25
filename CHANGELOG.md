@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — ecosystem integration preview
+
+- Add SEO and social metadata to the generated catalog; refresh bilingual introductions.
+- Fix explicit UTF-8 test fixture I/O for Windows.
+- Add 12 catalog-only upstream references and 12 read-only workflow recipes; keep all existing skills and tools.
+- Record 12 commit-pinned root-license observations, of which 10 are source-reviewed and two remain pending. Validate the evidence registry and include applicable records in recipe previews.
+- Add offline MCP inventory, descriptor drift reports and explicit review pins to the source CLI. No external MCP connection or execution authority is added.
+- Add seven offline prompt output profiles, recipe suggestions over the existing skill router, and explicit budgeted prompt composition with SHA-256 evidence. No model execution or external client integration.
+- Add three original Creative Studio presets, two themes, bilingual previews, deterministic GLB generation and exclusive package creation with exact verification.
+- Include the resource planner in the SDK wheel; test import closure in an isolated staged package.
+- Extend the existing local team scheduler with declared resource capacities, conflict-aware waves and review fingerprints; retain legacy execution.
+- Add the generated offline Control Center and its catalog navigation; require both generated pages to match sources.
+- Integrate recipe validation and the source launcher command; no change to the SDK or MCP execution boundary.
+
 ## 2.0.0-rc.1 — offline workbench
 
 - Add a bilingual guided start, ten lessons, cached-input calculator and typo-aware recommendations.

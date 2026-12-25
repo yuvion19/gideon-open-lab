@@ -42,6 +42,21 @@ suffix='.exe' if sys.platform=='win32' else ''
 for command in ['install','team','token-plan','measure','hub','doctor','suite','memory','memory-transfer','glb','receipt-audit']:
     binary=folder/('gideon-'+command+suffix)
     subprocess.run([str(binary),'--help'],check=True,capture_output=True,timeout=10)
+# Verify resource-aware execution through the installed entry point.
+teamfile=Path.cwd()/'team-resource-input.json'
+capsfile=Path.cwd()/'team-resource-capacities.json'
+teamfile.write_text(json.dumps([{'id':'one','title':'Example one','operation':'diagnose_python',
+    'arguments':{'source':'x=1'},'agent':'first','resources':{'slots':1}},
+    {'id':'two','title':'Example two','operation':'diagnose_python',
+    'arguments':{'source':'x=2'},'agent':'second','resources':{'slots':1}}]),encoding='utf-8')
+capsfile.write_text(json.dumps({'slots':2}),encoding='utf-8')
+team=[str(folder/('gideon-team'+suffix)),str(teamfile),'--resource-policy',str(capsfile),'--workers','2']
+preview=json.loads(subprocess.check_output(team,timeout=20))
+assert preview['waves']==[['one','two']] and preview['wave_resources']==[{'slots':2}]
+executed=json.loads(subprocess.check_output(team+['--run','--expect-admission',preview['admission_sha256']],timeout=20))
+assert executed['all_passed'] and not executed['external_actions']
+bad=subprocess.run(team+['--run','--expect-admission','0'*64],capture_output=True,timeout=20)
+assert bad.returncode==2 and not bad.stdout
 sample=subprocess.run([str(folder/('gideon-install'+suffix)),'code-review','hyperflow','--target','local-skills'],capture_output=True,check=True,timeout=10)
 assert json.loads(sample.stdout)['count']==2 and not Path('local-skills').exists()
 p=subprocess.run([str(folder/('gideon'+suffix)), 'doctor'],capture_output=True,check=True,timeout=30)
