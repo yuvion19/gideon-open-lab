@@ -9,3 +9,7 @@ The dashboard is offline. It cannot run commands, install tools, connect to agen
 ## Русский
 
 Откройте control-center.html. Панель объединяет реальные данные публичного каталога, профили промптов, пресеты, дескрипторы MCP и тестовые ресурсные планы. Выбирайте параметры, проверяйте результат и копируйте команду для ручного запуска. Действующие очереди и приватные данные не подключаются. Предпросмотр куба не является рендером GLB.
+
+R8 preview: the selected recipe shows license-source review status, runtime status, approval gates, and existing pinned license evidence. These records are observations of public source files, not proof of installation, current terms or legal compatibility.
+
+Предпросмотр R8: для выбранного сценария показаны статус проверки источника лицензии, статус проверки запуска, категории согласований и имеющиеся закреплённые свидетельства по лицензиям. Это наблюдения по публичным исходным файлам; они не подтверждают установку, актуальность условий или юридическую совместимость.

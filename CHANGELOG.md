@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — source-evidence panel (R8)
+
+- Add read-only license-source evidence and approval gates to the Control Center.
+
 ## 2.0.0-rc.2 — ecosystem integration preview
 
 - Add SEO and social metadata to the generated catalog; refresh bilingual introductions.
