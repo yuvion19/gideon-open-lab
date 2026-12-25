@@ -1,4 +1,4 @@
-# GIDEON Open Lab 2.0.0-rc.1
+# GIDEON Open Lab 2.0.0-rc.2
 
 [English](#english) · [Русский](#русский) · [Catalog](index.html) · [Studio](studio.html) · [SDK](sdk.md)
 

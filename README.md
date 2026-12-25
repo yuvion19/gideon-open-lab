@@ -4,7 +4,7 @@ Maintainer: [yuvion19](https://github.com/yuvion19). [Local ecosystem](docs/ecos
 
 **Open-source AI agent skills, offline Python engineering tools and MCP workflows.**
 
-An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Development candidate 2.0.0-rc.1; the hosted library is independently versioned.
+An independent community-oriented collection of agent instructions and small tools, based on reusable engineering practices. No API keys, paid services or access to a private project are required for the starter kit. Development candidate 2.0.0-rc.2; the hosted library is independently versioned.
 
 [Русский](README.ru.md) · [Browse skills](docs/index.html) · [Quick start](docs/quickstart.md) · [Catalog](catalog/tools.json) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Receipt audit](docs/receipt-audit.md)
 
