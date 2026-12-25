@@ -2,6 +2,8 @@
 
 ## Unreleased — ecosystem integration preview
 
+- Add read-only license-source evidence and approval gates to the Control Center.
+
 - Add SEO and social metadata to the generated catalog; refresh bilingual introductions.
 - Fix explicit UTF-8 test fixture I/O for Windows.
 - Add 12 catalog-only upstream references and 12 read-only workflow recipes; keep all existing skills and tools.

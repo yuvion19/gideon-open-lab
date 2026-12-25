@@ -17,6 +17,22 @@ class ControlCenterTests(unittest.TestCase):
         self.assertEqual(data['mcp'],mcp_inventory.inventory('demo',{'tools':TOOLS})['tools'])
         self.assertEqual(len(data['profiles']),7)
         self.assertEqual(len(data['previews']),12)
+    def test_reference_evidence(self):
+        from tools import source_evidence
+        data=cc.snapshot()
+        recipes,tools=workflow_recipe.load()
+        pins=source_evidence.load()
+        self.assertEqual(set(data['reference_evidence']),set(tools))
+        self.assertEqual(data['approvals'],list(workflow_recipe.APPROVALS))
+        self.assertEqual(data['reference_counts'],{'reviewed':26,'pending':29,'pinned':12})
+        for name,row in tools.items():
+            ref=data['reference_evidence'][name]
+            self.assertEqual(ref['pin'],pins.get(name))
+            for key in ('name','url','status','license_review','runtime_test','license_id','license_source','license_checked','license_scope'):
+                self.assertEqual(ref[key],row.get(key))
+        for name in ('Semgrep','Natron'):
+            self.assertEqual(data['reference_evidence'][name]['license_review'],'pending')
+            self.assertIsNone(data['reference_evidence'][name]['license_id'])
     def test_resource_previews(self):
         data=cc.snapshot()
         self.assertEqual(set(data['waves']),{f'{n}:{a}' for n in (1,2,4) for a in (0,1)})
