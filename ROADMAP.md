@@ -1,6 +1,6 @@
 # GIDEON Open Lab — public roadmap / Публичная дорожная карта
 
-Current candidate 2.0.0-rc.1 builds on the 1.7 MCP contracts. The hosted
+Current candidate 2.0.0-rc.2 builds on the 1.7 MCP contracts. The hosted
 library remains separately versioned. This roadmap describes proposed work,
 not published releases, verified capabilities or delivery dates. Track the
 stable-release gates in [issue #7](https://github.com/yuvion19/gideon-open-lab/issues/7).
