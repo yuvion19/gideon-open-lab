@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — source-evidence panel (R8)
+
+- Add read-only license-source evidence and approval gates to the Control Center.
+- Require Windows and Ubuntu core/SDK CI for releases; move macOS to a manual-only workflow. Preserve exact-commit and attempt validation and add release-gate regression tests.
+
 ## 2.0.0-rc.2 — ecosystem integration preview
 
 - Add SEO and social metadata to the generated catalog; refresh bilingual introductions.

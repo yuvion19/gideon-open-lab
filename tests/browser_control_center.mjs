@@ -21,6 +21,11 @@ try{
    await page.locator('#profile').selectOption('mcp');
    await page.locator('#recipe').selectOption('mcp');
    assert((await page.locator('#prompt-command').inputValue()).includes('--recipe mcp --profile mcp'));
+   const data=JSON.parse(await page.locator('#data').textContent());
+   assert.equal(await page.locator('#reference-list li').count(),data.recipes.mcp.tools.length);
+   assert.deepEqual(JSON.parse(await page.locator('#reference-evidence').textContent()),data.recipes.mcp.tools.map(n=>data.reference_evidence[n]));
+   assert.deepEqual(JSON.parse(await page.locator('#reference-approvals').textContent()),data.approvals);
+   assert((await page.locator('#reference-counts').textContent()).includes('26 reviewed'));
    await page.locator('#mcp-tool').selectOption('plan_tasks');
    assert.equal(JSON.parse(await page.locator('#mcp-info').textContent()).name,'plan_tasks');
    await page.locator('#workers').selectOption('1');
