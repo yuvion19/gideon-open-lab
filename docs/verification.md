@@ -1,6 +1,6 @@
 # Verification history
 
-Current integration candidate: [2.0.0-rc.2 verification scope](verification-v2-rc2.md). Its exact-commit CI and publication are checked separately from earlier evidence.
+Current integration candidate: [2.0.0-rc.3 verification scope](verification-v2-rc3.md). Its own exact-commit CI and publication remain separate gates. Earlier [2.0.0-rc.2 verification scope](verification-v2-rc2.md) remains historical evidence.
 
 Hosted stable baseline: [0.8.0 verification report](verification-v0.8.0.md). The [2.0.0-rc.1 candidate](verification-v2.md) has its own local record. Earlier repository preview: [1.7.0-rc.1 local and external MCP client verification](verification-v1.7.0-rc.1.md). Previous resource/receipt baseline: [1.6.0-rc.1](verification-v1.6.0-rc.1.md). Repository integration and hosted deployment are recorded separately. The sections below preserve evidence and limitations as recorded for earlier versions.
 
