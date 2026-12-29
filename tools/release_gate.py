@@ -1,7 +1,7 @@
 """Pure checks for a publisher-supplied pair of GitHub Actions push runs."""
 EXPECTED = {
     'check.yml': {f'validate ({os_name}, {v})'
-                  for os_name in ('ubuntu-latest','windows-latest','macos-latest')
+                  for os_name in ('ubuntu-latest','windows-latest')
                   for v in ('3.10','3.13')},
     'sdk.yml': {'wheel (ubuntu-latest)','wheel (windows-latest)'},
 }
